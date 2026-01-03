@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Base Styles */
+    :root {
+      --blue: #0d7fef;
+      --yellow: #FFEE1E;
+      --green: #22c55e;
+      --orange: #f97316;
+      --red: #ef4444;
+      --light-blue: #a0c8f0;
+      --dark-blue: #1e6fcc;
+      --shadow: 0px 4px 17.3px rgba(0, 0, 0, 0.01);
+      --border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+    
+    body {
+      font-family: "Poppins", "Helvetica", sans-serif;
+      padding: 20px;
+      background-color: #f8f9fa;
+    }
+    
+    /* Card Container Styles */
+    .dashboard-card {
+      background: #ffffff;
+      border-radius: 10px;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    
+    /* Compass Styles */
+    .compass-container {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1.25;
+      position: relative;
+    }
+    
+    .compass {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    
+    .compass-rose {
+      background: #ffffff;
+      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+    }
+    
+    .compass-border {
+      border-radius: 50%;
+      border: 1.8px solid var(--blue);
+      width: 90%;
+      height: 90%;
+      position: absolute;
+      top: 5%;
+      left: 5%;
+    }
+    
+    .compass-line {
+      position: absolute;
+      overflow: visible;
+    }
+    
+    .compass-direction {
+      color: var(--blue);
+      font-weight: 700;
+      position: absolute;
+      text-align: center;
+    }
+    
+    .compass-direction.main {
+      font-size: 26px;
+      background: white;
+      padding: 0 7px;
+    }
+    
+    .compass-direction.secondary {
+      font-size: 13px;
+    }
+    
+    .compass-north { top: 0; left: 50%; transform: translateX(-50%); }
+    .compass-south { bottom: 0; left: 50%; transform: translateX(-50%); }
+    .compass-east { right: 0; top: 50%; transform: translateY(-50%); }
+    .compass-west { left: 0; top: 50%; transform: translateY(-50%); }
+    
+    .compass-icon {
+      width: 34px;
+      height: 34px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    /* Temperature Gauge Styles */
+    .temperature-gauge {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1.25;
+    }
+    
+    .temperature-gauge svg {
+      width: 100%;
+      height: 100%;
+    }
+    
+    .temperature-display {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 38px;
+      font-weight: bold;
+      color: #000;
+    }
+    
+    .temperature-labels {
+      position: absolute;
+      bottom: 20%;
+      width: 100%;
+      text-align: center;
+      font-size: 18px;
+      color: #000;
+    }
+    
+    .pointer {
+      stroke: #fff;
+      stroke-width: 2;
+    }
+    
+    /* Occupancy Grid Styles */
+    .occupancy-grid {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1.25;
+    }
+    
+    .occupancy-zones {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    
+    .zone {
+      background: rgba(255, 238, 30, 0.4);
+      border-radius: 20px;
+      width: 40%;
+      height: 40%;
+      position: absolute;
+    }
+    
+    .zone-1 { top: 0; left: 5%; }
+    .zone-2 { top: 0; right: 5%; }
+    .zone-3 { bottom: 0; left: 5%; }
+    .zone-4 { bottom: 0; right: 5%; }
+    
+    .zone-label {
+      color: #000;
+      font-size: 13px;
+      position: absolute;
+      text-align: center;
+      width: 14%;
+    }
+    
+    .zone-1-label { top: 32%; left: 17%; }
+    .zone-2-label { top: 32%; right: 17%; }
+    .zone-3-label { bottom: 1%; left: 17%; }
+    .zone-4-label { bottom: 1%; right: 17%; }
+    
+    .zone-count {
+      color: #000;
+      text-align: center;
+      position: absolute;
+      width: 23%;
+    }
+    
+    .zone-1-count { top: 9%; left: 12%; }
+    .zone-2-count { top: 9%; right: 12%; }
+    .zone-3-count { bottom: 12%; left: 12%; }
+    .zone-4-count { bottom: 12%; right: 12%; }
+    
+    .zone-number {
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.1;
+      display: block;
+    }
+    
+    .zone-text {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+      margin-top: -4px;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .temperature-display {
+        font-size: 28px;
+      }
+      
+      .temperature-labels {
+        font-size: 16px;
+      }
+      
+      .zone-number {
+        font-size: 40px;
+      }
+      
+      .zone-text {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-4">
+    <div class="row">
+      <!-- Lux Level Gauge -->
+      <div class="col-12 col-md-4">
+        <div class="dashboard-card">
+          <div class="compass-container">
+            <div class="compass">
+              <div class="compass-rose"></div>
+              <img class="compass-line" src="_16-dir-line0.svg" />
+              <img class="compass-line" src="_16-dir-range0.svg" />
+              <img class="compass-line" src="we-line0.svg" />
+              <img class="compass-line" src="ns-line0.svg" />
+              <div class="compass-border"></div>
+              
+              <div class="compass-direction secondary south-value">SOUTH</div>
+              <div class="compass-direction secondary east-value">EAST</div>
+              <div class="compass-direction secondary west-value">WEST</div>
+              
+              <div class="compass-direction main n">
+                <div class="north-value">900</div>
+              </div>
+              
+              <div class="compass-direction main w">
+                <div class="west-label">850</div>
+              </div>
+              
+              <div class="compass-direction main s">
+                <div class="south-label">550</div>
+              </div>
+              
+              <div class="compass-direction main e">
+                <div class="east-label">300</div>
+              </div>
+              
+              <img class="compass-line" src="we-pointer0.svg" />
+              <img class="compass-line" src="ns-pointer0.svg" />
+              
+              <div class="compass-direction secondary north-label">NORTH</div>
+              
+              <div class="compass-icon">
+                <img src="tabler-sun-filled0.svg" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Temperature Gauge -->
+      <div class="col-12 col-md-4">
+        <div class="dashboard-card">
+          <div class="temperature-gauge">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <!-- Gradient -->
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#DAEE77" />
+                  <stop offset="26%" stop-color="#B3FE00" />
+                  <stop offset="44%" stop-color="#FFE620" />
+                  <stop offset="70%" stop-color="#FF9500" />
+                  <stop offset="100%" stop-color="#FA114F" />
+                </linearGradient>
+
+                <!-- Shadow filter -->
+                <filter id="gaugeShadow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#999" flood-opacity="0.5"/>
+                </filter>
+              </defs>
+
+              <!-- Gauge arc path -->
+              <path id="gaugeArc"
+                    d=""
+                    fill="none"
+                    stroke="url(#gaugeGradient)"
+                    stroke-width="20"
+                    stroke-linecap="round" />
+
+              <!-- Pointer Circle -->
+              <circle id="gaugePointer" r="8" class="pointer" fill="#22c55e" />
+            </svg>
+            <div class="temperature-display" id="tempText">0°C</div>
+            <div class="temperature-labels">optimal <br> temperature</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Occupancy Grid -->
+      <div class="col-12 col-md-4">
+        <div class="dashboard-card">
+          <div class="occupancy-grid">
+            <div class="occupancy-zones">
+              <img class="union" src="union0.svg" />
+              <div class="zone zone-3-background"></div>
+              <div class="zone zone-4-background"></div>
+              
+              <div class="zone-count zone-2-people-count">
+                <span class="zone-number">8</span>
+                <span class="zone-text">people</span>
+              </div>
+              
+              <div class="zone zone-2-background"></div>
+              <div class="zone zone-1-background"></div>
+              
+              <div class="zone-count zone-1-people-count">
+                <span class="zone-number">5</span>
+                <span class="zone-text">people</span>
+              </div>
+              
+              <div class="zone-label zone-1-label">Zone 1</div>
+              <div class="zone-label zone-2-label">Zone 2</div>
+              <div class="zone-label zone-4-label">Zone 4</div>
+              <div class="zone-label zone-3-label">Zone 3</div>
+              
+              <div class="zone-count zone-3-people-count">
+                <span class="zone-number">3</span>
+                <span class="zone-text">people</span>
+              </div>
+              
+              <div class="zone-count zone-4-people-count">
+                <span class="zone-number">4</span>
+                <span class="zone-text">people</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Temperature Gauge Script
+    const gaugeArc = document.getElementById('gaugeArc');
+    const pointer = document.getElementById('gaugePointer');
+    const tempText = document.getElementById('tempText');
+
+    const tempCenterX = 100;
+    const tempCenterY = 100;
+    const tempRadius = 70;
+    const tempStartAngle = 240;
+    const tempSweepAngle = 241;
+
+    // Convert polar to cartesian for arc
+    function polarToCartesian(cx, cy, r, angleInDegrees) {
+      const angle = (angleInDegrees - 90) * Math.PI / 180;
+      return {
+        x: cx + r * Math.cos(angle),
+        y: cy + r * Math.sin(angle)
+      };
+    }
+
+    // Build arc path
+    function describeArc(cx, cy, r, startAngle, endAngle) {
+      const start = polarToCartesian(cx, cy, r, endAngle);
+      const end = polarToCartesian(cx, cy, r, startAngle);
+      const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+      return [
+        "M", start.x, start.y,
+        "A", r, r, 0, largeArc, 0, end.x, end.y
+      ].join(" ");
+    }
+
+    // Set arc path on load
+    const tempEndAngle = tempStartAngle + tempSweepAngle;
+    gaugeArc.setAttribute("d", describeArc(tempCenterX, tempCenterY, tempRadius, tempStartAngle, tempEndAngle));
+
+    // Update pointer
+    function updateTempGauge(temp) {
+      const clampedTemp = Math.max(0, Math.min(100, temp));
+      const angle = tempStartAngle + (clampedTemp / 100) * tempSweepAngle;
+      const point = polarToCartesian(tempCenterX, tempCenterY, tempRadius, angle);
+
+      pointer.setAttribute("cx", point.x);
+      pointer.setAttribute("cy", point.y);
+      pointer.setAttribute("fill", getTempPointerColor(clampedTemp));
+      tempText.textContent = `${clampedTemp}°C`;
+    }
+
+    function getTempPointerColor(temp) {
+      if (temp <= 35) return '#22c55e';
+      if (temp <= 50) return '#A8F087';
+      if (temp <= 65) return '#fbbf24';
+      if (temp <= 83) return '#f97316';
+      return '#ef4444';
+    }
+
+    // Initialize temperature gauge
+    updateTempGauge(95);
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Motor Status - Niagara</title
+   <link href="file:^rc/Somfy/public/bootstrap/bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+    <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min'
+            },
+            hbs: {
+                disableI18n: true
+            }
+        };
+    </script>
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 id="headerTitle">Motor Details</h2>
+        <div id="motorCards" class="row mt-4"></div>
+    </div>
+     <script src="file:^rc/Somfy/public/bootstrap/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" 
+            data-main="/module/bajaScript/rc/plugin/baja" 
+            src="file:^rc/requireJs.js"></script>
+    <script>
+        require(["baja!"], function (baja) {
+            const floorName = localStorage.getItem('selectedFloorName');
+            const mocoName = localStorage.getItem('selectedMocoName');
+
+            document.getElementById('headerTitle').innerText = `Motors in ${mocoName} (${floorName})`;
+
+            const motorQuery = baja.Ord.make(
+                `local:|foxs:1993|station:|slot:/|neql:n:name != "mocofault" and n:parent->(n:name = "${mocoName}" and n:parent->n:name = "${floorName}")`
+            );
+
+            motorQuery.get().then(result => {
+                const motors = [];
+
+                return result.cursor({
+                    each: function () {
+                        const motor = this.get();
+                        const name = getComponentName(motor);
+                        console.log("Extracted motor name:", name);
+                        if (name) {
+                            motors.push(name);
+                        }
+                    }
+                }).then(() => {
+motors.sort((a, b) => 
+    a.toLowerCase().localeCompare(b.toLowerCase(), undefined, { numeric: true })
+);
+
+
+                  console.log("Sorted motor list:", motors);
+                    if (motors.length === 0) {
+                        document.getElementById('motorCards').innerHTML = `<div class="alert alert-warning">No motors found.</div>`;
+                        return;
+                    }
+                    
+                   const motorPromises = motors.map(motorName => {
+    const bql = baja.Ord.make(
+        `local:|foxs:1993|station:|slot:/|neql:n:parent->(n:name = "${motorName}" and n:parent->n:name = "${mocoName}" and n:parent->n:parent->n:name = "${floorName}")|bql:select name as 'Point', out.value as 'Output Value', out.status`
+    );
+
+    return bql.get().then(result => {
+        if (!result || typeof result.cursor !== 'function') {
+            console.warn(`No BQL result for motor: ${motorName}`);
+            return { motorName, points: [] };
+        }
+
+        const motorPoints = [];
+
+        return result.cursor({
+          each: function () {
+            
+            const t = this.get();  // or "Point"
+              console.log("t:", JSON.stringify(t));
+
+                            const pointObj = this.get("name");  // or "Point"
+                      console.log("Raw point object:", JSON.stringify(pointObj));
+                      
+                      const valueObj = this.get("out$2evalue");
+                      console.log("Raw value object:", JSON.stringify(valueObj));
+                      
+                      const statusObj = this.get("out$2estatus");
+                      console.log("Raw status object:", JSON.stringify(statusObj));
+                            const pointData = {
+    name: pointObj,
+    value: valueObj,
+    status: statusObj
+};
+
+                            motorPoints.push(pointData);
+                        }
+//             each: function () {
+//                 const pointName = this.get();
+
+// // Full object for inspection (optional)
+// console.log("Raw pointName object:", JSON.stringify(pointName));
+
+// // Extract display and name
+// const display = pointName?.$display || "N/A";
+// const name = getComponentName(pointName);
+
+// console.log("Display:", display);
+// console.log("Name:", name);
+
+//                 const jsonString = JSON.stringify(pointName);
+//                 console.log(jsonString);
+//                 const value = this.get("Output Value");
+//                 const status = this.get("out.status");
+
+//                 motorPoints.push({
+//                     point: pointName,
+//                     value: value,
+//                     status: status
+//                 });
+//             }
+        }).then(() => {
+            return { motorName, points: motorPoints };
+        });
+    }).catch(err => {
+        console.error(`Error fetching data for motor ${motorName}:`, err);
+        return { motorName, points: [] };
+    });
+});
+
+// Wait for all motors to resolve
+Promise.all(motorPromises).then(results => {
+    results.forEach(({ motorName, points }) => {
+        renderCard(motorName, points);
+    });
+});
+
+
+
+                    // const motorPromises = motors.map(motorName => {
+                    //     const bql = baja.Ord.make(
+                    //         `local:|foxs:1993|station:|slot:/|neql:n:parent->(n:name = "${motorName}" and n:parent->n:name = "${mocoName}" and n:parent->n:parent->n:name = "${floorName}")|bql:select name as 'Point', out.value as 'Output Value', out.status`
+                    //     );
+
+                    //     return bql.get().then(table => {
+                    //         const points = [];
+                    //         return table.cursor({
+                    //             each: function () {
+                    //                 const point = {
+                    //                     name: this.get("Point"),
+                    //                     value: this.get("Output Value"),
+                    //                     status: this.get("out.status") || this.get("status") || "null"
+                    //                 };
+                    //                 points.push(point);
+                    //             }
+                    //         }).then(() => {
+                    //             renderCard(motorName, points);
+                    //         });
+                    //     });
+                    // });
+
+                    // return Promise.all(motorPromises);
+                });
+            }).catch(err => {
+                console.error("Motor query failed:", err);
+                document.getElementById('motorCards').innerHTML = `<div class="alert alert-danger">Failed to load motors: ${err.message}</div>`;
+            });
+
+            function renderCard(motorName, points) {
+                let html = `
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">${motorName}</h5>
+                                <table class="table table-sm table-bordered mt-3">
+                                    <thead>
+                                        <tr>
+                                            <th>Point</th>
+                                            <th>Output Value</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                `;
+
+                points.forEach(p => {
+                    html += `
+                        <tr>
+                            <td>${p.name}</td>
+                            <td>${p.value}</td>
+                            <td>${p.status}</td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('motorCards').innerHTML += html;
+            }
+    // Helper functions to extract data from Baja objects
+    function extractDisplayValue(obj) {
+        if (!obj) return "N/A";
+        return obj.$display || obj.$val || obj.name || "N/A";
+    }
+
+    function extractValue(obj) {
+        if (!obj) return "N/A";
+        if (obj.$val !== undefined) return String(obj.$val);
+        return "N/A";
+    }
+
+    function extractStatus(obj) {
+        if (!obj) return "null";
+        
+        // Handle status object with activeLevel
+        if (obj.$val && obj.$val.$bits !== undefined) {
+            const level = obj.$val.activeLevel?.$ordinal;
+            const status = obj.$display || `overridden @ ${level}`;
+            return status;
+        }
+        
+        return obj.$display || "null";
+    }
+
+           function getComponentName(component) {
+    if (!component) {
+        console.log("Component is null or undefined.");
+        return "N/A";
+    }
+
+    try {
+        // 1. Try direct $display field
+        if (component?.$display) {
+            console.log("Found $display directly:", component.$display);
+            return component.$display;
+        }
+
+        // 2. Try standard get() call
+        if (typeof component.get === 'function') {
+            const displayViaGet = component.get('$val');
+            console.log("Display via get('$val'):", displayViaGet);
+            if (displayViaGet) return displayViaGet;
+
+            const name = component.get('name') || component.get('n:name') || component.get('$name');
+            console.log("Name via get():", name);
+            if (name) return name;
+        }
+
+        // 3. Try slot path as fallback
+        if (typeof component.getSlotPath === 'function') {
+            const path = component.getSlotPath();
+            const fallbackName = path.split('/').pop();
+            console.log("Slot path fallback name:", fallbackName);
+            if (fallbackName) return fallbackName;
+        }
+
+        // 4. Try JSON fallback (tags)
+        const json = JSON.parse(JSON.stringify(component));
+        console.log("Parsed JSON from component:", json);
+
+        const displayTag = json?.$tags?.$tags?.find(t => t?.$id?.$qname === 'baja:value')?.$value;
+        const nameTag = json?.$tags?.$tags?.find(t => t?.$id?.$qname === 'n:name')?.$value;
+
+        console.log("Display from JSON $display:", json?.$display);
+        console.log("Name from JSON name:", json?.name);
+        console.log("n:name from JSON:", json?.['n:name']);
+        console.log("Tag value from baja:display:", displayTag);
+        console.log("Tag value from n:name:", nameTag);
+
+        return json?.$display ||
+               json?.name ||
+               json?.['n:name'] ||
+               displayTag ||
+               nameTag ||
+               "N/A";
+
+    } catch (e) {
+        console.warn("Error extracting display or name from component:", e);
+        return "N/A";
+    }
+}
+
+
+        });
+    </script>
+</body>
+</html>

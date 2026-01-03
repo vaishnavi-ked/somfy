@@ -21,10 +21,7 @@
                 "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
                 "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
                 "underscore": "/module/js/rc/underscore/underscore"
-<<<<<<< HEAD
-=======
                 
->>>>>>> a6b0d4c (Re-added Somfy folder as a normal directory)
             },
             hbs: {
                 disableI18n: true
@@ -35,74 +32,6 @@
     <script type="text/javascript" 
         data-main="/module/bajaScript/rc/plugin/baja" 
         src="file:^rc/requireJs.js"></script>
-<<<<<<< HEAD
-</head>
-<body>
-<h2>Acknowledged Alarms</h2>
-    <table id="alarmsTable">
-        <thead>
-            <tr>
-                <th>Timestamp</th>
-                <th>Alarm Message</th>
-                <th>Priority</th>
-                <th>Acknowledged By</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td colspan="4">Loading alarms...</td></tr>
-        </tbody>
-    </table>
-
-    <script>
-        // Fetch acknowledged alarms from Niag
-
-        // Function to add alarms to the table
-        
-        
-        require(["baja!"], function (baja) {
-    console.log("BajaScript is ready");
-
-    baja.Ord.make("alarm:AlarmService").get()
-                .then(function (alarmService) {
-                    return alarmService.invoke("queryAlarms", {
-                        query: "baja:AlarmRecord and acked = true",
-                        limit: 50  // Retrieve up to 50 alarms
-                    });
-                })
-                .then(function (queryResult) {
-                    let tableBody = document.querySelector("#alarmsTable tbody");
-                    tableBody.innerHTML = ""; // Clear loading message
-                    
-                    queryResult.cursor({
-                        each: function () {
-                            let alarm = this.get();
-                            addToTable(alarm);
-                        }
-                    });
-                })
-                .catch(function (err) {
-                    console.error("Error fetching alarms:", err);
-                    document.querySelector("#alarmsTable tbody").innerHTML = `<tr><td colspan="4">Error loading alarms</td></tr>`;
-                });
-                function addToTable(alarm) {
-            let tableBody = document.querySelector("#alarmsTable tbody");
-            let row = document.createElement("tr");
-
-            row.innerHTML = `
-                <td>${alarm.get("timestamp")}</td>
-                <td>${alarm.get("message")}</td>
-                <td>${alarm.get("priority")}</td>
-                <td>${alarm.get("ackedBy") || "Unknown"}</td>
-            `;
-
-            tableBody.appendChild(row);
-        }
-
-});
-
-    </script>
-
-=======
         
          <!-- Add some styles for better visualization -->
     <style>
@@ -663,6 +592,5 @@ baja.start({
 
 
 </script>
->>>>>>> a6b0d4c (Re-added Somfy folder as a normal directory)
 </body>
 </html>

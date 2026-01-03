@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generated Page</title>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<title>Sensor Status Dashboard</title>
+  <link rel="stylesheet" href="global.css">
+  <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min'
+            },
+            hbs: {
+                disableI18n: true
+            }
+        };
+    </script>
+  <style id="sections-styles">
+body{
+  background-color: #fcfcfc;
+}
+.dashboard-container {
+    display: flex;
+    gap: 28px;
+    max-width: 100%;
+    min-height: 100vh; /* full viewport height */
+    margin: auto;
+    background-color: #fcfcfc;
+    border-radius: 21px;
+}
+  /*.sidebar-nav {*/
+  /*  flex-shrink: 0;*/
+  /*  width: 88px;*/
+  /*  padding: 5px 0;*/
+  /*  display: flex;*/
+  /*  flex-direction: column;*/
+  /*  align-items: center;*/
+  /*  gap: 56px;*/
+  /*  background-color: #ffffff;*/
+  /*  border-radius: 7px;*/
+  /*  box-shadow: 0px 4px 43.6px 0px rgba(0, 0, 0, 0.06);*/
+  /*}*/
+
+  /*.nav-logo img {*/
+  /*  width: 91px;*/
+  /*  height: 34px;*/
+  /*}*/
+
+  /*.nav-item {*/
+  /*  display: flex;*/
+  /*  justify-content: center;*/
+  /*  align-items: center;*/
+  /*  width: 56px;*/
+  /*  height: 56px;*/
+  /*  border-radius: 50%;*/
+  /*  text-decoration: none;*/
+  /*  transition: background-color 0.2s ease-in-out;*/
+  /*}*/
+  
+  /*.nav-item.active {*/
+    /*border: 0.31vw solid #041846;*/
+  /*}*/
+
+  /*.nav-item:not(.active):hover {*/
+  /*  background-color: #f0f2f5;*/
+  /*}*/
+
+  /*.nav-item img {*/
+  /*  width: 24px;*/
+  /*  height: 24px;*/
+  /*}*/
+  
+  .sidebar {
+  flex-shrink: 0;
+  width: 88px;              /* same width everywhere */
+  background-color: var(--color-surface);
+  box-shadow: 0 0.21vw 2.29vw 0 rgba(0, 0, 0, 0.06);
+  padding: 5px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 57px;                /* spacing between logo and nav */
+}
+
+.sidebarlogo img {
+  width: 91px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.sidebarnav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  text-decoration: none;
+}
+
+.nav-item img {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-item-icon-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+}
+
+.nav-item.active .nav-item-icon-wrapper {
+  border: 0.31vw solid var(--color-primary);
+  border-radius: 5vw;
+}
+
+/* Responsive (tablet & mobile) – keep one version and reuse */
+@media (max-width: 913px) {
+  .dashboard-container {
+    flex-direction: column;
+    min-height: 100vh;
+    border-radius: 0;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 20px;
+    gap: 20px;
+  }
+
+  .sidebarnav {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .nav-item,
+  .nav-item-icon-wrapper {
+    width: 12vw;
+    height: 12vw;
+    border-radius: 6vw;
+  }
+}
+
+
+  .main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    /* border: 2px solid blue; */
+    padding: 10px;
+  }
+
+  .dashboard-title {
+    margin: 5px 0;
+    padding-bottom: 16px;
+    color: #818181;
+    font-family: 'Blair ITC Medium', sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 36px;
+  }
+
+  .sensors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 23px 24px;
+  }
+
+  .sensor-card {
+    height: 138px;
+    padding: 10px 10px 20px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    box-shadow: 0px 4px 17.3px 0px rgba(0, 0, 0, 0.01);
+  }
+
+  .card-header {
+    /* border: 2px solid red; */
+    display: flex;
+    align-items: center;
+    /* gap: 10px; */
+    padding: 0;
+  }
+
+  .card-header img {
+    /*border: 2px solid red;*/
+    width: 28px;
+    height: 28px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 35px;
+  }
+
+  .moco-label,
+  .status-label,
+  .status-value {
+    margin: 0;
+    font-size: 20px;
+    font-weight: normal; 
+    line-height: 25px;
+    color: #4B5563;  
+  }
+
+  .moco-label {
+    padding-left: 10px;
+  }
+
+  .status-row {
+    display: flex;
+    gap: 10px;
+    padding-left: 10px;
+  }
+
+  .pagination-container {
+    margin-top: auto;
+    padding-top: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background-color: #ffffff;
+    border: 1.28px solid rgba(0, 0, 0, 0.36);
+    border-radius: 10.27px;
+  }
+
+  .pagination-arrow {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .pagination-arrow img {
+    width: 26px;
+    height: 26px;
+  }
+  
+  /* .pagination-arrow:first-of-type img {
+    transform: rotate(-180deg);
+  } */
+
+  .page-number {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22.5px;
+    padding: 0 8px;
+  }
+
+  /* Responsive Styles */
+  @media (max-width: 1200px) {
+    .sensors-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 992px) {
+    .dashboard-container {
+      flex-direction: column;
+      min-height: auto;
+    }
+    .sidebar-nav {
+      flex-direction: row;
+      width: 100%;
+      height: auto;
+      padding: 10px;
+      justify-content: flex-start;
+      gap: 20px;
+    }
+    .nav-logo {
+      margin-right: auto;
+    }
+  }
+
+  /*  @media (max-width: 768px) {*/
+  /*   .dashboard-container {*/
+  /*    flex-direction: column;*/
+  /*    min-height: auto;*/
+  /*  }*/
+  /*  .sidebar-nav {*/
+  /*    flex-direction: row;*/
+  /*    width: 100%;*/
+  /*    height: auto;*/
+  /*    padding: 10px;*/
+  /*    justify-content: flex-start;*/
+  /*    gap: 20px;*/
+  /*  }*/
+  /*  .nav-logo {*/
+  /*    margin-right: auto;*/
+  /*  }*/
+  /*}*/
+
+  @media (max-width: 480px) {
+    .sensors-grid {
+      grid-template-columns: 1fr;
+    }
+    .card-title, .moco-label, .status-label, .status-value {
+        font-size: 24px;
+        line-height: 1.4;
+    }
+  }
+  </style>
+  <script src="global.js" defer></script>
+</head>
+<body>
+<section id="dashboard">
+  <div class="dashboard-container">
+    <!--<aside class="sidebar-nav">-->
+    <!--  <a href="#" class="nav-logo">-->
+    <!--    <img src="images/267b2eff963bd06a1cd44a79db67a48838608911.png" alt="Somfy Logo">-->
+    <!--  </a>-->
+    <!--   <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/MainDashboard/index.html" class="nav-item"  data-id="main">-->
+    <!--      <img src="images/temperature-control (1).png" alt="Checklist Icon">-->
+    <!--    </a>-->
+    <!--    <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/SensorDashboard/index.html" class="nav-item" data-id="sensor">-->
+    <!--      <div class="nav-item-icon-wrapper">-->
+    <!--        <img src="images/blinds1.png" alt="Layers Icon">-->
+    <!--      </div>-->
+    <!--    </a>-->
+    <!--    <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/LogDashbboard/index.html" class="nav-item" data-id="log">-->
+    <!--      <img src="images/file (1).png" alt="History Icon">-->
+    <!--    </a>-->
+    <!--</aside>-->
+    
+    <aside class="sidebar">
+  <a href="#" class="sidebarlogo">
+    <img src="file:^rc/FinalFigmaDesigns/SensorDashboard/images/267b2eff963bd06a1cd44a79db67a48838608911.png" alt="Somfy Logo">
+  </a>
+
+  <nav class="sidebarnav">
+    <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/MainDashboard/index.html"
+       class="nav-item" data-id="main">
+      <img src="images/temperature-control (1).png" alt="Checklist Icon">
+    </a>
+
+    <a href="https://localhost/ord?file=rc/FinalFigmaDesigns/SensorDashboard/index.html"
+       class="nav-item" data-id="sensor">
+      <div class="nav-item-icon-wrapper">
+        <img src="images/blinds1.png" alt="Layers Icon">
+      </div>
+    </a>
+
+    <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/LogDashbboard/index.html"
+       class="nav-item" data-id="log">
+      <img src="images/file (1).png" alt="History Icon">
+    </a>
+  </nav>
+</aside>
+
+    <main class="main-content">
+      <h1 class="dashboard-title">SENSOR STATUS DASHBOARD</h1>
+      <div class="sensors-grid">
+        <article class="sensor-card">
+          <!--<header class="card-header">-->
+          <!--  <img src="images/352_61.svg" alt="Temperature Icon">-->
+          <!--  <h2 class="card-title">Floor 1</h2>-->
+          <!--</header>-->
+          <!--<p class="moco-label">Moco 1</p>-->
+          <!--<div class="status-row">-->
+          <!--  <span class="status-label">Status</span>-->
+          <!--  <span class="status-value">Fault</span>-->
+          <!--</div>-->
+        </article>
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_66.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Floor 1</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 2</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value status-ok">No Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_71.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Floor 2</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 1</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_76.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Floor 2</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 2</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value status-ok">no Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_81.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Floor 2</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 3</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value status-ok">No Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_86.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Floor 2</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 4</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value status-ok">No Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_91.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Floor 3</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 1</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_96.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Floor 3</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 2</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_101.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Flooor 4</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 3</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_101.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Flooor 4</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 3</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_101.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Flooor 4</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 3</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_101.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Flooor 4</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 3</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_101.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Flooor 4</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 3</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_101.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Flooor 4</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 3</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_101.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Flooor 4</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 3</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+        <!--<article class="sensor-card">-->
+        <!--  <header class="card-header">-->
+        <!--    <img src="images/352_101.svg" alt="Temperature Icon">-->
+        <!--    <h2 class="card-title">Flooor 4</h2>-->
+        <!--  </header>-->
+        <!--  <p class="moco-label">Moco 3</p>-->
+        <!--  <div class="status-row">-->
+        <!--    <span class="status-label">Status</span>-->
+        <!--    <span class="status-value">Fault</span>-->
+        <!--  </div>-->
+        <!--</article>-->
+      </div>
+      <div class="pagination-container">
+        <nav class="pagination">
+          <button class="pagination-arrow">
+            <img src="images/352_44.svg" alt="Previous Page">
+          </button>
+          <span class="page-number">Page 1</span>
+          <button class="pagination-arrow">
+            <img src="images/352_47.svg" alt="Next Page">
+          </button>
+        </nav>
+      </div>
+    </main>
+  </div>
+</section>
+
+ <script type="text/javascript" 
+            data-main="/module/bajaScript/rc/plugin/baja" 
+            src="file:^rc/requireJs.js"></script>
+            
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log("✅ DOM fully loaded");
+
+    const navItems = document.querySelectorAll('.nav-item');
+    console.log("Found nav items:", navItems.length);
+
+    const savedActive = localStorage.getItem('activeNav');
+    console.log("Saved active from localStorage:", savedActive);
+
+    // Determine which item should be active by default
+    let defaultActiveSelector = savedActive || '.nav-item[data-id="main"]';
+    const defaultActiveItem = document.querySelector(defaultActiveSelector);
+
+    if (defaultActiveItem) {
+        console.log("Restoring default active item:", defaultActiveItem);
+        setActive(defaultActiveItem);
+    } else {
+        console.log("⚠️ No element found for defaultActiveSelector:", defaultActiveSelector);
+    }
+
+    navItems.forEach(item => {
+        console.log("Attaching click handler to:", item);
+
+        item.addEventListener('click', function() {
+            console.log("👉 Clicked nav item:", this, "with data-id:", this.dataset.id);
+
+            // Save clicked item selector
+            const selector = `.nav-item[data-id="${this.dataset.id}"]`;
+            localStorage.setItem('activeNav', selector);
+            console.log("Saved to localStorage:", selector);
+
+            setActive(this);
+        });
+    });
+
+    function setActive(item) {
+        console.log("🔹 Setting active for item:", item);
+
+        navItems.forEach(nav => {
+            console.log("   - Removing active from:", nav);
+            nav.classList.remove('active');
+
+            const wrapper = nav.querySelector('.nav-item-icon-wrapper');
+            if (wrapper) {
+                console.log("   - Found wrapper, removing it from:", nav);
+
+                const img = wrapper.querySelector('img');
+                if (img) {
+                    console.log("   - Moving image back to nav item:", img);
+                    nav.appendChild(img);
+                }
+
+                wrapper.remove();
+                console.log("   - Wrapper removed");
+            }
+        });
+
+        console.log("✅ Adding active class to clicked item");
+        item.classList.add('active');
+
+        const img = item.querySelector('img');
+        if (img && !item.querySelector('.nav-item-icon-wrapper')) {
+            console.log("   - Wrapping image inside .nav-item-icon-wrapper");
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'nav-item-icon-wrapper';
+
+            item.appendChild(wrapper);
+            wrapper.appendChild(img);
+
+            console.log("   - Image wrapped successfully");
+        } else {
+            console.log("   - No image found or wrapper already exists");
+        }
+    }
+});
+
+</script>
+</body>
+</html>

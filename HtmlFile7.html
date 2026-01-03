@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foxboro System Analysis Dashboard</title>
+    <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min'
+                // "baja!schedule:Schedule": "/module/bajaScript/rc/schedule/Schedule",
+            },
+            hbs: {
+                disableI18n: true
+            }
+        };
+        console.log("RequireJS paths set:", require);
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        .panel {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .results {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            min-height: 50px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+        .error {
+            color: #d9534f;
+        }
+        button {
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #46b8da;
+        }
+    </style>
+</head>
+<body>
+        <div class="container">
+        <h1>Foxboro System Analysis Dashboard</h1>
+        
+        <div class="panel">
+            <h2>1. Count Floors in Maincontroller</h2>
+            <div class="results" id="floorResults">
+                <div class="loading">Loading...</div>
+            </div>
+            <button id="floorBtn">Run Query</button>
+        </div>
+        
+        <div class="panel">
+            <h2>2. Count Moco in Floor1</h2>
+            <div class="results" id="mocoResults">
+                <div class="loading">Loading...</div>
+            </div>
+            <button id="mocoBtn">Run Query</button>
+        </div>
+        
+        <div class="panel">
+            <h2>3. Count Motors in Moco1</h2>
+            <div class="results" id="motorResults">
+                <div class="loading">Loading...</div>
+            </div>
+            <button id="motorBtn">Run Query</button>
+        </div>
+        
+        <div class="panel">
+            <h2>4. All Points in Floor1/Moco2/motor1</h2>
+            <div class="results" id="pointsResults">
+                <div class="loading">Loading...</div>
+            </div>
+            <button id="pointsBtn">Run Query</button>
+        </div>
+        
+        <div class="panel">
+            <h2>5. Points Table with Values and Status</h2>
+            <div class="results">
+                <table id="pointsTable">
+                    <thead>
+                        <tr>
+                            <th>Point</th>
+                            <th>Output Value</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="3" class="loading">Run query to see results</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <button id="tableBtn">Run Query</button>
+        </div>
+    </div>
+    <script type="text/javascript" 
+        data-main="/module/bajaScript/rc/plugin/baja" 
+        src="file:^rc/requireJs.js"></script>
+        
+   <script>
+        require(['baja!'], function(baja) {
+//        //     console.log("BajaScript is ready");
+//
+//     var query = baja.Ord.make("local:|foxs:1993|station:|slot:/|neql:n:parent->n:name=\"maincontroller\"");
+//    console.log("Query created:", query.toString());
+//
+//     query.get().then(function (table) {
+//     console.log("Query result received:", table);
+//     
+//      return table.cursor({
+//                        each: function() {
+//                            // Called for each entity in the cursor
+//                            const entity = this.get();
+//                            console.log(entity);
+//                              let count = 0;
+//                          console.log("Found entity:", entity);
+//                          count=count+1;
+//                          displayResult("floorResults", `Number of Floors: <strong>${count}</strong>`);
+//                            // You can process each entity here if needed
+//                        }
+//                    }).then(function(cursor) {
+//                    return table.cursor();
+//                }).catch(function(error) {
+//                    displayResult("floorResults", `Error: ${error.message}`, true);
+//                    console.error("Query failed:", error);
+//                });
+//});
+//            // Helper function to display results
+//
+//        let count = 0;
+//
+//        cursor.each(function () {
+//            const entity = this.get();
+//            console.log("Found entity:", entity);
+//            count++;
+//        });
+//                          displayResult("floorResults", `Number of Floors: <strong>${count}</strong>`);
+            function displayResult(elementId, content, isError = false) {
+                const element = document.getElementById(elementId);
+                if (isError) {
+                    element.innerHTML = `<div class="error">${content}</div>`;
+                } else {
+                    element.innerHTML = content;
+                }
+            }
+
+            // 1. Count Floors in Maincontroller
+            function runFloorCount() {
+                        //     console.log("BajaScript is ready");
+
+     var query = baja.Ord.make("local:|foxs:1993|station:|slot:/|neql:n:parent->n:name=\"maincontroller\"");
+    console.log("Query created:", query.toString());
+
+     query.get().then(function (table) {
+     console.log("Query result received:", table);
+     let floorNames = [];
+let floorCount = 0;
+     
+return table.cursor({
+    each: function () {
+        const entity = this.get();
+        console.log("entity: " + JSON.stringify(entity, null, 2));
+
+        let floorName = "Unknown";
+
+        // Safely access tags
+        const tags = entity?.$tags?.$tags;
+        if (Array.isArray(tags)) {
+            for (const tag of tags) {
+                if (tag?.$id?.$name === "name") {
+                    floorName = tag.$value;
+                    break;
+                }
+            }
+        }
+
+        console.log("Floor Name:", floorName);
+
+        // Accumulate names and count
+        floorNames.push(floorName);
+        floorCount++;
+    }
+}).then(function () {
+    // After cursor completes
+    displayResult(
+        "floorResults",
+        `Number of Floors: <strong>${floorCount}</strong><br>Floors: ${floorNames.join(", ")}`
+    );
+}).catch(function (error) {
+    displayResult("floorResults", `Error: ${error.message}`, true);
+    console.error("Query failed:", error);
+});
+
+
+});
+    
+            }
+
+            // Set up button event listeners
+            document.getElementById('floorBtn').addEventListener('click', runFloorCount);
+            
+            // Initialize other query functions similarly...
+            
+            console.log("Dashboard initialized and ready");
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./vars.css">
+  <link rel="stylesheet" href="./updatedstyle.css">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  
+  <style>
+   a,
+   button,
+   input,q
+   select,
+   h1,
+   h2,
+   h3,
+   h4,
+   h5,
+   * {
+       box-sizing: border-box;
+       margin: 0;
+       padding: 0;
+       border: none;
+       text-decoration: none;
+       background: none;
+   
+       -webkit-font-smoothing: antialiased;
+   }
+   
+   menu, ol, ul {
+       list-style-type: none;
+       margin: 0;
+       padding: 0;
+   }
+   .gauge-container {
+    /* border: 2px solid green; */
+    top: 5%;
+      position: relative;
+      width: 350px;
+      height: 350px;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .temperature-display {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 58px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .pointer {
+      stroke: #fff;
+      stroke-width: 2;
+    }
+    .temperature-labels {
+      position: absolute;
+      top: 65%;
+      width: 100%;
+      text-align: center;
+      font-size: 28px;
+      color: #000;
+      font-family: poppins, sans-serif;
+    }
+
+   </style>
+  <title>Document</title>
+</head>
+<body>
+    <div class="container-fluid somfy-dashboard-1">
+        <div class="row">
+            <div class="col-md-6 col-lg-4 lux-level-gauge-container">
+                <div class="compass">
+                    <div class="rose-bg"></div>
+                    <img class="_16-dir-line" src="_16-dir-line0.svg" />
+                    <img class="_16-dir-range" src="_16-dir-range0.svg" />
+                    <img class="we-line" src="we-line0.svg" />
+                    <img class="ns-line" src="ns-line0.svg" />
+                    <div class="rose-boder"></div>
+                    <div class="bg"></div>
+                    <div class="south-value">SOUTH</div>
+                    <div class="east-value">EAST</div>
+                    <div class="west-value">WEST</div>
+                    <div class="n">
+                        <div class="north-value">900</div>
+                    </div>
+                    <div class="w">
+                        <div class="west-label">850</div>
+                    </div>
+                    <div class="s">
+                        <div class="south-label">550</div>
+                    </div>
+                    <div class="e">
+                        <div class="east-label">300</div>
+                    </div>
+                    <img class="we-pointer" src="we-pointer0.svg" />
+                    <img class="ns-pointer" src="ns-pointer0.svg" />
+                    <div class="north-label">NORTH</div>
+                    <div class="tabler-bulb-filled">
+                        <img class="tabler-sun-filled" src="tabler-sun-filled0.svg" />
+                    </div>
+                </div>
+                <div class="high">*lux</div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 light-level-gauge-container">
+                <div class="light-level-details">
+                    <img class="we-line2" src="we-line1.svg" />
+                    <img class="ns-line2" src="ns-line1.svg" />
+                    <div class="bg2"></div>
+                    <img class="tabler-bulb-filled2" src="tabler-bulb-filled1.svg" />
+                    <div class="light-level-150-container">
+                        <div class="light-level-150-label">
+                            <span>
+                                <span class="light-level-150-label-span">150</span>
+                                <span class="light-level-150-label-span2"><br /></span>
+                                <span class="light-level-150-label-span3">lux</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="light-level-100-container">
+                        <div class="light-level-100-label">
+                            <span>
+                                <span class="light-level-100-label-span">100</span>
+                                <span class="light-level-100-label-span2"><br /></span>
+                                <span class="light-level-100-label-span3">lux</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="light-level-170-container">
+                        <div class="light-level-170-label">
+                            <span>
+                                <span class="light-level-170-label-span">170</span>
+                                <span class="light-level-170-label-span2"><br /></span>
+                                <span class="light-level-170-label-span3">lux</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="light-level-200-container">
+                        <div class="light-level-200-label">
+                            <span>
+                                <span class="light-level-200-label-span">200</span>
+                                <span class="light-level-200-label-span2"><br /></span>
+                                <span class="light-level-200-label-span3">lux</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 wind-gauge-container">
+                <div class="wind-details">
+                    <div class="mingcute-wind-fill">
+                        <img class="group" src="group0.svg" />
+                    </div>
+                    <div class="high2">
+                        <span>
+                            <span class="high-2-span">22<br /></span>
+                            <span class="high-2-span2">Km/h</span>
+                        </span>
+                    </div>
+                    <div class="high3">North-East</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 rain-gauge-container">
+                <div class="circular-complication">
+                    <div class="current-temperature">56</div>
+                    <div class="high4">3%</div>
+                    <div class="high5">chance of rain</div>
+                    <div class="outer-gauge"></div>
+                    <div class="inner-gauge"></div>
+                    <div class="icon-park-solid-umbrella">
+                        <img class="group2" src="group1.svg" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 temperature-gauge-container">
+                <div class="gauge-container">
+                    <svg viewBox="0 0 200 200">
+                        <defs>
+                            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#DAEE77" />
+                                <stop offset="26%" stop-color="#B3FE00" />
+                                <stop offset="44%" stop-color="#FFE620" />
+                                <stop offset="70%" stop-color="#FF9500" />
+                                <stop offset="100%" stop-color="#FA114F" />
+                            </linearGradient>
+                            <filter id="gaugeShadow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#999" flood-opacity="0.5"/>
+                            </filter>
+                        </defs>
+                        <path id="gaugeArc" d="" fill="none" stroke="url(#gaugeGradient)" stroke-width="20" stroke-linecap="round" />
+                        <circle id="gaugePointer" r="8" class="pointer" fill="#22c55e" />
+                    </svg>
+                    <div class="temperature-display" id="tempText">0°C</div>
+                    <div class="temperature-labels">optimal <br> temperature</div>
+                </div>
+            </div>
+
+            <div class="col-12 occupancy-grid">
+                <div class="occupancy-zones">
+                    <img class="union" src="union0.svg" />
+                    <div class="zone-3-background"></div>
+                    <div class="zone-4-background"></div>
+                    <div class="zone-2-people-count">
+                        <span>
+                            <span class="zone-2-people-count-span">8</span>
+                            <span class="zone-2-people-count-span2"><br /></span>
+                            <span class="zone-2-people-count-span3">people</span>
+                        </span>
+                    </div>
+                    <div class="zone-2-background"></div>
+                    <div class="zone-1-background"></div>
+                    <div class="zone-1-people-count">
+                        <span>
+                            <span class="zone-1-people-count-span">5</span>
+                            <span class="zone-1-people-count-span2"><br /></span>
+                            <span class="zone-1-people-count-span3">people</span>
+                        </span>
+                    </div>
+                    <div class="zone-1-label">Zone 1</div>
+                    <div class="zone-2-label">Zone 2</div>
+                    <div class="zone-4-label">Zone 4</div>
+                    <div class="zone-3-label">Zone 3</div>
+                    <div class="zone-3-people-count">
+                        <span>
+                            <span class="zone-3-people-count-span">3</span>
+                            <span class="zone-3-people-count-span2"><br /></span>
+                            <span class="zone-3-people-count-span3">people</span>
+                        </span>
+                    </div>
+                    <div class="zone-4-people-count">
+                        <span>
+                            <span class="zone-4-people-count-span">4</span>
+                            <span class="zone-4-people-count-span2"><br /></span>
+                            <span class="zone-4-people-count-span3">people</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 lux-level-container">
+                <img class="tabler-sun-filled2" src="tabler-sun-filled1.svg" />
+                <div class="lux-level-label">Lux Level</div>
+            </div>
+            <div class="col-md-6 light-level-container">
+                <img class="tabler-bulb-filled3" src="tabler-bulb-filled2.svg" />
+                <div class="light-level-label">Light Level</div>
+            </div>
+            <div class="col-md-6 wind-container">
+                <div class="mingcute-wind-fill2">
+                    <img class="group3" src="group2.svg" />
+                </div>
+                <div class="wind-label">Wind</div>
+            </div>
+            <div class="col-md-6 rain-status-container">
+                <div class="lets-icons-rain-fill">
+                    <img class="group4" src="group3.svg" />
+                </div>
+                <div class="rain-status-label">Rain Status</div>
+            </div>
+            <div class="col-md-6 pagination-container">
+                <img class="raphael-temp" src="raphael-temp0.svg" />
+                <div class="temperature-label">Temperature</div>
+            </div>
+            <div class="col-md-6 occupancy-container">
+                <img class="fluent-people-team-24-filled" src="fluent-people-team-24-filled0.svg" />
+                <div class="occupancy-label">Occupancy</div>
+            </div>
+        </div>
+        <div class="nav">
+            <div class="logo-full">
+                <div class="solar-graph-new-up-linear">
+                    <div class="lets-icons-layers-light">
+                        <img class="group5" src="group4.svg" />
+                    </div>
+                </div>
+            </div>
+            <div class="logo-full2">
+                <div class="solar-graph-new-up-linear">
+                    <img class="material-symbols-light-history-rounded" src="material-symbols-light-history-rounded0.svg" />
+                </div>
+            </div>
+            <img class="logo-full3" src="logo-full2.svg" />
+            <img class="logo" src="logo0.png" />
+        </div>
+        <div class="indicator2"></div>
+        <div class="title">Sensor Status Dashboard</div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+  const gaugeArc = document.getElementById('gaugeArc');
+  const pointer = document.getElementById('gaugePointer');
+  const tempText = document.getElementById('tempText');
+
+  const centerX = 100;
+  const centerY = 100;
+  const radius = 90;
+  const startAngle = 240;
+  const sweepAngle = 241; // Full 300° arc
+
+  // Convert polar to cartesian for arc
+  function polarToCartesian(cx, cy, r, angleInDegrees) {
+    const angle = (angleInDegrees - 90) * Math.PI / 180;
+    return {
+      x: cx + r * Math.cos(angle),
+      y: cy + r * Math.sin(angle)
+    };
+  }
+
+  // Build arc path
+  function describeArc(cx, cy, r, startAngle, endAngle) {
+    const start = polarToCartesian(cx, cy, r, endAngle);
+    const end = polarToCartesian(cx, cy, r, startAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+    return [
+      "M", start.x, start.y,
+      "A", r, r, 0, largeArc, 0, end.x, end.y
+    ].join(" ");
+  }
+
+  // Set arc path on load
+  const endAngle = startAngle + sweepAngle;
+  gaugeArc.setAttribute("d", describeArc(centerX, centerY, radius, startAngle, endAngle));
+
+  // Update pointer
+  function updateGauge(temp) {
+    const clampedTemp = Math.max(0, Math.min(100, temp));
+    const angle = startAngle + (clampedTemp / 100) * sweepAngle;
+    const point = polarToCartesian(centerX, centerY, radius, angle);
+
+    pointer.setAttribute("cx", point.x);
+    pointer.setAttribute("cy", point.y);
+    pointer.setAttribute("fill", getPointerColor(clampedTemp));
+    tempText.textContent = `${clampedTemp}°C`;
+  }
+
+  function getPointerColor(temp) {
+    if (temp <= 35) return '#22c55e';
+    if (temp <= 50) return '#A8F087';
+    if (temp <= 65) return '#fbbf24';
+    if (temp <= 83) return '#f97316';
+    return '#ef4444';
+  }
+
+  // Initialize
+  updateGauge(95); // set initial temperature
+</script>
+</body>
+</html>

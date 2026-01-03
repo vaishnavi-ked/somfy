@@ -1,0 +1,85 @@
+:root {
+  --bg-main: #fcfcfc;
+  --bg-card: #ffffff;
+  --bg-card-dark: #1c1c1e;
+  --bg-occupancy: rgba(255, 238, 30, 0.4);
+  --text-dark: #000000;
+  --text-light: #ffffff;
+  --text-muted: #818181;
+  --text-subtle: #464646;
+  --primary-blue: #0d7fef;
+  --primary-purple: #b642ff;
+  --border-light: rgba(0, 0, 0, 0.25);
+  --border-purple: rgba(182, 66, 255, 0.33);
+  --font-main: 'Poppins', sans-serif;
+  --font-alt: 'Helvetica', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  padding: 2rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+.dashboard-container {
+    display: flex;
+    /* margin: auto; */
+    background-color: var(--bg-main);
+    border-radius: 21px;
+    overflow: hidden;
+  }
+  
+   @font-face {
+  font-family: 'BlairITC';
+  src: url('file:^rc/FinalFigmaDesigns/public/fonts/Blair ITC Medium/Blair ITC Medium.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+/* Define the font */
+@font-face {
+  font-family: 'Poppins';
+  src: url('file:^rc/FinalFigmaDesigns/public/fonts/Poppins-Regular.ttf') format('truetype'); /* or .otf if using OpenType */
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('file:^rc/FinalFigmaDesigns/public/fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Helvetica';
+  src: url('file:^rc/FinalFigmaDesigns/public/fonts/Helvetica-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ProximaNovaA-Thin';
+  src: url('file:^rc/FinalFigmaDesigns/public/fonts/ProximaNovaA-Thin.ttf') format('truetype'); /* or .otf if using OpenType */
+  font-weight: 100;
+  font-style: normal;
+}
+

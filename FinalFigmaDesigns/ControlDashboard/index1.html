@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generated Page</title>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<title>Motor Status & Control Dashboard</title>
+  <link rel="stylesheet" href="global.css">
+   <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min',
+                "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min"
+                // "baja!schedule:Schedule": "/module/bajaScript/rc/schedule/Schedule",
+            },
+            hbs: {
+                disableI18n: true
+            },
+            shim: {
+    "bootstrap": {
+      deps: ["jquery"]
+    }
+  }
+        };
+        console.log("RequireJS paths set:", require);
+    </script>
+ <style>
+        :root {
+  /* Base sizing variables */
+  --base-unit: 1rem;
+  --card-width: 19.27rem;
+  --sidebar-width: 4rem;
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  gap: 1rem;
+}
+
+/* Sidebar - Fixed width but responsive */
+.sidebar {
+  flex-shrink: 0;
+  width: var(--sidebar-width);
+  background-color: var(--color-surface);
+  border-radius: 0.36rem;
+  box-shadow: 0 0.21rem 2.29rem 0 rgba(0, 0, 0, 0.06);
+  padding: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.logo img {
+  width: 90%;
+  height: auto;
+  max-width: 4rem;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.92rem;
+  height: 2.92rem;
+}
+
+.nav-item.active .nav-item-icon-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 0.31rem solid var(--color-primary);
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+}
+
+/* Main content - Flexible and responsive */
+.main-content {
+  flex: 1;
+  min-width: 0; /* Important for flex child overflow handling */
+  padding: 0.5rem clamp(0.5rem, 2vw, 2rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /*margin-bottom: clamp(0.5rem, 2vw, 2rem);*/
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dashboard-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1rem, 2vw, 1.56rem);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Motor Grid - Auto-responsive based on available space */
+.motors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+
+/* Motor Card - Scales with parent */
+.motor-card {
+  container-type: inline-size;
+  container-name: motor-card;
+  width: 100%;
+}
+
+.motor-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+  /*padding: 0.31rem 0.52rem 0.31rem 0.99rem;*/
+  background-color: var(--color-surface);
+  width: fit-content;
+  position: relative;
+  z-index: 10;
+  margin-left: 5%;
+  margin-bottom: -1.5rem;
+}
+
+.motor-card__title {
+  /*font-size: clamp(1.5rem, 5cqi, 1.56rem);*/
+  font-weight: 400;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.status-icon {
+  width: clamp(1.2rem, 6cqi, 1.77rem);
+  height: clamp(1.2rem, 6cqi, 1.77rem);
+}
+
+/* Motor Card Body - Container query responsive */
+.motor-card__body {
+  position: relative;
+  aspect-ratio: 21 / 18.54;
+  background-color: var(--color-surface);
+  border: 0.05rem solid var(--color-border);
+  border-radius: 0.52rem;
+  box-shadow: 0 0.21rem 0.9rem 0 rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+}
+
+.error-message {
+  position: absolute;
+  top: 10%;
+  left: 68%;
+  color: var(--color-error);
+  font-weight: 700;
+  font-size: clamp(0.6rem, 3cqi, 0.89rem);
+  background-color: var(--color-background);
+  padding: 0.3rem;
+  z-index: 10;
+  max-width: 30%;
+  word-wrap: break-word;
+}
+
+/* Slats Visualization - Percentage based positioning with proper containment */
+.slats-visualization {
+  position: absolute;
+  top: 12%;
+  left: 5%;
+  width: 54%;
+  max-width: 54%;
+  height: 85%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.slats-visualization .slats-open {
+  background-image: repeating-linear-gradient(
+    var(--color-accent), 
+    var(--color-accent) min(0.52rem, 2cqi), 
+    transparent min(0.52rem, 2cqi), 
+    transparent min(0.7rem, 2.5cqi)
+  );
+  height: calc(var(--position) - 8%);
+  --border-width: clamp(0.8rem, 8%, 1.46rem);
+   border-top: 1.46vw solid var(--color-secondary);
+  border-radius: clamp(0.1rem, 0.5cqi, 0.16rem);
+}
+
+.slats-visualization .slats-closed {
+  background-image: repeating-linear-gradient(
+    var(--color-inactive), 
+    var(--color-inactive) min(0.52rem, 2cqi), 
+    transparent min(0.52rem, 2cqi), 
+    transparent min(0.7rem, 2.5cqi)
+  );
+  flex-grow: 1;
+}
+
+/* Slider Control - Percentage based */
+.slider-control {
+  position: absolute;
+  top: 12%;
+  left: 62%;
+  width: 3.5%;
+  height: 85%;
+  overflow: visible;
+}
+
+.slider-track {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(61, 66, 74, 0.1);
+  border-radius: 0.13rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.slider-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--position);
+  background-color: var(--color-primary);
+}
+
+.slider-dragger {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: clamp(0%, var(--position), calc(100% - 1.2rem));
+  width: 0.8rem;
+  aspect-ratio: 1 / 1.9;
+  background-color: var(--color-surface);
+  border: 0.05rem solid rgba(0, 0, 0, 0.62);
+  border-radius: 0.13rem;
+  z-index: 5;
+  pointer-events: all;
+}
+
+/* Motor Controls - Container query based with proper spacing */
+.motor-controls {
+  position: absolute;
+  top: 62%;
+  left: 68%;
+  right: 3%;
+  width: auto;
+  max-width: 35%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 1.5cqi, 0.6rem);
+}
+
+.position-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2%;
+}
+
+.position-label {
+  position: absolute;
+  top: -30%;
+  left: 10%;
+  font-size: clamp(0.5rem, 2.5cqi, 0.63rem);
+  background-color: var(--color-surface);
+  padding: 0 0.21rem;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.position-display {
+  width: 65%;
+  aspect-ratio: 4.38 / 3.49;
+  border: 0.05rem solid rgba(0, 0, 0, 0.5);
+  border-radius: 0.42rem;
+  background-color: rgba(217, 217, 217, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.position-value {
+  font-size: clamp(0.8rem, 6cqi, 1.51rem);
+  font-weight: 400;
+}
+
+.position-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8%;
+  margin-left: 5%;
+}
+
+.position-button {
+  position: relative;
+  width: clamp(1rem, 6cqi, 1.48rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.position-button .btn-bg,
+.position-button .btn-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.position-button .btn-icon {
+  transform: scale(0.5);
+}
+
+.quick-close-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 6% 8%;
+  background-color: var(--color-inactive);
+  border: 0.05rem solid rgba(0, 0, 0, 0.36);
+  border-radius: 0.42rem;
+  font-size: clamp(0.5rem, 2cqi, 0.65rem);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quick-close-button img {
+  width: clamp(0.8rem, 4cqi, 1.2rem);
+  height: auto;
+}
+
+/* Footer - Responsive */
+.dashboard-footer {
+  margin-top: auto;
+  /*padding-top: clamp(1rem, 3vw, 2rem);*/
+  display: flex;
+  justify-content: center;
+  border: 2px solid red;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-surface);
+  border: 0.07rem solid rgba(0, 0, 0, 0.36);
+  border-radius: 0.52rem;
+}
+
+.pagination-button {
+  background: none;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.pagination-button img {
+  width: clamp(0.8rem, 2vw, 1.2rem);
+  height: auto;
+}
+
+.pagination-text {
+  font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+  font-weight: 700;
+  padding: 0 0.63rem;
+}
+
+/* Responsive breakpoints for grid adjustments */
+@media (max-width: 1400px) {
+  .motors-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .motors-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  
+  .sidebar {
+    --sidebar-width: 3.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .motors-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    --sidebar-width: 3rem;
+    gap: 1.5rem;
+  }
+  
+  .motors-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .main-content {
+    padding: 0.5rem;
+  }
+}
+    </style>
+  <script src="global.js" defer></script>
+</head>
+<body>
+<section id="dashboard">
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="images/267b2eff963bd06a1cd44a79db67a48838608911.png" alt="Somfy Logo">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/MainDashboard/index.html" class="nav-item"  data-id="main">
+          <img src="images/temperature-control (1).png" alt="Checklist Icon">
+        </a>
+        <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/SensorDashboard/index.html" class="nav-item" data-id="sensor">
+          <div class="nav-item-icon-wrapper">
+            <img src="images/blinds1.png" alt="Layers Icon">
+          </div>
+        </a>
+        <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/LogDashbboard/index.html" class="nav-item" data-id="log">
+          <img src="images/file (1).png" alt="History Icon">
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="dashboard-header">
+        <h1 class="dashboard-title">Motor Status & control Dashboard</h1>
+      </header>
+
+      <div class="motors-grid">
+        <!-- Motor 1 -->
+        <article class="motor-card">
+          <header class="motor-card__header">
+            <h2 class="motor-card__title">Motor 1</h2>
+            <img src="images/37_2488.svg" alt="Success Status" class="status-icon">
+          </header>
+          <div class="motor-card__body">
+            <div class="slats-visualization" style="--position: 55%">
+              <div class="slats-open"></div>
+              <div class="slats-closed"></div>
+            </div>
+            <div class="slider-control" style="--position: 55%">
+              <div class="slider-track">
+                <div class="slider-fill"></div>
+              </div>
+              <div class="slider-dragger"></div>
+            </div>
+            <div class="motor-controls">
+              <div class="position-control">
+                <span class="position-label">Position</span>
+                <div class="position-display">
+                  <span class="position-value">55%</span>
+                </div>
+                <!--merged image-->
+                <div class="position-buttons">
+                  <button class="position-button">
+                    <img src="images/37_2470.svg" alt="Up arrow background" class="btn-bg">
+                    <img src="images/37_2471.svg" alt="Up arrow" class="btn-icon">
+                  </button>
+                  <button class="position-button">
+                    <img src="images/37_2475.svg" alt="Down arrow background" class="btn-bg">
+                    <img src="images/37_2476.svg" alt="Down arrow" class="btn-icon">
+                  </button>
+                </div>
+              </div>
+              <button class="quick-close-button">
+                <span>Quick Close</span>
+                <img src="images/37_2483.svg" alt="Quick close icon">
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Motor 2 -->
+        <article class="motor-card motor-card--error">
+          <header class="motor-card__header">
+            <h2 class="motor-card__title">Motor 2</h2>
+            <img src="images/37_2599.svg" alt="Error Status" class="status-icon">
+          </header>
+          <div class="motor-card__body">
+            <div class="error-message">Error: Fault its a very long alarm.</div>
+            <div class="slats-visualization" style="--position: 35%">
+              <div class="slats-open"></div>
+              <div class="slats-closed"></div>
+            </div>
+            <div class="slider-control" style="--position: 35%">
+              <div class="slider-track"><div class="slider-fill"></div></div>
+              <div class="slider-dragger"></div>
+            </div>
+            <div class="motor-controls">
+              <div class="position-control">
+                <span class="position-label">Position</span>
+                <div class="position-display"><span class="position-value">35%</span></div>
+                <!--merged image-->
+                <div class="position-buttons">
+                  <button class="position-button"><img src="images/37_2580.svg" class="btn-bg"><img src="images/37_2581.svg" class="btn-icon"></button>
+                  <button class="position-button"><img src="images/37_2585.svg" class="btn-bg"><img src="images/37_2586.svg" class="btn-icon"></button>
+                </div>
+              </div>
+              <button class="quick-close-button"><span>Quick Close</span><img src="images/37_2593.svg"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Motor 3 -->
+        <article class="motor-card">
+          <!--<header class="motor-card__header">-->
+          <!--  <h2 class="motor-card__title">Motor 3</h2>-->
+          <!--  <img src="images/37_2718.svg" alt="Success Status" class="status-icon">-->
+          <!--</header>-->
+          <!--<div class="motor-card__body">-->
+          <!--  <div class="slats-visualization" style="--position: 90%"><div class="slats-open"></div><div class="slats-closed"></div></div>-->
+          <!--  <div class="slider-control" style="--position: 90%"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-dragger"></div></div>-->
+          <!--  <div class="motor-controls">-->
+          <!--    <div class="position-control">-->
+          <!--      <span class="position-label">Position</span>-->
+          <!--      <div class="position-display"><span class="position-value">90%</span></div>-->
+          <!--      merged image-->
+          <!--      <div class="position-buttons">-->
+          <!--        <button class="position-button"><img src="images/37_2700.svg" class="btn-bg"><img src="images/37_2701.svg" class="btn-icon"></button>-->
+          <!--        <button class="position-button"><img src="images/37_2705.svg" class="btn-bg"><img src="images/37_2706.svg" class="btn-icon"></button>-->
+          <!--      </div>-->
+          <!--    </div>-->
+          <!--    <button class="quick-close-button"><span>Quick Close</span><img src="images/37_2713.svg"></button>-->
+          <!--  </div>-->
+          <!--</div>-->
+        </article>
+
+        <!-- Motor 4 -->
+        <!--<article class="motor-card">-->
+        <!--  <header class="motor-card__header">-->
+        <!--    <h2 class="motor-card__title">Motor 4</h2>-->
+        <!--    <img src="images/37_2830.svg" alt="Success Status" class="status-icon">-->
+        <!--  </header>-->
+        <!--  <div class="motor-card__body">-->
+        <!--    <div class="slats-visualization" style="--position: 0%"><div class="slats-open"></div><div class="slats-closed"></div></div>-->
+        <!--    <div class="slider-control" style="--position: 0%"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-dragger"></div></div>-->
+        <!--    <div class="motor-controls">-->
+        <!--      <div class="position-control">-->
+        <!--        <span class="position-label">Position</span>-->
+        <!--        <div class="position-display"><span class="position-value">0%</span></div>-->
+                <!--merged image-->
+        <!--        <div class="position-buttons">-->
+        <!--          <button class="position-button"><img src="images/37_2812.svg" class="btn-bg"><img src="images/37_2813.svg" class="btn-icon"></button>-->
+        <!--          <button class="position-button"><img src="images/37_2817.svg" class="btn-bg"><img src="images/37_2818.svg" class="btn-icon"></button>-->
+        <!--        </div>-->
+        <!--      </div>-->
+        <!--      <button class="quick-close-button"><span>Quick Close</span><img src="images/37_2825.svg"></button>-->
+        <!--    </div>-->
+        <!--  </div>-->
+        <!--</article>-->
+
+        <!-- Motor 5 -->
+        <!--<article class="motor-card">-->
+        <!--  <header class="motor-card__header">-->
+        <!--    <h2 class="motor-card__title">Motor 5</h2>-->
+        <!--    <img src="images/37_2542.svg" alt="Success Status" class="status-icon">-->
+        <!--  </header>-->
+        <!--  <div class="motor-card__body">-->
+        <!--    <div class="slats-visualization" style="--position: 65%"><div class="slats-open"></div><div class="slats-closed"></div></div>-->
+        <!--    <div class="slider-control" style="--position: 65%"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-dragger"></div></div>-->
+        <!--    <div class="motor-controls">-->
+        <!--      <div class="position-control">-->
+        <!--        <span class="position-label">Position</span>-->
+        <!--        <div class="position-display"><span class="position-value">65%</span></div>-->
+                <!--merged image-->
+        <!--        <div class="position-buttons">-->
+        <!--          <button class="position-button"><img src="images/37_2524.svg" class="btn-bg"><img src="images/37_2525.svg" class="btn-icon"></button>-->
+        <!--          <button class="position-button"><img src="images/37_2529.svg" class="btn-bg"><img src="images/37_2530.svg" class="btn-icon"></button>-->
+        <!--        </div>-->
+        <!--      </div>-->
+        <!--      <button class="quick-close-button"><span>Quick Close</span><img src="images/37_2537.svg"></button>-->
+        <!--    </div>-->
+        <!--  </div>-->
+        <!--</article>-->
+
+        <!-- Motor 6 -->
+        <!--<article class="motor-card">-->
+        <!--  <header class="motor-card__header">-->
+        <!--    <h2 class="motor-card__title">Motor 6</h2>-->
+        <!--    <img src="images/37_2654.svg" alt="Success Status" class="status-icon">-->
+        <!--  </header>-->
+        <!--  <div class="motor-card__body">-->
+        <!--    <div class="slats-visualization" style="--position: 100%"><div class="slats-open"></div><div class="slats-closed"></div></div>-->
+        <!--    <div class="slider-control" style="--position: 100%"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-dragger"></div></div>-->
+        <!--    <div class="motor-controls">-->
+        <!--      <div class="position-control">-->
+        <!--        <span class="position-label">Position</span>-->
+        <!--        <div class="position-display"><span class="position-value">100%</span></div>-->
+                <!--merged image-->
+        <!--        <div class="position-buttons">-->
+        <!--          <button class="position-button"><img src="images/37_2636.svg" class="btn-bg"><img src="images/37_2637.svg" class="btn-icon"></button>-->
+        <!--          <button class="position-button"><img src="images/37_2641.svg" class="btn-bg"><img src="images/37_2642.svg" class="btn-icon"></button>-->
+        <!--        </div>-->
+        <!--      </div>-->
+        <!--      <button class="quick-close-button"><span>Quick Close</span><img src="images/37_2649.svg"></button>-->
+        <!--    </div>-->
+        <!--  </div>-->
+        <!--</article>-->
+
+        <!-- Motor 7 -->
+        <!--<article class="motor-card motor-card--error">-->
+        <!--  <header class="motor-card__header">-->
+        <!--    <h2 class="motor-card__title">Motor 7</h2>-->
+        <!--    <img src="images/37_2775.svg" alt="Error Status" class="status-icon">-->
+        <!--  </header>-->
+        <!--  <div class="motor-card__body">-->
+        <!--    <div class="error-message">Error: Fault</div>-->
+        <!--    <div class="slats-visualization" style="--position: 55%"><div class="slats-open"></div><div class="slats-closed"></div></div>-->
+        <!--    <div class="slider-control" style="--position: 55%"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-dragger"></div></div>-->
+        <!--    <div class="motor-controls">-->
+        <!--      <div class="position-control">-->
+        <!--        <span class="position-label">Position</span>-->
+        <!--        <div class="position-display"><span class="position-value">55%</span></div>-->
+                <!--merged image-->
+        <!--        <div class="position-buttons">-->
+        <!--          <button class="position-button"><img src="images/37_2756.svg" class="btn-bg"><img src="images/37_2757.svg" class="btn-icon"></button>-->
+        <!--          <button class="position-button"><img src="images/37_2761.svg" class="btn-bg"><img src="images/37_2762.svg" class="btn-icon"></button>-->
+        <!--        </div>-->
+        <!--      </div>-->
+        <!--      <button class="quick-close-button"><span>Quick Close</span><img src="images/37_2769.svg"></button>-->
+        <!--    </div>-->
+        <!--  </div>-->
+        <!--</article>-->
+
+        <!-- Motor 8 -->
+        <!--<article class="motor-card">-->
+        <!--  <header class="motor-card__header">-->
+        <!--    <h2 class="motor-card__title">Motor 8</h2>-->
+        <!--    <img src="images/37_2884.svg" alt="Success Status" class="status-icon">-->
+        <!--  </header>-->
+        <!--  <div class="motor-card__body">-->
+        <!--    <div class="slats-visualization" style="--position: 35%"><div class="slats-open"></div><div class="slats-closed"></div></div>-->
+        <!--    <div class="slider-control" style="--position: 35%"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-dragger"></div></div>-->
+        <!--    <div class="motor-controls">-->
+        <!--      <div class="position-control">-->
+        <!--        <span class="position-label">Position</span>-->
+        <!--        <div class="position-display"><span class="position-value">35%</span></div>-->
+                <!--merged image-->
+        <!--        <div class="position-buttons">-->
+        <!--          <button class="position-button"><img src="images/37_2866.svg" class="btn-bg"><img src="images/37_2867.svg" class="btn-icon"></button>-->
+        <!--          <button class="position-button"><img src="images/37_2871.svg" class="btn-bg"><img src="images/37_2872.svg" class="btn-icon"></button>-->
+        <!--        </div>-->
+        <!--      </div>-->
+        <!--      <button class="quick-close-button"><span>Quick Close</span><img src="images/37_2879.svg"></button>-->
+        <!--    </div>-->
+        <!--  </div>-->
+        <!--</article>-->
+
+        <!--<article class="motor-card">-->
+        <!--  <header class="motor-card__header">-->
+        <!--    <h2 class="motor-card__title">Motor 8</h2>-->
+        <!--    <img src="images/37_2884.svg" alt="Success Status" class="status-icon">-->
+        <!--  </header>-->
+        <!--  <div class="motor-card__body">-->
+        <!--    <div class="slats-visualization" style="--position: 35%"><div class="slats-open"></div><div class="slats-closed"></div></div>-->
+        <!--    <div class="slider-control" style="--position: 35%"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-dragger"></div></div>-->
+        <!--    <div class="motor-controls">-->
+        <!--      <div class="position-control">-->
+        <!--        <span class="position-label">Position</span>-->
+        <!--        <div class="position-display"><span class="position-value">35%</span></div>-->
+                <!--merged image-->
+        <!--        <div class="position-buttons">-->
+        <!--          <button class="position-button"><img src="images/37_2866.svg" class="btn-bg"><img src="images/37_2867.svg" class="btn-icon"></button>-->
+        <!--          <button class="position-button"><img src="images/37_2871.svg" class="btn-bg"><img src="images/37_2872.svg" class="btn-icon"></button>-->
+        <!--        </div>-->
+        <!--      </div>-->
+        <!--      <button class="quick-close-button"><span>Quick Close</span><img src="images/37_2879.svg"></button>-->
+        <!--    </div>-->
+        <!--  </div>-->
+        <!--</article>-->
+      </div>
+
+      <footer class="dashboard-footer">
+        <nav class="pagination">
+          <button class="pagination-button">
+            <img src="images/37_2657.svg" alt="Previous Page">
+          </button>
+          <span class="pagination-text">Page 1</span>
+          <button class="pagination-button">
+            <img src="images/37_2660.svg" alt="Next Page">
+          </button>
+        </nav>
+      </footer>
+    </main>
+  </div>
+</section>
+
+<script type="text/javascript" 
+        data-main="/module/bajaScript/rc/plugin/baja" 
+        src="file:^rc/requireJs.js"></script>
+        
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log("✅ DOM fully loaded");
+
+    const navItems = document.querySelectorAll('.nav-item');
+    console.log("Found nav items:", navItems.length);
+
+    const savedActive = localStorage.getItem('activeNav');
+    console.log("Saved active from localStorage:", savedActive);
+
+    // Determine which item should be active by default
+    let defaultActiveSelector = savedActive || '.nav-item[data-id="main"]';
+    const defaultActiveItem = document.querySelector(defaultActiveSelector);
+
+    if (defaultActiveItem) {
+        console.log("Restoring default active item:", defaultActiveItem);
+        setActive(defaultActiveItem);
+    } else {
+        console.log("⚠️ No element found for defaultActiveSelector:", defaultActiveSelector);
+    }
+
+    navItems.forEach(item => {
+        console.log("Attaching click handler to:", item);
+
+        item.addEventListener('click', function() {
+            console.log("👉 Clicked nav item:", this, "with data-id:", this.dataset.id);
+
+            // Save clicked item selector
+            const selector = `.nav-item[data-id="${this.dataset.id}"]`;
+            localStorage.setItem('activeNav', selector);
+            console.log("Saved to localStorage:", selector);
+
+            setActive(this);
+        });
+    });
+
+    function setActive(item) {
+        console.log("🔹 Setting active for item:", item);
+
+        navItems.forEach(nav => {
+            console.log("   - Removing active from:", nav);
+            nav.classList.remove('active');
+
+            const wrapper = nav.querySelector('.nav-item-icon-wrapper');
+            if (wrapper) {
+                console.log("   - Found wrapper, removing it from:", nav);
+
+                const img = wrapper.querySelector('img');
+                if (img) {
+                    console.log("   - Moving image back to nav item:", img);
+                    nav.appendChild(img);
+                }
+
+                wrapper.remove();
+                console.log("   - Wrapper removed");
+            }
+        });
+
+        console.log("✅ Adding active class to clicked item");
+        item.classList.add('active');
+
+        const img = item.querySelector('img');
+        if (img && !item.querySelector('.nav-item-icon-wrapper')) {
+            console.log("   - Wrapping image inside .nav-item-icon-wrapper");
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'nav-item-icon-wrapper';
+
+            item.appendChild(wrapper);
+            wrapper.appendChild(img);
+
+            console.log("   - Image wrapped successfully");
+        } else {
+            console.log("   - No image found or wrapper already exists");
+        }
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Dashboard</title>
+    <script src="js/tailwind.js"></script>
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min'
+            },
+            hbs: {
+                disableI18n: true
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .log-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .log-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .icon {
+            margin-right: 0.5rem;
+        }
+
+        .error-card {
+            background-color: #fee2e2;
+            border-left: 4px solid #ef4444;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #374151;
+            display: flex;
+            align-items: center;
+        }
+
+        .error-section {
+            background-color: #fff5f5;
+            border-left: 4px solid #ef4444;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-weight: 500;
+        }
+
+        .subtype-icon {
+            margin-right: 0.5rem;
+            color: #4b5563;
+        }
+
+        /* Dropdown Styles */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #f9f9f9;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #333;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .dropdown-button:hover {
+            color: #3b82f6;
+        }
+
+        /* Pagination styles */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .pagination-button {
+            padding: 8px 12px;
+            margin: 0 5px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .pagination-button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+        .pagination-button.active {
+            background-color: #1d4ed8;
+        }
+
+        /* Alarm card styles */
+        .alarm-card {
+            transition: all 0.3s ease;
+        }
+        .alarm-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .card-title {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        .card-text {
+            color: #4b5563;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 p-4 sm:p-6">
+    <!-- Navbar -->
+    <div class="container-fluid">
+        <nav class="bg-white fixed top-0 left-0 right-0 shadow-md p-2 mb-0 z-10">
+            <div class="flex justify-between items-center">
+                <a class="flex items-center" href="#">
+                    <img src="Images/somfy1.jpeg" alt="Logo" class="h-8">
+                </a>
+                <h1 class="text-2xl font-bold">Log Status Dashboard</h1>
+                <div class="dropdown relative">
+                    <button id="dropdownButton" class="bg-white p-2 rounded-lg hover:bg-gray-50 focus:outline-none" aria-label="Toggle dropdown">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                    <div class="dropdown-content mt-2">
+                        <a href="../index.html">Main Dashboard</a>
+                        <a href="mainMotorStatus.html">Motor Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    
+        <!-- Main Content -->
+        <div class="mt-16 mb-2">
+            <!-- Log Cards -->
+            <div class="flex flex-wrap -mx-2 mb-1">
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <div class="border-l-4 border-blue-500 shadow-lg h-full bg-white rounded-lg">
+                        <div class="p-6 flex items-center justify-between">
+                            <div>
+                                <div class="text-xl font-semibold text-blue-600 uppercase tracking-wide">Energy Consumed</div>
+                                <div class="mt-2">
+                                    <span class="text-xl font-bold text-gray-800" id="roomTemp">0</span>
+                                    <span class="text-lg text-gray-600 ml-2">kWh</span>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <img src="Images/Screenshot 2025-02-24 123108.png" alt="KWh Consumed" class="w-20 h-20 opacity-90">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <div class="border-l-4 border-green-500 shadow-lg h-full bg-white rounded-lg">
+                        <div class="p-6 flex items-center justify-between">
+                            <div>
+                                <div class="text-xl font-semibold text-green-600 uppercase tracking-wide">Energy Saved</div>
+                                <div class="mt-2">
+                                    <span class="text-xl font-bold text-gray-800">0</span>
+                                    <span class="text-lg text-gray-600 ml-2">kWh</span>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <img src="Images/Screenshot 2025-02-24 123215.png" alt="Energy Saved" class="w-20 h-20 opacity-90">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+              
+            <div class="h-auto overflow-none mt-0">
+                <!-- Alarm Cards Section with Pagination -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold text-gray-800">Alarm Messages</h2>
+                        <div id="alarmPaginationInfo" class="text-gray-500"></div>
+                    </div>
+                    <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    <div id="alarmPagination" class="pagination-container"></div>
+                </div>
+
+                <!-- Log History Section with Pagination -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold text-gray-800">Error Log History</h2>
+                        <div id="logPaginationInfo" class="text-gray-500"></div>
+                    </div>
+                    <div id="log-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                    <div id="logPagination" class="pagination-container"></div>
+                </div>
+            </div>
+        </div>
+    
+        <footer class="text-center text-sm bottom-0 left-0 right-0 p-2 mb-0 z-10 mt-2 text-gray-600">
+            Designed And Developed By &copy Ked Technology
+        </footer>
+    </div>
+
+    <script type="text/javascript" 
+            data-main="/module/bajaScript/rc/plugin/baja" 
+            src="file:^rc/requireJs.js"></script>
+    <script>
+        // Global variables
+        let alarmData = []; // Stores all alarm messages
+        let logData = [];   // Stores error logs
+        
+        // Pagination variables
+        let currentAlarmPage = 1;
+        let currentLogPage = 1;
+        const itemsPerPage = 12;
+
+        // DOM elements
+        const cardsContainer = document.getElementById('cardsContainer');
+        const logContainer = document.getElementById('log-container');
+        const alarmPagination = document.getElementById('alarmPagination');
+        const logPagination = document.getElementById('logPagination');
+        const alarmPaginationInfo = document.getElementById('alarmPaginationInfo');
+        const logPaginationInfo = document.getElementById('logPaginationInfo');
+
+        // Initialize the dashboard
+        fetchAlarmData();
+
+        function fetchAlarmData() {
+            require(["baja!"], function (baja) {
+                console.log("BajaScript is ready");
+
+                var query = baja.Ord.make("local:|fox:|alarm:|bql:select *");
+                console.log("Query created:", query.toString());
+
+                query.get().then(function (table) {
+                    console.log("Query result received:", table);
+
+                    if (!table || typeof table.cursor !== "function") {
+                        console.error("Error: The result is not a valid table.");
+                        return;
+                    }
+
+                    var columns = table.getColumns();
+                    console.log("Columns extracted:", columns.map(col => col.getName()));
+
+                    console.log("Fetching alarm data...");
+                    alarmData = [];
+                    logData = [];
+                    
+                    return table.cursor({
+                        each: function () {
+                            let alarmEntry = {};
+                            let logEntry = {};
+                            let msgText = "";
+                            let timestamp = "";
+                            
+                            for (let columnIndex = 0; columnIndex < columns.length; columnIndex++) {
+                                let columnName = columns[columnIndex].getName();
+                                let cellData = this.get(columnName);
+                                
+                                // Store all column data
+                                alarmEntry[columnName.toLowerCase()] = cellData;
+                                logEntry[columnName.toLowerCase()] = cellData;
+                                
+                                // Get timestamp if available
+                                if (columnName.toLowerCase() === "timestamp") {
+                                    timestamp = cellData;
+                                }
+                                
+                                if (columnName === "alarmData") {
+                                    let cellDataStr = String(cellData);
+                                    
+                                    // Extract "msgText" value
+                                    let match = cellDataStr.match(/msgText=([^,]*)/);
+                                    msgText = match ? match[1] : "No message found";
+                                    alarmEntry.message = msgText;
+                                    
+                                    // Add to logData if it's an error
+                                    if (msgText.toLowerCase().includes("error")) {
+                                        logEntry.error = msgText;
+                                        logData.push(logEntry);
+                                    }
+                                }
+                            }
+                            
+                            // Format timestamp if available
+                            if (timestamp) {
+                                try {
+                                    const date = new Date(timestamp);
+                                    alarmEntry.formattedTimestamp = date.toLocaleString();
+                                } catch (e) {
+                                    alarmEntry.formattedTimestamp = "Invalid date";
+                                }
+                            } else {
+                                alarmEntry.formattedTimestamp = "No timestamp";
+                            }
+                            
+                            alarmData.push(alarmEntry);
+                        },
+                        limit: 100
+                    });
+                }).then(function () {
+                    console.log("Data loaded successfully");
+                    console.log(`Total alarms: ${alarmData.length}, Error logs: ${logData.length}`);
+                    
+                    // Sort data by timestamp (newest first)
+                    alarmData.sort((a, b) => {
+                        return new Date(b.timestamp || 0) - new Date(a.timestamp || 0);
+                    });
+                    
+                    logData.sort((a, b) => {
+                        return new Date(b.timestamp || 0) - new Date(a.timestamp || 0);
+                    });
+                    
+                    // Display data with pagination
+                    displayAlarmCards();
+                    displayLogCards();
+                    
+                }).catch(function (error) {
+                    console.error("Error fetching alarm data:", error);
+                });
+            });
+        }
+
+        function displayAlarmCards() {
+            const totalPages = Math.ceil(alarmData.length / itemsPerPage);
+            const start = (currentAlarmPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const currentPageData = alarmData.slice(start, end);
+            
+            cardsContainer.innerHTML = '';
+            
+            currentPageData.forEach((alarm, index) => {
+                const card = document.createElement('div');
+                card.className = `alarm-card bg-white rounded-lg shadow-md p-4`;
+                
+                card.innerHTML = `
+                    <div class="card-body">
+                        <h5 class="card-title text-lg font-semibold mb-2">Alarm ${start + index + 1}</h5>
+                        <p class="card-text text-gray-700">${alarm.message || 'No message'}</p>
+                        <div class="mt-3 text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i> ${alarm.formattedTimestamp}
+                        </div>
+                    </div>
+                `;
+                
+                cardsContainer.appendChild(card);
+            });
+            
+            updatePagination(alarmPagination, currentAlarmPage, totalPages, 'alarm');
+            updatePaginationInfo(alarmPaginationInfo, alarmData.length, currentAlarmPage, itemsPerPage, 'alarms');
+        }
+
+        function displayLogCards() {
+            const totalPages = Math.ceil(logData.length / itemsPerPage);
+            const start = (currentLogPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const currentPageData = logData.slice(start, end);
+            
+            logContainer.innerHTML = '';
+            
+            currentPageData.forEach((log, index) => {
+                const card = document.createElement('div');
+                card.className = `log-card bg-white shadow-lg rounded-lg p-4 sm:p-6 transition-transform duration-300`;
+
+                // Format timestamp if available
+                let timestampDisplay = "No timestamp";
+                if (log.timestamp) {
+                    try {
+                        const date = new Date(log.timestamp);
+                        timestampDisplay = date.toLocaleString();
+                    } catch (e) {
+                        timestampDisplay = "Invalid date";
+                    }
+                }
+
+                card.innerHTML = `
+                    <div class="text-xl mb-1 text-gray-800 font-semibold">${log.type || ''} ${log.name || ''} ${log.subtype || ''}</div>
+                    <div class="text-red-600 mb-1">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        <strong>Error:</strong> ${log.error || 'No error message'}
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="text-gray-500">Timestamp: ${timestampDisplay}</div>
+                        <div class="text-gray-500">Date: ${log.date || 'N/A'}</div>
+                        <div class="text-gray-500">Time: ${log.time || 'N/A'}</div>
+                    </div>
+                `;
+                
+                logContainer.appendChild(card);
+            });
+            
+            updatePagination(logPagination, currentLogPage, totalPages, 'log');
+            updatePaginationInfo(logPaginationInfo, logData.length, currentLogPage, itemsPerPage, 'errors');
+        }
+
+        function updatePagination(paginationElement, currentPage, totalPages, type) {
+            paginationElement.innerHTML = '';
+
+            if (totalPages <= 1) return;
+
+            // Previous button
+            const prevButton = document.createElement('button');
+            prevButton.className = 'pagination-button';
+            prevButton.innerHTML = '&laquo; Previous';
+            prevButton.disabled = currentPage === 1;
+            prevButton.addEventListener('click', () => {
+                if (type === 'alarm') {
+                    currentAlarmPage--;
+                    displayAlarmCards();
+                } else {
+                    currentLogPage--;
+                    displayLogCards();
+                }
+            });
+            paginationElement.appendChild(prevButton);
+
+            // Page numbers
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+
+            // First page button
+            if (startPage > 1) {
+                const firstButton = document.createElement('button');
+                firstButton.className = 'pagination-button';
+                firstButton.textContent = '1';
+                firstButton.addEventListener('click', () => {
+                    if (type === 'alarm') {
+                        currentAlarmPage = 1;
+                        displayAlarmCards();
+                    } else {
+                        currentLogPage = 1;
+                        displayLogCards();
+                    }
+                });
+                paginationElement.appendChild(firstButton);
+
+                if (startPage > 2) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.className = 'px-3 py-2';
+                    ellipsis.textContent = '...';
+                    paginationElement.appendChild(ellipsis);
+                }
+            }
+
+            // Numbered buttons
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.className = `pagination-button ${currentPage === i ? 'active' : ''}`;
+                pageButton.textContent = i;
+                pageButton.addEventListener('click', () => {
+                    if (type === 'alarm') {
+                        currentAlarmPage = i;
+                        displayAlarmCards();
+                    } else {
+                        currentLogPage = i;
+                        displayLogCards();
+                    }
+                });
+                paginationElement.appendChild(pageButton);
+            }
+
+            // Last page button
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.className = 'px-3 py-2';
+                    ellipsis.textContent = '...';
+                    paginationElement.appendChild(ellipsis);
+                }
+
+                const lastButton = document.createElement('button');
+                lastButton.className = 'pagination-button';
+                lastButton.textContent = totalPages;
+                lastButton.addEventListener('click', () => {
+                    if (type === 'alarm') {
+                        currentAlarmPage = totalPages;
+                        displayAlarmCards();
+                    } else {
+                        currentLogPage = totalPages;
+                        displayLogCards();
+                    }
+                });
+                paginationElement.appendChild(lastButton);
+            }
+
+            // Next button
+            const nextButton = document.createElement('button');
+            nextButton.className = 'pagination-button';
+            nextButton.innerHTML = 'Next &raquo;';
+            nextButton.disabled = currentPage === totalPages;
+            nextButton.addEventListener('click', () => {
+                if (type === 'alarm') {
+                    currentAlarmPage++;
+                    displayAlarmCards();
+                } else {
+                    currentLogPage++;
+                    displayLogCards();
+                }
+            });
+            paginationElement.appendChild(nextButton);
+        }
+
+        function updatePaginationInfo(infoElement, totalItems, currentPage, itemsPerPage, itemType) {
+            const start = (currentPage - 1) * itemsPerPage + 1;
+            const end = Math.min(currentPage * itemsPerPage, totalItems);
+            infoElement.textContent = `Showing ${start}-${end} of ${totalItems} ${itemType}`;
+        }
+    </script>
+</body>
+</html>

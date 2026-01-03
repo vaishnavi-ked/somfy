@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generated Page</title>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensor Status Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="file:^rc/SomfyDashbords/global.css">
+ 
+<script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min',
+                "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min"
+                // "baja!schedule:Schedule": "/module/bajaScript/rc/schedule/Schedule",
+            },
+            hbs: {
+                disableI18n: true
+            },
+            shim: {
+    "bootstrap": {
+      deps: ["jquery"]
+    }
+  }
+        };
+        console.log("RequireJS paths set:", require);
+    </script>
+    <style>
+        @font-face {
+  font-family: 'BlairITC';
+  src: url('file:^rc/SomfyDashbords/public/Blair ITC Medium/Blair ITC Medium.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+/* Define the font */
+@font-face {
+  font-family: 'Poppins';
+  src: url('file:^rc/SomfyDashbords/public/fonts/Poppins-Regular.ttf') format('truetype'); /* or .otf if using OpenType */
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('file:^rc/SomfyDashbords/public/fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Helvetica';
+  src: url('file:^rc/SomfyDashbords/public/fonts/Helvetica-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ProximaNovaA-Thin';
+  src: url('file:^rc/SomfyDashbords/public/fonts/ProximaNovaA-Thin.ttf') format('truetype'); /* or .otf if using OpenType */
+  font-weight: 100;
+  font-style: normal;
+}
+
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+  <aside class="sidebar">
+  <div class="sidebar-logo">
+    <img src="public/Images/sesnsors/267b2eff963bd06a1cd44a79db67a48838608911.png" alt="Somfy Logo">
+  </div>
+  <nav class="sidebar-nav">
+    <a href="file:^rc/SomfyDashbords/index.html" class="nav-item active">
+      <img src="public/Images/sesnsors/microchip (1).png"  class="custom-icon" alt="Dashboard Icon">
+    </a>
+    <a href="file:^rc/SomfyDashbords/public/mainMotorStatus1.html" class="nav-item">
+       <img src="public/Images/sesnsors/jalousie.png "  class="custom-icon" alt="blinds">
+    </a>
+    <a href="file:^rc/SomfyDashbords/public/newlog.html" class="nav-item">
+       <img src="public/Images/sesnsors/log.png "  class="custom-icon" alt="history">
+    </a>
+  </nav>
+</aside>
+<main>
+  <header class="dashboard-header">
+    <h1 class="dashboard-title">Sensor Status Dashboard</h1>
+  </header>
+  <div class="widget-grid">
+    <article class="widget-card">
+      <div class="widget-title-container">
+        <img src="public/Images/sesnsors/37_2330.svg" alt="Sun icon">
+        <h2 class="widget-title">Lux Level</h2>
+      </div>
+      <div class="lux-level-gauge">
+        <!--merged image-->
+        <div class="lux-level-gauge-images">
+          <img src="public/Images/sesnsors/37_2233.svg" alt="Rose background" class="gauge-img img-1">
+          <img src="public/Images/sesnsors/37_2234.svg" alt="16 direction line" class="gauge-img img-2">
+          <img src="public/Images/sesnsors/37_2241.svg" alt="16 direction range" class="gauge-img img-3">
+          <img src="public/Images/sesnsors/37_2242.svg" alt="WE line" class="gauge-img img-4">
+          <img src="public/Images/sesnsors/37_2243.svg" alt="NS line" class="gauge-img img-5">
+          <img src="public/Images/sesnsors/37_2244.svg" alt="Rose border" class="gauge-img img-6">
+          <img src="public/Images/sesnsors/37_2245.png" alt="Logo group" class="gauge-img img-7">
+          <img src="public/Images/sesnsors/37_2259.svg" alt="WE pointer" class="gauge-img img-8">
+          <img src="public/Images/sesnsors/37_2262.svg" alt="NS pointer" class="gauge-img img-9">
+        </div>
+        <div class="gauge-label north-value">400</div>
+        <div class="gauge-label north-text">NORTH</div>
+        <div class="gauge-label east-value">300</div>
+        <div class="gauge-label east-text">EAST</div>
+        <div class="gauge-label south-value">350</div>
+        <div class="gauge-label south-text">SOUTH</div>
+        <div class="gauge-label west-value">450</div>
+        <div class="gauge-label west-text">WEST</div>
+        <div class="gauge-center-icon">
+          <img src="public/Images/sesnsors/37_2267.svg" alt="Sun filled icon">
+        </div>
+        <div class="lux-unit-label">*lux</div>
+      </div>
+    </article>
+
+    <article class="widget-card">
+      <div class="widget-title-container">
+        <img src="public/Images/sesnsors/37_2350.svg" alt="Temperature icon">
+        <h2 class="widget-title">Temperature</h2>
+      </div>
+      <div class="temp-gauge">
+  <svg viewBox="0 0 200 200" class="temp-gauge-bg">
+    <defs>
+      
+      <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#DAEE77" />
+        <stop offset="26%" stop-color="#B3FE00" />
+        <stop offset="44%" stop-color="#FFE620" />
+        <stop offset="70%" stop-color="#FF9500" />
+        <stop offset="100%" stop-color="#FA114F" />
+      </linearGradient>
+
+     
+      <filter id="gaugeShadow" x="-50%" y="-50%" width="200%" height="200%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#999" flood-opacity="0.5"/>
+      </filter>
+    </defs>
+
+   
+    <path id="gaugeArc"
+          fill="none"
+          stroke="url(#gaugeGradient)"
+          stroke-width="20"
+          stroke-linecap="round" />
+
+   
+    <circle id="gaugePointer" r="8" class="temp-gauge-indicator" fill="#22c55e" />
+  </svg>
+
+
+  <div class="temp-gauge-text">
+    <p class="temp-value" id="tempText">22°C</p>
+    <p class="temp-desc">optimal temperature</p>
+  </div>
+</div>
+
+      <!-- <div class="temp-gauge">
+        <img src="public/Images/sesnsors/37_2310.svg" alt="Temperature gauge" class="temp-gauge-bg">
+        <img src="public/Images/sesnsors/37_2311.svg" alt="Temperature indicator" class="temp-gauge-indicator">
+        <div class="temp-gauge-text">
+          <p class="temp-value">22°C</p>
+          <p class="temp-desc">optimal temperature</p>
+        </div>
+      </div> -->
+    </article>
+
+    <article class="widget-card">
+      <div class="widget-title-container">
+        <img src="public/Images/sesnsors/37_2354.svg" alt="People icon">
+        <h2 class="widget-title">Occupancy</h2>
+      </div>
+      <div class="occupancy-grid">
+    <div class="occupancy-zone zone1">
+      <p class="people-count">5 <span class="people-text">people</span></p>
+      <p class="zone-label">Zone 1</p>
+    </div>
+    <div class="occupancy-zone zone2">
+      <p class="people-count">8 <span class="people-text">people</span></p>
+      <p class="zone-label">Zone 2</p>
+    </div>
+    <div class="occupancy-zone zone3">
+      <p class="people-count">3 <span class="people-text">people</span></p>
+      <p class="zone-label">Zone 3</p>
+    </div>
+    <div class="occupancy-zone zone4">
+      <p class="people-count">4 <span class="people-text">people</span></p>
+      <p class="zone-label">Zone 4</p>
+    </div>
+</div>
+
+    </article>
+
+    <article class="widget-card">
+      <div class="widget-title-container">
+        <img src="public/Images/sesnsors/37_2334.svg" alt="Bulb icon">
+        <h2 class="widget-title">Light Level</h2>
+      </div>
+      <div class="light-level-grid-container">
+        <div class="light-level-grid">
+          <div class="light-level-box"><p>150 <span>lux</span></p></div>
+          <div class="light-level-box"><p>100 <span>lux</span></p></div>
+          <div class="light-level-box"><p>200 <span>lux</span></p></div>
+          <div class="light-level-box"><p>170 <span>lux</span></p></div>
+        </div>
+        <img src="public/Images/sesnsors/37_2272.svg" class="light-level-line-v" alt="Vertical line">
+        <img src="public/Images/sesnsors/37_2273.svg" class="light-level-line-h" alt="Horizontal line">
+        <img src="public/Images/sesnsors/37_2276.svg" class="light-level-center-icon" alt="Bulb icon">
+      </div>
+    </article>
+
+    <article class="widget-card wind-card">
+      <div class="widget-title-container">
+        <img src="public/Images/sesnsors/37_2289.svg" alt="Wind icon">
+        <h2 class="widget-title">Wind</h2>
+      </div>
+      <div class="wind-details">
+        <p class="wind-speed">
+          <span class="value">22</span>
+          <span class="unit">Km/h</span>
+        </p>
+        <p class="wind-direction">North-East</p>
+      </div>
+    </article>
+
+    <article class="widget-card">
+      <div class="widget-title-container">
+        <img src="public/Images/sesnsors/37_2345.svg" alt="Rain icon">
+        <h2 class="widget-title">Rain Status</h2>
+      </div>
+      <div class="rain-gauge">
+  <div class="rain-gauge-images">
+    <svg viewBox="0 0 200 200">
+      <defs>
+        <!-- Gradient -->
+        <linearGradient id="gaugeGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#DAEE77" />
+          <stop offset="26%" stop-color="#B3FE00" />
+          <stop offset="44%" stop-color="#FFE620" />
+          <stop offset="70%" stop-color="#FF9500" />
+          <stop offset="100%" stop-color="#FA114F" />
+        </linearGradient>
+
+        <!-- Shadow filter -->
+        <filter id="gaugeShadow1" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#999" flood-opacity="0.5"/>
+        </filter>
+      </defs>
+
+      <!-- Background arc -->
+      <path id="gaugeArcBg1" fill="none" stroke="#a0c8f0" stroke-width="20" stroke-linecap="round"/>
+      
+      <!-- Gauge arc path -->
+      <path id="gaugeArc1" d="" fill="none" stroke="url(#gaugeGradient1)" stroke-width="20" stroke-linecap="round"/>
+
+      <!-- Pointer Circle -->
+      <circle id="gaugePointer1" r="8" class="pointer2" fill="#22c55e" />
+    </svg>
+  </div>
+
+  <div class="rain-gauge-text">
+    <p class="rain-value" id="rainText">0%</p>
+    <p class="rain-desc">chance of rain</p>
+  </div>
+
+  <img src="public/Images/sesnsors/37_2302.svg" alt="Umbrella icon" class="rain-gauge-umbrella">
+</div>
+
+      <!-- <div class="rain-gauge">
+        <div class="rain-gauge-images">
+          <img src="public/Images/sesnsors/37_2299.svg" alt="Outer rain gauge" class="rain-gauge-img">
+          <img src="public/Images/sesnsors/37_2300.svg" alt="Inner rain gauge" class="rain-gauge-img">
+        </div>
+        <img src="public/Images/sesnsors/37_2373.svg" alt="Rain indicator" class="rain-gauge-indicator">
+        <div class="rain-gauge-text">
+          <p class="rain-value">3%</p>
+          <p class="rain-desc">chance of rain</p>
+        </div>
+        <img src="public/Images/sesnsors/37_2302.svg" alt="Umbrella icon" class="rain-gauge-umbrella">
+      </div> -->
+  
+    </article>
+  </div>
+</main>
+</div>
+
+<script type="text/javascript" 
+        data-main="/module/bajaScript/rc/plugin/baja" 
+        src="file:^rc/requireJs.js"></script>
+<script>
+require([
+  'baja!',
+  'baja!control:NumericWritable',
+  'baja!control:BooleanWritable',
+  'baja!control:StringWritable'
+], function (
+  baja,
+  NumericWritable,
+  BooleanWritable,
+  StringWritable
+) {
+  "use strict";
+
+  const sub = new baja.Subscriber();
+
+  // Define the ORDs (Object Reference Descriptors) for the sensor points
+  const sensorOrds = {
+    luxLevel: {
+      east: "station:|slot:/Drivers/somfy/LuxLevel/lux_east",
+      west: "station:|slot:/Drivers/somfy/LuxLevel/lux_west",
+      north: "station:|slot:/Drivers/somfy/LuxLevel/lux_north",
+      south: "station:|slot:/Drivers/somfy/LuxLevel/lux_south"
+    },
+    occupancy: {
+      zone1: "station:|slot:/Drivers/somfy/occupancy/occupancyZone1",
+      zone2: "station:|slot:/Drivers/somfy/occupancy/occupancyZone2",
+      zone3: "station:|slot:/Drivers/somfy/occupancy/occupancyZone3",
+      zone4: "station:|slot:/Drivers/somfy/occupancy/occupancyZone4"
+    },
+    lightLevel: {
+      zone1: "station:|slot:/Drivers/somfy/LightLevel/zone1",
+      zone2: "station:|slot:/Drivers/somfy/LightLevel/zone2",
+      zone3: "station:|slot:/Drivers/somfy/LightLevel/zone3",
+      zone4: "station:|slot:/Drivers/somfy/LightLevel/zone4"
+    },
+    temperature: "station:|slot:/Drivers/somfy/Tempreature",
+    windSpeed: "station:|slot:/Drivers/somfy/Wind/windSpeed",
+    windDirection: "station:|slot:/Drivers/somfy/Wind/WindDirection",
+    rainStatus: "station:|slot:/Drivers/somfy/rainValue"
+  };
+
+ // ---------------- Common Gauge Math ----------------
+function polarToCartesian(cx, cy, r, angleInDegrees) {
+  const angle = (angleInDegrees - 90) * Math.PI / 180;
+  return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+}
+
+function describeArc(cx, cy, r, startAngle, endAngle) {
+  const start = polarToCartesian(cx, cy, r, endAngle);
+  const end = polarToCartesian(cx, cy, r, startAngle);
+  const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+  return ["M", start.x, start.y, "A", r, r, 0, largeArc, 0, end.x, end.y].join(" ");
+}
+
+// ---------------- Temperature Gauge ----------------
+const gaugeArc = document.getElementById('gaugeArc');
+const pointer = document.getElementById('gaugePointer');
+const tempText = document.getElementById('tempText');
+
+const tempCenterX = 100;
+const tempCenterY = 110;
+const tempRadius = 90;
+const tempStartAngle = 240;
+const tempSweepAngle = 241; // ~270°
+
+gaugeArc.setAttribute("d", describeArc(tempCenterX, tempCenterY, tempRadius, tempStartAngle, tempStartAngle + tempSweepAngle));
+
+function getTempPointerColor(temp) {
+  if (temp <= 35) return '#22c55e';  // green
+  if (temp <= 50) return '#A8F087';  // light green
+  if (temp <= 65) return '#fbbf24';  // yellow
+  if (temp <= 83) return '#f97316';  // orange
+  return '#ef4444';                  // red
+}
+
+function updateTempGauge(temp) {
+  const clampedTemp = Math.max(0, Math.min(100, temp));
+  const angle = tempStartAngle + (clampedTemp / 100) * tempSweepAngle;
+  const point = polarToCartesian(tempCenterX, tempCenterY, tempRadius, angle);
+
+  pointer.setAttribute("cx", point.x);
+  pointer.setAttribute("cy", point.y);
+  pointer.setAttribute("fill", getTempPointerColor(clampedTemp));
+  tempText.textContent = `${clampedTemp}°C`;
+}
+// ---------------- Rain Gauge ----------------
+const gaugeArc1 = document.getElementById('gaugeArc1');
+const pointer1 = document.getElementById('gaugePointer1');
+const rainText = document.getElementById('rainText');
+
+// Background arc
+const gaugeArcBg = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+gaugeArc1.parentNode.insertBefore(gaugeArcBg, gaugeArc1);
+
+const rainCenterX = 100;
+const rainCenterY = 110;
+const rainRadius = 90;
+const rainStartAngle = 240;
+const rainSweepAngle = 241;
+
+const rainEndAngle = rainStartAngle + rainSweepAngle;
+gaugeArcBg.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, rainEndAngle));
+gaugeArcBg.setAttribute("fill", "none");
+gaugeArcBg.setAttribute("stroke", "#a0c8f0"); // faint blue
+gaugeArcBg.setAttribute("stroke-width", "20");
+gaugeArcBg.setAttribute("stroke-linecap", "round");
+
+gaugeArc1.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, rainStartAngle));
+gaugeArc1.setAttribute("fill", "none");
+gaugeArc1.setAttribute("stroke", "#1e6fcc"); // dark blue
+gaugeArc1.setAttribute("stroke-width", "20");
+gaugeArc1.setAttribute("stroke-linecap", "round");
+
+function updateRainGauge(rain) {
+  const clampedRain = Math.max(0, Math.min(100, rain));
+  const angle = rainStartAngle + (clampedRain / 100) * rainSweepAngle;
+  const point = polarToCartesian(rainCenterX, rainCenterY, rainRadius, angle);
+
+  gaugeArc1.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, angle));
+  pointer1.setAttribute("cx", point.x);
+  pointer1.setAttribute("cy", point.y);
+  pointer1.setAttribute("fill", "#1e6fcc");
+  rainText.textContent = `${clampedRain}%`;
+}
+
+
+  // Fetch + update helper
+  function fetchAndUpdate(ordPath, selector, isPercentage = false, callback = null) {
+    baja.Ord.make(ordPath).get({ subscriber: sub }).then((point) => {
+      let rawValue = point.getOutDisplay();
+      let numMatch = rawValue.match(/[-+]?\d*\.?\d+/);
+      let cleaned = numMatch ? parseFloat(numMatch[0]) : 0;
+      if (isPercentage) cleaned = Math.max(0, Math.min(100, cleaned));
+
+      // Update text content
+      const el = document.querySelector(selector);
+      if (el) el.textContent = isPercentage ? `${cleaned}%` : cleaned;
+
+      if (callback) callback(cleaned);
+    }).catch((err) => console.error(`Error fetching ${ordPath}:`, err));
+  }
+
+  // Dashboard updates
+  function updateDashboard() {
+    // Lux
+    fetchAndUpdate(sensorOrds.luxLevel.east, '.east-value');
+    fetchAndUpdate(sensorOrds.luxLevel.west, '.west-value');
+    fetchAndUpdate(sensorOrds.luxLevel.north, '.north-value');
+    fetchAndUpdate(sensorOrds.luxLevel.south, '.south-value');
+
+    // Occupancy
+    fetchAndUpdate(sensorOrds.occupancy.zone1, '.zone1 .people-count');
+    fetchAndUpdate(sensorOrds.occupancy.zone2, '.zone2 .people-count');
+    fetchAndUpdate(sensorOrds.occupancy.zone3, '.zone3 .people-count');
+    fetchAndUpdate(sensorOrds.occupancy.zone4, '.zone4 .people-count');
+
+    // Light Levels
+    fetchAndUpdate(sensorOrds.lightLevel.zone1, '.light-level-box:nth-child(1) p');
+    fetchAndUpdate(sensorOrds.lightLevel.zone2, '.light-level-box:nth-child(2) p');
+    fetchAndUpdate(sensorOrds.lightLevel.zone3, '.light-level-box:nth-child(3) p');
+    fetchAndUpdate(sensorOrds.lightLevel.zone4, '.light-level-box:nth-child(4) p');
+
+    // Temp
+    fetchAndUpdate(sensorOrds.temperature, '.temp-value', false, updateTempGauge);
+
+    // Wind
+    fetchAndUpdate(sensorOrds.windSpeed, '.wind-speed .value');
+    fetchAndUpdate(sensorOrds.windDirection, '.wind-direction');
+
+    // Rain
+    fetchAndUpdate(sensorOrds.rainStatus, '.rain-value', true, updateRainGauge);
+  }
+
+  // Initialize
+  updateTempGauge(0);
+  updateRainGauge(0);
+  updateDashboard();
+  setInterval(updateDashboard, 1000);
+});
+
+const navItems = document.querySelectorAll('.nav-item');
+
+navItems.forEach(item => {
+  item.addEventListener('click', function (e) {
+    e.preventDefault(); // stop default
+
+    // Remove "active" from all
+    navItems.forEach(el => el.classList.remove('active'));
+
+    // Add "active" to clicked one
+    this.classList.add('active');
+
+    // Navigate to the link
+    window.location.href = this.getAttribute('href');
+  });
+});
+
+</script>
+
+</body>
+</html>

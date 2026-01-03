@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foxboro System Analysis Dashboard</title>
+      <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore"
+                
+            },
+            hbs: {
+                disableI18n: true
+            }
+        };
+        console.log("RequireJS paths set:", require);
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            margin-top: 20px;
+        }
+        .panel {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .results {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            min-height: 50px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+        .error {
+            color: #d9534f;
+        }
+        button {
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #46b8da;
+        }
+        .tree-item {
+            margin-left: 20px;
+            border-left: 1px solid #ddd;
+            padding-left: 10px;
+        }
+        .toggle {
+            cursor: pointer;
+            color: #337ab7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Foxboro System Analysis Dashboard</h1>
+        <button id="runAllBtn">Run All Queries</button>
+        
+        <div id="resultsContainer">
+            <!-- Results will be populated here -->
+        </div>
+    </div>
+
+    <script type="text/javascript" 
+        data-main="/module/bajaScript/rc/plugin/baja" 
+        src="/module/js/rc/requireJs.js"></script>
+    <script>
+        require(['baja!'], function(baja) {
+            // Helper function to display results
+            function displayResult(elementId, content, isError = false) {
+                const element = document.getElementById(elementId);
+                if (isError) {
+                    element.innerHTML = `<div class="error">${content}</div>`;
+                } else {
+                    element.innerHTML = content;
+                }
+            }
+
+            // Function to execute a query and return cursor
+            function executeQuery(query) {
+                return baja.Ord.make(query).get()
+                    .then(function(result) {
+                        return result.cursor();
+                    });
+            }
+
+            // Function to get all floors
+            function getFloors() {
+                const query = "local:|foxs:1993|station:|slot:/|neql:n:parent->n:name=\"maincontroller\"";
+                return executeQuery(query);
+            }
+
+            // Function to get mocos for a floor
+            function getMocos(floorName) {
+                const query = `local:|foxs:1993|station:|slot:/|neql:n:parent->n:name="${floorName}"`;
+                return executeQuery(query);
+            }
+
+            // Function to get motors for a moco
+            function getMotors(floorName, mocoName) {
+                const query = `local:|foxs:1993|station:|slot:/|neql:n:parent->(n:name="${mocoName}" and n:parent->n:name="${floorName}")`;
+                return executeQuery(query);
+            }
+
+            // Function to get points for a motor
+            function getPoints(floorName, mocoName, motorName) {
+                const query = `local:|foxs:1993|station:|slot:/|neql:n:parent->(n:name="${motorName}" and n:parent->n:name="${mocoName}" and n:parent->n:parent->n:name="${floorName}")|bql:select name as 'Point', out.value as 'Output Value', out.status as 'Status'`;
+                return executeQuery(query);
+            }
+
+            // Main function to run all queries
+            function runAllQueries() {
+                const resultsContainer = document.getElementById('resultsContainer');
+                resultsContainer.innerHTML = '<div class="loading">Querying system hierarchy...</div>';
+
+                getFloors().then(function(floorsCursor) {
+                    const floors = [];
+                    
+                    // Process floors
+                    return new Promise(function(resolve) {
+                        floorsCursor.each(function() {
+                            const floor = this.get();
+                            floors.push({
+                                name: floor.getName(),
+                                ord: floor.getOrd()
+                            });
+                        }).then(function() {
+                            resolve(floors);
+                        });
+                    });
+                }).then(function(floors) {
+                    // For each floor, get mocos
+                    const floorPromises = floors.map(function(floor) {
+                        return getMocos(floor.name).then(function(mocosCursor) {
+                            const mocos = [];
+                            
+                            return new Promise(function(resolve) {
+                                mocosCursor.each(function() {
+                                    const moco = this.get();
+                                    mocos.push({
+                                        name: moco.getName(),
+                                        ord: moco.getOrd()
+                                    });
+                                }).then(function() {
+                                    resolve({
+                                        floor: floor,
+                                        mocos: mocos
+                                    });
+                                });
+                            });
+                        });
+                    });
+
+                    return Promise.all(floorPromises);
+                }).then(function(floorsWithMocos) {
+                    // For each moco, get motors
+                    const mocoPromises = [];
+                    
+                    floorsWithMocos.forEach(function(floorData) {
+                        floorData.mocos.forEach(function(moco) {
+                            mocoPromises.push(
+                                getMotors(floorData.floor.name, moco.name).then(function(motorsCursor) {
+                                    const motors = [];
+                                    
+                                    return new Promise(function(resolve) {
+                                        motorsCursor.each(function() {
+                                            const motor = this.get();
+                                            motors.push({
+                                                name: motor.getName(),
+                                                ord: motor.getOrd()
+                                            });
+                                        }).then(function() {
+                                            resolve({
+                                                floor: floorData.floor,
+                                                moco: moco,
+                                                motors: motors
+                                            });
+                                        });
+                                    });
+                                })
+                            );
+                        });
+                    });
+
+                    return Promise.all(mocoPromises);
+                }).then(function(mocosWithMotors) {
+                    // For each motor, get points
+                    const motorPromises = [];
+                    
+                    mocosWithMotors.forEach(function(mocoData) {
+                        mocoData.motors.forEach(function(motor) {
+                            motorPromises.push(
+                                getPoints(mocoData.floor.name, mocoData.moco.name, motor.name).then(function(pointsCursor) {
+                                    const points = [];
+                                    
+                                    return new Promise(function(resolve) {
+                                        pointsCursor.each(function() {
+                                            const point = this.get();
+                                            points.push({
+                                                name: point.Point,
+                                                value: point['Output Value'],
+                                                status: point.Status
+                                            });
+                                        }).then(function() {
+                                            resolve({
+                                                floor: mocoData.floor,
+                                                moco: mocoData.moco,
+                                                motor: motor,
+                                                points: points
+                                            });
+                                        });
+                                    });
+                                })
+                            );
+                        });
+                    });
+
+                    return Promise.all(motorPromises);
+                }).then(function(allData) {
+                    // Display the results
+                    displayResults(allData);
+                }).catch(function(error) {
+                    displayResult('resultsContainer', `Error: ${error.message}`, true);
+                    console.error("Query failed:", error);
+                });
+            }
+
+            // Function to display the hierarchical results
+            function displayResults(data) {
+                const resultsContainer = document.getElementById('resultsContainer');
+                let html = '<h2>System Hierarchy</h2>';
+                
+                // Organize data by floor > moco > motor
+                const organizedData = {};
+                
+                data.forEach(function(item) {
+                    if (!organizedData[item.floor.name]) {
+                        organizedData[item.floor.name] = {
+                            floor: item.floor,
+                            mocos: {}
+                        };
+                    }
+                    
+                    if (!organizedData[item.floor.name].mocos[item.moco.name]) {
+                        organizedData[item.floor.name].mocos[item.moco.name] = {
+                            moco: item.moco,
+                            motors: {}
+                        };
+                    }
+                    
+                    organizedData[item.floor.name].mocos[item.moco.name].motors[item.motor.name] = {
+                        motor: item.motor,
+                        points: item.points
+                    };
+                });
+                
+                // Generate HTML for the hierarchy
+                for (const floorName in organizedData) {
+                    const floorData = organizedData[floorName];
+                    html += `<div class="panel">
+                                <h3 class="toggle" onclick="toggleSection(this)">Floor: ${floorName}</h3>
+                                <div class="tree-item">`;
+                    
+                    for (const mocoName in floorData.mocos) {
+                        const mocoData = floorData.mocos[mocoName];
+                        html += `<div>
+                                    <h4 class="toggle" onclick="toggleSection(this)">Moco: ${mocoName}</h4>
+                                    <div class="tree-item">`;
+                        
+                        for (const motorName in mocoData.motors) {
+                            const motorData = mocoData.motors[motorName];
+                            html += `<div>
+                                        <h5 class="toggle" onclick="toggleSection(this)">Motor: ${motorName}</h5>
+                                        <div class="tree-item">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th>Point</th>
+                                                        <th>Value</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>`;
+                            
+                            motorData.points.forEach(function(point) {
+                                html += `<tr>
+                                            <td>${point.name}</td>
+                                            <td>${point.value}</td>
+                                            <td>${point.status}</td>
+                                        </tr>`;
+                            });
+                            
+                            html += `</tbody></table></div></div>`;
+                        }
+                        
+                        html += `</div></div>`;
+                    }
+                    
+                    html += `</div></div>`;
+                }
+                
+                resultsContainer.innerHTML = html;
+            }
+
+            // Add toggle functionality for sections
+            window.toggleSection = function(element) {
+                const content = element.nextElementSibling;
+                if (content.style.display === "none") {
+                    content.style.display = "block";
+                } else {
+                    content.style.display = "none";
+                }
+            };
+
+            // Set up button event listener
+            document.getElementById('runAllBtn').addEventListener('click', runAllQueries);
+            
+            console.log("Dashboard initialized and ready");
+        });
+    </script>
+</body>
+</html>

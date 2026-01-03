@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Somfy Floors and Moco Monitoring</title>
+    <link href="file:^rc/Somfy/public/bootstrap/bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+    <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min'
+            },
+            hbs: {
+                disableI18n: true
+            }
+        };
+    </script>
+    <style>
+        .card {
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .fault-card {
+            border-left: 5px solid #dc3545;
+        }
+        .healthy-card {
+            border-left: 5px solid #28a745;
+        }
+        .floor-header {
+            background-color: #f8f9fa;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        .refresh-btn {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid mt-3">
+        <h1 class="text-center">Somfy Floors and Moco Monitoring</h1>
+        
+        <div class="row mb-3">
+            <div class="col-12">
+                <button id="refreshBtn" class="btn btn-primary refresh-btn">Refresh Data</button>
+            </div>
+        </div>
+        
+        <div id="dashboardContent">
+            <!-- Content will be loaded dynamically -->
+            <div class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p>Loading data...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="file:^rc/Somfy/public/bootstrap/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" 
+            data-main="/module/bajaScript/rc/plugin/baja" 
+            src="file:^rc/requireJs.js"></script>
+    <script>
+ let floors = [];
+let mocos = [];
+let faultData = [];
+
+// Main function to initialize the dashboard
+function initializeDashboard() {
+    console.log("Initializing dashboard...");
+    document.getElementById('refreshBtn').addEventListener('click', refreshAllData);
+    loadAllData();
+}
+
+// Function to refresh all data
+function refreshAllData() {
+    console.log("Refreshing all data...");
+    document.getElementById('dashboardContent').innerHTML = `
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p>Refreshing data...</p>
+        </div>
+    `;
+    loadAllData();
+}
+
+// Function to load all data (floors, mocos, and faults)
+// Function to load all data (floors, mocos, and faults)
+function loadAllData() {
+    require(["baja!"], function (baja) {
+        console.log("BajaScript is ready");
+        
+        // Object to store all our data
+        const floorData = {};
+        
+        // 1. First get all floors under maincontroller
+        const floorQuery = baja.Ord.make('local:|foxs:1993|station:|slot:/|neql:n:parent->n:name = "maincontroller"');
+        
+        floorQuery.get().then(function (floorResults) {
+            if (!floorResults || typeof floorResults.cursor !== 'function') {
+                throw new Error("No floors found under maincontroller");
+            }
+            const tempFloors = []; // store temporarily
+
+return floorResults.cursor({
+    each: function () {
+        const floorComponent = this.get();
+        const floorName = getComponentName(floorComponent);
+        if (floorName) {
+            tempFloors.push({ name: floorName, component: floorComponent });
+        }
+    }
+}).then(function () {
+    // Sort floor names to ensure Floor1, Floor2, Floor3 order
+    tempFloors.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+    tempFloors.forEach((floor, index) => {
+        floorData[floor.name] = {
+            component: floor.component,
+            floorid: index + 1, // Start from 1
+            mocos: []
+        };
+    });
+});
+
+        }).then(function () {
+            console.log("Found floors:", Object.keys(floorData));
+            
+            // 2. For each floor, find its mocos
+            const mocoPromises = Object.entries(floorData).map(([floorName, floorInfo]) => {
+                const mocoQuery = baja.Ord.make(
+                    `local:|foxs:1993|station:|slot:/|neql:n:parent->n:name = "${floorName}"`
+                );
+                
+                return mocoQuery.get().then(function (mocoResults) {
+                    if (!mocoResults || typeof mocoResults.cursor !== 'function') {
+                        console.warn(`No mocos found for floor ${floorName}`);
+                        return;
+                    }
+                    let mocoid = 0;
+return mocoResults.cursor({
+    each: function () {
+        const mocoComponent = this.get();
+        const mocoName = getComponentName(mocoComponent);
+        mocoid++;
+        if (mocoName) {
+            floorInfo.mocos.push({
+                name: mocoName,
+                id: mocoid, // Simple per-floor ID
+                uniqueId: `F${floorInfo.floorid}-M${mocoid}` // Optional composite ID
+            });
+        }
+    }
+});
+
+                });
+            });
+            
+            return Promise.all(mocoPromises);
+        }).then(function () {
+            console.log("Floor data with mocos:", floorData);
+            
+            // 3. For each moco, check for alarms
+            const alarmPromises = [];
+            
+            Object.values(floorData).forEach(floorInfo => {
+                floorInfo.mocos.forEach(moco => {
+                    const alarmQuery = baja.Ord.make(
+                        `local:|fox:|alarm:|bql:select * where source like '%${moco.name}%'`
+                    );
+                    
+                    alarmPromises.push(
+                        alarmQuery.get().then(function (alarmTable) {
+                            if (!alarmTable || typeof alarmTable.cursor !== 'function') {
+                                return;
+                            }
+                            
+                            return alarmTable.cursor({
+                                each: function () {
+                                    const alarmData = String(this.get("alarmData"));
+                                    const timestamp = new Date(this.get("timestamp"));
+                                    
+                                    const match = alarmData.match(/msgText=([^,]*)/);
+                                    if (match) {
+                                        moco.latestAlarm = {
+                                            message: match[1],
+                                            timestamp: timestamp.toLocaleString()
+                                        };
+                                    }
+                                }
+                            });
+                        }).catch(err => {
+                            console.error(`Alarm query failed for ${moco.name}:`, err);
+                        })
+                    );
+                });
+            });
+            
+            return Promise.all(alarmPromises);
+        }).then(function () {
+            console.log("Final data with alarms:", floorData);
+            renderDashboard(floorData);
+        }).catch(function (error) {
+            console.error("Error in processing:", error);
+            showError("Failed to load data: " + error.message);
+        });
+
+        // Helper function to get component name
+        function getComponentName(component) {
+            if (!component) return null;
+            
+            try {
+                // Try direct name properties first
+                return component.get('name') || 
+                       component.get('n:name') || 
+                       component.get('$name');
+            } catch (e) {
+                // Fallback to JSON parsing if needed
+                try {
+                    const json = JSON.parse(JSON.stringify(component));
+                    return json?.name || 
+                           json?.['n:name'] || 
+                           json?.$tags?.$tags?.find(t => t?.$id?.$qname === 'n:name')?.$value;
+                } catch (e) {
+                    console.warn("Couldn't extract name from component:", component);
+                    return null;
+                }
+            }
+        }
+
+       function renderDashboard(data) {
+    let html = '';
+
+    for (const [floorName, floorInfo] of Object.entries(data)) {
+        html += `
+            <div class="floor-section mb-4">
+                <div class="floor-header">
+                    <h2>Floor: ${floorName}</h2>
+                    <p>${floorInfo.mocos.length} Moco(s)</p>
+                </div>
+                <div class="row">
+        `;
+
+        floorInfo.mocos.forEach(moco => {
+            const hasAlarm = !!moco.latestAlarm;
+
+            html += `
+                <div class="col-md-4">
+                    <div class="card ${hasAlarm ? 'fault-card' : 'healthy-card'}" 
+                         onclick="handleCardClick('${floorInfo.floorid}', '${floorName}', '${moco.id}', '${moco.name}')">
+                        <div class="card-body">
+                            <h5 class="card-title">Moco: ${moco.name}</h5>
+                            <p class="card-text">
+                                Status: <span class="badge ${hasAlarm ? 'bg-danger' : 'bg-success'}">
+                                    ${hasAlarm ? 'Fault' : 'Healthy'}
+                                </span>
+                            </p>
+                            ${hasAlarm ? `
+                                <div class="fault-details">
+                                    <p><strong>Last Error:</strong> ${moco.latestAlarm.message}</p>
+                                    <p><strong>Time:</strong> ${moco.latestAlarm.timestamp}</p>
+                                </div>
+                            ` : '<p>No faults detected</p>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += `
+                </div>
+            </div>
+        `;
+    }
+
+    document.getElementById('dashboardContent').innerHTML = html || `
+        <div class="alert alert-warning">
+            No floor data found
+        </div>
+    `;
+}
+window.handleCardClick = function (floorId, floorName, mocoId, mocoName) {
+    // Store data in localStorage
+    localStorage.setItem('selectedFloorId', floorId);
+    localStorage.setItem('selectedFloorName', floorName);
+    localStorage.setItem('selectedMocoId', mocoId);
+    localStorage.setItem('selectedMocoName', mocoName);
+
+    // Log for debug
+    console.log('Navigating to newdesigncontrol.html with:');
+    console.log('Floor ID:', floorId);
+    console.log('Floor Name:', floorName);
+    console.log('Moco ID:', mocoId);
+    console.log('Moco Name:', mocoName);
+
+    // Navigate
+    window.location.href = 'newdesigncontroltag.html';
+};
+
+
+        function showError(message) {
+            document.getElementById('dashboardContent').innerHTML = `
+                <div class="alert alert-danger">
+                    ${message}
+                </div>
+            `;
+        }
+    });
+}
+
+// Function to render the dashboard with all data
+// function renderDashboard() {
+//     // let dashboardHTML = '';
+    
+//     // // Group faults by floor
+//     // const floorsWithFaults = {};
+//     // floors.forEach(floor => {
+//     //     floorsWithFaults[floor.name] = {
+//     //         floorInfo: floor,
+//     //         mocos: mocos.filter(moco => moco.floor === floor.name),
+//     //         faults: faultData.filter(fault => fault.floor === floor.name)
+//     //     };
+//     // });
+    
+//     // // Create dashboard sections for each floor
+//     // for (const floorName in floorsWithFaults) {
+//     //     const floorData = floorsWithFaults[floorName];
+//     //     console.log("floordata " + floorData);
+        
+//     //     dashboardHTML += `
+//     //         <div class="floor-section mb-4">
+//     //             <div class="floor-header">
+//     //                 <h2>Floor: ${floorName}</h2>
+//     //                 <p>${floorData.faults.length} fault(s) detected</p>
+//     //             </div>
+//     //             <div class="row">
+//     //     `;
+        
+//     //     // Create cards for each Moco in this floor
+//     //     floorData.mocos.forEach(moco => {
+//     //         const mocoFaults = floorData.faults.filter(fault => fault.moco === moco.name);
+//     //         const hasFault = mocoFaults.length > 0;
+//     //         const latestFault = mocoFaults[0]; // Get the most recent fault
+            
+//     //         dashboardHTML += `
+//     //             <div class="col-md-4">
+//     //                 <div class="card ${hasFault ? 'fault-card' : 'healthy-card'}">
+//     //                     <div class="card-body">
+//     //                         <h5 class="card-title">Moco: ${moco.name}</h5>
+//     //                         <p class="card-text">
+//     //                             Status: <span class="badge ${hasFault ? 'bg-danger' : 'bg-success'}">
+//     //                                 ${hasFault ? 'Fault' : 'Healthy'}
+//     //                             </span>
+//     //                         </p>
+//     //                         ${hasFault ? `
+//     //                             <div class="fault-details">
+//     //                                 <p><strong>Last Error:</strong> ${latestFault.message || 'No details available'}</p>
+//     //                                 <p><strong>Time:</strong> ${latestFault.timestamp || 'Unknown'}</p>
+//     //                             </div>
+//     //                         ` : '<p>No faults detected</p>'}
+//     //                     </div>
+//     //                 </div>
+//     //             </div>
+//     //         `;
+//     //     });
+        
+//     //     dashboardHTML += `
+//     //             </div>
+//     //         </div>
+//     //     `;
+//     // }
+    
+//     // // If no data found
+//     // if (floors.length === 0) {
+//     //     dashboardHTML = `
+//     //         <div class="alert alert-warning">
+//     //             No floors found under maincontroller. Please check your configuration.
+//     //         </div>
+//     //     `;
+//     // }
+    
+//     // document.getElementById('dashboardContent').innerHTML = dashboardHTML;
+// }
+
+// Initialize the dashboard when the page loads
+document.addEventListener('DOMContentLoaded', initializeDashboard);
+    </script>
+</body>
+</html>

@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sensor Status</title>
+    <link rel="icon" type="image/x-icon" href="./images/favicon.ico"> <!-- Favicon -->
+     <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min',
+                "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min"
+                // "baja!schedule:Schedule": "/module/bajaScript/rc/schedule/Schedule",
+            },
+            hbs: {
+                disableI18n: true
+            },
+            shim: {
+    "bootstrap": {
+      deps: ["jquery"]
+    }
+  }
+        };
+        console.log("RequireJS paths set:", require);
+    </script>
+    <link rel="stylesheet" href="file:^rc/SomfyDashbords/public/bootstrap/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="file:^rc/SomfyDashbords/public/bootstrap/bootstrap-5.0.2-dist/css/bootstrapicons.css">
+     <style>
+    /* Your existing CSS - kept exactly as is */
+ /*.somfy-2-1,*/
+ /*   .somfy-2-1 * {*/
+ /*     box-sizing: border-box;*/
+ /*   }*/
+
+    .somfy-2-1 {
+      /*border: 2px solid #041846;*/
+        display: flex;
+        flex-direction: row;
+  max-width: auto;
+  margin: 0 auto;
+  background-color: var(--body-bg);
+  border-radius: 21px;
+  overflow: hidden;
+  min-height: auto;
+  gap:20px;
+    }
+
+/* CSS for section section:sidebar */
+.sidebar {
+    flex-shrink: 0;
+    width: 95px;
+   box-shadow: 0 4px 20px rgba(0,0,0,0.2); /* stronger shadow */
+    background-color: white; /* contrasting color */
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    gap: 116px;
+    height: 100vh;
+  }
+
+  .sidebar-logo img {
+    width: 91px;
+    height: 34px;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+  }
+
+  .nav-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     width: 102px;
+    /*height: 56px; */
+  }
+
+  .nav-item.active {
+    /* border: 6px solid #041846; */
+    border-left: 6px solid #041846;
+  }
+.custom-icon {
+  font-size: 30px; /* increases icon size */
+  width: 30px;     /* optional, for extra spacing */
+  height: 30px; 
+  color: #000000;
+}
+  .nav-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+  }
+
+  .nav-icon-wrapper img {
+    width: 24px;
+    height: 24px;
+  }
+.ix-certificate-success-filled {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+    
+.motor-1-body {
+  background: #ffffff;
+  border-radius: 10px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.25);
+  border-width: 1px;
+  width: 330px;
+  height: 356px;
+  position: absolute;
+  left: 0px;
+  top: 28px;
+  box-shadow: 0px 4px 17.3px 0px rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+}
+.motor-1-slider-background {
+  /*border: 2px solid red;*/
+  width: 189px;
+  height: 303px;
+  position: absolute;
+  left: 18px;
+  top: 33px;
+}
+.motor-1-slider-end {
+  background: #545a6c;
+  border-radius: 3.02px;
+  width: 160px;
+  height: 28px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+.motor-1-slider-line {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 31px;
+}
+.motor-1-slider-line2 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 45px;
+}
+.motor-1-slider-line3 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 58px;
+}
+.motor-1-slider-line4 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 72px;
+}
+.motor-1-slider-line5 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 86px;
+}
+.motor-1-slider-line6 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 99px;
+}
+.motor-1-slider-line7 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 113px;
+}
+.motor-1-slider-line8 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 127px;
+}
+.motor-1-slider-line9 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 140px;
+}
+.motor-1-slider-line10 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 154px;
+}
+.motor-1-slider-line11 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 167px;
+}
+.motor-1-slider-line12 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 181px;
+}
+.motor-1-slider-line13 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 195px;
+}
+.motor-1-slider-line14 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 208px;
+}
+.motor-1-slider-line15 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 222px;
+}
+.motor-1-slider-line16 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 236px;
+}
+.motor-1-slider-line17 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 249px;
+}
+.motor-1-slider-line18 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 263px;
+}
+.motor-1-slider-line19 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 277px;
+}
+.motor-1-slider-line20 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 290px;
+}
+.slider-n-4 {
+  background: rgba(61, 66, 74, 0.1);
+  border-radius: 2.53px;
+  width: 300px;
+  height: 13px;
+  position: absolute;
+  left: 200px;
+  top: 33px;
+  transform-origin: 0 0;
+  transform: rotate(90deg) scale(1, 1);
+  /*border: 2px solid pink;*/
+}
+.control {
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(to left, #031449, #031449);
+  border-radius: 2.53px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0.63px;
+  display: flex;
+  flex-direction: row;
+  gap: 151.5px;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+  position: absolute;
+  left: 0px;
+  bottom: 0.01%;
+  top: -0.01%;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+}
+.bounds {
+  flex-shrink: 0;
+  width: 0.63px;
+  height: 25.25px;
+  position: relative;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+  overflow: hidden;
+}
+.dragger {
+  background: #ffffff;
+  border-radius: 2.53px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.62);
+  border-width: 1px;
+  align-self: stretch;
+  flex-shrink: 0;
+  width: 25.25px;
+  position: relative;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+}
+.motor-1-controls {
+  display:block;
+  /*border: 2px solid blue;*/
+  width: 110px;
+  height: 303px;
+  position: absolute;
+  left: 205px;
+  top: 33px;
+}
+.motor-1-position-container {
+  /*border: 2px solid yellow;*/
+  width: 110px;
+  height: 78px;
+  position: absolute;
+  /*left: x;*/
+  top: 190px;
+}
+.motor-1-position-background {
+  background: rgba(217, 217, 217, 0.1);
+  border-radius: 8px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.5);
+  border-width: 1px;
+  width: 74px;
+  height: 67px;
+  position: absolute;
+  left: 0px;
+  top: 11px;
+}
+.motor-1-position-percentage {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 29.09401512145996px;
+  font-weight: 400;
+  position: absolute;
+  left: 3px;
+  top: 31px;
+  width: 75px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.motor-1-slider-container {
+ 
+  border-radius: 9.75px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 1.22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 68px;
+  position: absolute;
+  left: 70px;
+  top: 10px;
+}
+.motor-1-slider-button {
+   /*border: 2px solid green;*/
+  flex-shrink: 0;
+  width: 28.52px;
+  height: 28.52px;
+  position: static;
+}
+
+ .motor-alert {
+     /*border: 2px solid red;*/
+  text-align: left;
+  top: 20px;
+  white-space: normal;      /* allows wrapping */
+  word-wrap: break-word;    /* breaks long words if needed */
+  /*left: -5px;*/
+}
+.alarm{
+  color: red;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+.ellipse-5 {
+  background: #ededed;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: #545a6c;
+  border-width: 1.59px;
+  width: 64.81%;
+  height: 41.94%;
+  position: absolute;
+  right: 17.59%;
+  left: 17.59%;
+  bottom: 56.62%;
+  top: 1.44%;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+}
+.motor-1-slider-icon {
+  width: 28.36%;
+  height: 15.73%;
+  position: absolute;
+  right: 9.13%;
+  left: 36%;
+  bottom: 53.13%;
+  top: 16%;
+  overflow: visible;
+}
+.ellipse-52 {
+  background: #ededed;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: #545a6c;
+  border-width: 1.59px;
+  width: 64.81%;
+  height: 41.94%;
+  position: absolute;
+  right: -47.22%;
+  left: 82.41%;
+  bottom: -40.49%;
+  top: 98.56%;
+  transform-origin: 0 0;
+  transform: rotate(180deg) scale(1, 1);
+}
+.motor-1-slider-icon2 {
+  width: 28.35%;
+  height: 15.73%;
+  position: absolute;
+  right: 34.4%;
+  left: 37.25%;
+  bottom: 16.31%;
+  top: 70.97%;
+  overflow: visible;
+}
+.motor-1-position-header {
+  background: #fcfcfc;
+  padding: 3.88px;
+  display: flex;
+  flex-direction: row;
+  gap: 3.88px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  position: absolute;
+  left: 3px;
+  top: 0px;
+}
+.motor-1-position-text {
+  color: #000000;
+  text-align: left;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 11.643020629882812px;
+  font-weight: 400;
+  position: relative;
+}
+.motor-1-quick-close {
+  
+  background: #ededed;
+  /*border: 2px solid pink;*/
+  border-radius: 8px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.36);
+  border-width: 1px;
+  padding: 1px;
+  display: flex;
+  flex-direction: row;
+  gap: 21px;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 105px;
+  height: 27px;
+  position: relative;
+  /*left: -25px;*/
+  /*top: 195px;*/
+  top:85px;
+}
+.motor-1-quick-close-text {
+  /*border: 2px solid green;*/
+  color: #000000;
+  text-align: left;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  position: relative;
+  
+}
+.solar-double-alt-arrow-down-bold {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+
+    /*.motor-1-container {*/
+      /*border: 2px solid red;*/
+    /*  width: 330px;*/
+    /*  height: 38px;*/
+    /*   flex: 1;*/
+    /*  position: relative; */
+    /*  margin: 10px auto;*/
+    /*  top: 70px;*/
+    /*}*/
+    
+.motor-1-header {
+  background: #fcfcfc;
+  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 9px;
+  top: 0px;
+}
+.motor-1-title {
+  color: #000000;
+  text-align: left;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  position: relative;
+}
+.ix-certificate-success-filled {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+
+.pagination-container {
+  background: #ffffff;
+  border-radius: 10.27px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.36);
+  border-width: 1.28px;
+  padding: 4.98px 10.27px 4.98px 10.27px;
+  display: flex;
+  flex-direction: row;
+  gap: 3.85px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 154px;
+  height: 34.65px;
+  position: fixed;
+  /* left: calc(50% - 21px); */
+  /* top: 1005px; */
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  /* background: white; */
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.ic-round-navigate-next {
+  flex-shrink: 0;
+  width: 25.67px;
+  height: 25.67px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.page-number {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  position: relative;
+  width: 75.72px;
+}
+.ic-round-navigate-next2 {
+  flex-shrink: 0;
+  width: 25.67px;
+  height: 25.67px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.sort-by-container {
+  background: #ffffff;
+  border: 2px solid green;
+  /*border-radius: 10.27px;*/
+  /*border-style: solid;*/
+  /*border-color: rgba(0, 0, 0, 0.36);*/
+  border-width: 1.28px;
+  padding: 4.98px 0px 4.98px 0px;
+  display: flex;
+  flex-direction: row;
+  gap: 3.85px;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 35px;
+  position: absolute;
+  left: calc(50% - -610px);
+  top: 77px;
+}
+.sort-by-text {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 15.399999618530273px;
+  font-weight: 400;
+  position: relative;
+}
+.material-symbols-sort-rounded {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+/*.dashboard-title {*/
+/*  color: rgba(0, 0, 0, 0.49);*/
+/*  text-align: left;*/
+/*  font-family: "BlairItcMedium-Regular", sans-serif;*/
+/*  font-size: 30px;*/
+/*  font-weight: 400;*/
+/*  position: absolute;*/
+/*  left: 130px;*/
+/*  top: 14px;*/
+/*}*/
+
+.dashboard-title {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 30px;
+  color: var(--color-text-secondary);
+  margin-left: 10px;
+}
+
+.nav {
+  background: #ffffff;
+  border-radius: 7px;
+  width: 80px;
+  height: 1086px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  box-shadow: 0px 4px 43.6px 0px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+.logo {
+  width: 73px;
+  height: 25px;
+  position: absolute;
+  left: 8px;
+  top: 14px;
+  object-fit: cover;
+  aspect-ratio: 100/34;
+}
+.logo-full {
+  border-style: solid;
+  border-color: #041846;
+  border-width: 0px 0px 0px 5.96px;
+  padding: 9.94px 35.77px 9.94px 35.77px;
+  display: flex;
+  flex-direction: row;
+  gap: 16.89px;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 56px;
+  position: absolute;
+  left: -1px;
+  top: 257px;
+}
+.solar-graph-new-up-linear {
+  border-radius: 27.82px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0.99px;
+  padding: 17.89px;
+  display: flex;
+  flex-direction: row;
+  gap: 9.94px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 55.65px;
+  height: 55.65px;
+  position: relative;
+  overflow: hidden;
+}
+.lets-icons-layers-fill {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.logo-full2 {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0px 0px 0px 5.96px;
+  padding: 9.94px 35.77px 9.94px 35.77px;
+  display: flex;
+  flex-direction: row;
+  gap: 16.89px;
+  align-items: center;
+  justify-content: center;
+  width: 102px;
+  height: 56px;
+  position: absolute;
+  left: -13px;
+  top: 313px;
+}
+.material-symbols-light-history-rounded {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.logo-full3 {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0px 0px 0px 5.96px;
+  padding: 9.94px 35.77px 9.94px 35.77px;
+  display: flex;
+  flex-direction: row;
+  gap: 16.89px;
+  align-items: center;
+  justify-content: center;
+  width: 102px;
+  height: 56px;
+  position: absolute;
+  left: -13px;
+  top: 201px;
+}
+.solar-checklist-minimalistic-linear {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+.group3 {
+  width: 83.33%;
+  height: 83.33%;
+  position: absolute;
+  right: 8.33%;
+  left: 8.33%;
+  bottom: 8.33%;
+  top: 8.33%;
+  overflow: visible;
+}
+
+    
+    /* Motor grid layout */
+/* Motor Grid Container */
+.motors-grid {
+  /*display: grid;*/
+  /*grid-template-columns: repeat(4, 1fr); */
+  width: 90%;
+  /*box-sizing: border-box;*/
+  /*border: 2px solid red;*/
+  /* flex-grow: 1;*/
+   position: absolute;
+  /* padding: 0;*/
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 37px 29px;
+  flex-grow: 1;
+}
+
+/* Motor Card Container */
+.motor-1-container {
+  /*border: 2px solid red;*/
+  /*width: 330px;*/
+  /*min-height: 400px;*/
+  /*position: relative;*/
+  /*margin: 0;*/
+  /*padding: 0; */
+  /*break-inside: avoid;*/
+  /*top: 30px;*/
+ display: flex;
+  gap: 21px;
+  position: relative;
+}
+
+ /*Motor Body - Ensure consistent sizing */
+.motor-1-body {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  width: 100%;
+  height: auto;
+  min-height: 356px;  
+  position: relative;
+  box-shadow: 0px 4px 17.3px 0px rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+  padding: 15px;  
+  box-sizing: border-box; 
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1600px) {
+  .motors-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .sidebar {
+    
+    flex-shrink: 0;
+    width: 95px; /* Slightly narrower */
+    background-color: var(--card-bg);
+    box-shadow: 0px 3px 30px 0px rgba(0, 0, 0, 0.05); /* Slightly lighter shadow */
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0; /* Reduce vertical padding */
+    gap: 48px; /* Reduce gap */
+  }
+
+  .sidebar-logo img {
+    width: 85px;
+    height: 32px;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px; /* Slightly reduce gap */
+  }
+
+  .nav-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 95px;
+    height: 52px; /* Slightly smaller */
+    /* border: 2px solid red; */
+  }
+
+  .nav-item.active {
+    border-left: 6px solid #041846; /* Slightly thinner border */
+  }
+
+  .custom-icon {
+  font-size: 30px; /* increases icon size */
+  width: 30px;     /* optional, for extra spacing */
+  height: 30px; 
+  color: #000000;
+}
+
+
+  .nav-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+  }
+
+  .nav-icon-wrapper img {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 1025px) {
+  .motors-grid {
+  display: grid; /* important! */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* dynamic responsive columns */
+  gap: 35px; /* spacing between cards */
+  width: 85%; /* fill parent container */
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+  
+   .somfy-2-1 {
+    flex-direction: row;
+    border-radius: 0;
+    max-width: 100%;
+    min-height: 106vh;
+  }
+  .pagination-container {
+        display: flex;
+        justify-content: center;
+    width: auto; /* Let it size to content */
+    min-width: 200px; /* Minimum width to prevent crowding */
+    padding: 8px 15px; /* Slightly larger padding for mobile */
+    height: auto;
+    bottom: 5px;
+  }
+
+ .sidebar {
+    flex-shrink: 0;
+    width: 100px;
+   box-shadow: 0 4px 20px rgba(0,0,0,0.2); /* stronger shadow */
+    background-color: white; /* contrasting color */
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    gap: 56px;
+  min-height: 106vh;
+  }
+
+  .sidebar-logo img {
+    width: 91px;
+    height: 34px;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nav-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* width: 102px;
+    height: 56px; */
+  }
+
+  .nav-item.active {
+    /* border: 6px solid #041846; */
+    border-left: 6px solid #041846;
+  }
+.custom-icon {
+  font-size: 30px; /* increases icon size */
+  width: 30px;     /* optional, for extra spacing */
+  height: 30px; 
+  color: #000000;
+}
+  .nav-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+  }
+
+  .nav-icon-wrapper img {
+    width: 24px;
+    height: 24px;
+  }
+ 
+}
+
+
+    
+    /* Mobile nav toggle */
+    .mobile-nav-toggle {
+      display: none;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1000;
+    }
+    
+    @media (max-width: 480px) {
+      .somfy-2-1 {
+    flex-direction: column; /* stack items vertically */
+    align-items: center;    /* optional: center content */
+  }
+     .sidebar {
+       /*border: 2px solid green;*/
+    flex-shrink: 0;
+    width: 100%;
+    height: auto;
+    background-color: var(--card-bg);
+    box-shadow: 0px 1px 5px 0px rgba(0, 0, 0, 0.03); 
+    border-radius: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 5px 10px;
+    gap: 10px;
+  }
+  
+ .sidebar-nav {
+   /*border: 2px solid red;*/
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 5px;
+  }
+
+  .nav-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 36px;
+  }
+
+  .nav-item.active {
+     border-left: 6px solid #041846;
+  }
+.custom-icon {
+  font-size: 20px; /* increases icon size */
+  width: 30px;     /* optional, for extra spacing */
+  height: 30px; 
+  color: #000000;
+}
+  /*.nav-icon-wrapper {*/
+  /*  display: flex;*/
+  /*  justify-content: center;*/
+  /*  align-items: center;*/
+  /*  width: 36px;*/
+  /*  height: 36px;*/
+  /*}*/
+
+  /*.nav-icon-wrapper img {*/
+  /*  width: 16px;*/
+  /*  height: 16px;*/
+  /*}*/
+      
+/*      .nav {*/
+/*        width: 100%;*/
+/*        height: auto;*/
+/*        position: relative;*/
+/*        padding: 10px 0;*/
+/*      }*/
+/*      .logo {*/
+    /*position: static;*/
+/*    width: auto;*/
+/*    max-width: 80px;*/
+/*    height: auto;*/
+/*    max-height: 30px;*/
+/*    margin-left: 10px;*/
+    /*margin-right: auto; */
+/*  }*/
+
+
+/*      .logo-full, */
+/*      .logo-full2, */
+/*      .logo-full3 {*/
+/*        position: relative;*/
+/*        left: 0;*/
+/*        top: 0;*/
+/*        width: 100%;*/
+/*        border-left: none !important;*/
+/*        padding: 10px !important;*/
+/*        height: auto;*/
+/*      }*/
+      
+/*      .motor-1-container {*/
+/*        width: 100%;*/
+/*        max-width: 320px;*/
+/*        margin: 15px auto;*/
+/*        left: 0;*/
+/*        top: 0;*/
+/*      }*/
+      
+/*     .dashboard-title {*/
+/*  font-family: var(--font-title);*/
+/*  font-weight: 400;*/
+/*  font-size: 30px;*/
+/*  color: var(--color-text-secondary);*/
+/*  margin: 0;*/
+/*} */
+      .sort-by-container {
+        position: relative;
+        left: 0 !important;
+        top: 0 !important;
+        margin: 10px;
+        text-align: center;
+      }
+      
+      .sort-by-container {
+        margin: 10px auto;
+      }
+      
+      .motors-grid {
+    grid-template-columns: 1fr; /* 1 column on mobile */
+    margin-left: 0;
+    width: 100%;
+    padding: 10px;
+  }
+      .pagination-container {
+        display: flex;
+        justify-content: center;
+    width: auto; /* Let it size to content */
+    min-width: 200px; /* Minimum width to prevent crowding */
+    padding: 8px 15px; /* Slightly larger padding for mobile */
+    height: auto;
+    bottom: 10px;
+  }
+       .ic-round-navigate-next,
+  .ic-round-navigate-next2 {
+    width: 22px; /* Slightly smaller for mobile */
+    height: 22px;
+  }
+
+  .page-number {
+    font-size: 14px; /* Slightly smaller font for mobile */
+    width: auto; /* Let it size naturally */
+    padding: 0 10px; /* Add some horizontal spacing */
+  }
+      
+      /* Mobile navigation toggle */
+      .mobile-nav-toggle {
+        display: block;
+    position: fixed;
+    right: 15px;
+    left: auto; /* Override any left positioning */
+    top: 5.4%;
+    transform: translateY(-50%);
+    padding: 8px;
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    z-index: 1000;
+  }
+
+  /* Hide the original logo positioning */
+  .nav-collapse .logo {
+    display: none;
+  }
+      
+      .nav-collapse {
+        display: none;
+        padding-top: 50px; /* Space for toggle button */
+      }
+      
+      .nav-collapse.show {
+        display: block;
+      }
+    }
+  
+
+  </style>
+</head>
+<body class="bg-gray-100 pt-20 mt-0 pr-6 pl-6 pb-0 mb-0 overflow-y-auto"> <!-- Added h-screen to fill the viewport -->
+
+<div class="somfy-2-1">
+    <!-- Mobile Nav Toggle Button -->
+    <!--<button class="btn btn-light mobile-nav-toggle d-md-none" id="mobileNavToggle">-->
+    <!--  <i class="bi bi-list"></i>-->
+    <!--</button>-->
+    
+    <!-- Navigation (kept your original structure but made responsive) -->
+    <!--<div class="nav">-->
+    <!--  <img class="logo" src="file:^rc/SomfyDashbords/public/Images/controls/logo0.png" alt="Logo">-->
+    <!--  <div class="nav-collapse" id="navCollapse">-->
+    <!--    <div class="logo-full3">-->
+    <!--      <div class="solar-checklist-minimalistic-linear">-->
+    <!--        <img class="group3" src="file:^rc/SomfyDashbords/public/Images/controls/group2.svg" />-->
+    <!--      </div>-->
+    <!--    </div>-->
+    <!--    <div class="logo-full">-->
+    <!--      <div class="solar-graph-new-up-linear">-->
+    <!--        <img class="lets-icons-layers-fill" src="file:^rc/SomfyDashbords/public/Images/controls/lets-icons-layers-fill0.svg" />-->
+    <!--      </div>-->
+    <!--    </div>-->
+    <!--    <div class="logo-full2">-->
+    <!--      <div class="solar-graph-new-up-linear">-->
+    <!--        <img class="material-symbols-light-history-rounded" src="file:^rc/SomfyDashbords/public/Images/controls/material-symbols-light-history-rounded0.svg" />-->
+    <!--      </div>-->
+    <!--    </div>-->
+    <!--  </div>-->
+    <!--</div>-->
+    <aside class="sidebar">
+  <div class="sidebar-logo">
+    <img src="Images/sesnsors/267b2eff963bd06a1cd44a79db67a48838608911.png" alt="Somfy Logo">
+  </div>
+  <nav class="sidebar-nav">
+    <a href="file:^rc/SomfyDashbords/index.html" class="nav-item active">
+      <img src="Images/sesnsors/microchip (1).png"  class="custom-icon" alt="Dashboard Icon">
+    </a>
+    <a href="file:^rc/SomfyDashbords/public/mainMotorStatus1.html" class="nav-item">
+       <img src="Images/sesnsors/jalousie.png "  class="custom-icon" alt="blinds">
+    </a>
+    <a href="file:^rc/SomfyDashbords/public/newlog.html" class="nav-item">
+       <img src="Images/sesnsors/log.png "  class="custom-icon" alt="history">
+    </a>
+  </nav>
+</aside>
+<main>
+   <header class="dashboard-header">
+    <h1 class="dashboard-title">Motor Status &amp; control Dashboard</h1>
+  </header>
+  <div class="motors-grid" id="motorsContainer">
+      <!-- Motors will be added here by JavaScript -->
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination-container">
+      <img class="ic-round-navigate-next prev-btn" src="file:^rc/SomfyDashbords/public/Images/controls/ic-round-navigate-next0.svg" alt="Previous Page" />
+      <div class="page-number">Page <span id="current-page">1</span></div>
+      <img class="ic-round-navigate-next2 next-btn" src="file:^rc/SomfyDashbords/public/Images/controls/ic-round-navigate-next1.svg" alt="Next Page" />
+    </div>
+</main>
+    <!-- Dashboard Title -->
+    <!--<div class="dashboard-title">Motor Status &amp; control Dashboard</div>-->
+    
+    <!-- Sort By Container -->
+    <!--<div class="sort-by-container">-->
+    <!--  <div class="sort-by-text">Sort by</div>-->
+    <!--  <img class="material-symbols-sort-rounded" src="material-symbols-sort-rounded0.svg" />-->
+    <!--</div>-->
+    
+    <!-- Motors Grid (dynamically populated) -->
+<!--    <div class="motors-grid" id="motorsContainer">-->
+      <!-- Motors will be added here by JavaScript -->
+<!--    </div>-->
+    
+    <!-- Pagination -->
+<!--    <div class="pagination-container">-->
+<!--  <img class="ic-round-navigate-next prev-btn" src="file:^rc/SomfyDashbords/public/Images/controls/ic-round-navigate-next0.svg" alt="Previous Page" />-->
+<!--  <div class="page-number">Page <span id="current-page">1</span></div>-->
+<!--  <img class="ic-round-navigate-next2 next-btn" src="file:^rc/SomfyDashbords/public/Images/controls/ic-round-navigate-next1.svg" alt="Next Page" />-->
+<!--</div>-->
+  </div>
+  <script src="file:^rc/SomfyDashbords/public/bootstrap/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" 
+        data-main="/module/bajaScript/rc/plugin/baja" 
+        src="file:^rc/requireJs.js"></script>
+      
+      
+
+<script>
+require([
+  'baja!',
+  'baja!control:NumericOverride',
+  'baja!control:BooleanOverride'
+], function (
+  baja,
+  NumericOverride,
+  BooleanOverride
+) {
+  "use strict";
+  
+  const sub = new baja.Subscriber();
+  // let motorState = {};
+  let refreshTimeout;
+
+  function fetchLatestAlarm(mocoPath, motorName) {
+    return new Promise((resolve, reject) => {
+      var query = baja.Ord.make(
+        `local:|fox:|alarm:|bql:select * where source like '%${motorName}%'`
+      );
+
+      query.get().then(function (table) {
+        let alarms = [];
+        let allSources = new Set();
+
+        table.cursor({
+          each: function () {
+            const source = String(this.get("source"));
+            const alarmData = String(this.get("alarmData"));
+            const timestamp = new Date(this.get("timestamp"));
+
+            allSources.add(source);
+
+            if (source.includes(mocoPath)) {
+              const match = alarmData.match(/msgText=([^,]*)/);
+              if (match) {
+                alarms.push({
+                  source: source,
+                  message: match[1],
+                  timestamp: timestamp
+                });
+              }
+            }
+          }
+        }).then(() => {
+          const latestAlarm = alarms.length > 0 
+            ? alarms.reduce((latest, alarm) => 
+                alarm.timestamp > latest.timestamp ? alarm : latest
+              ) 
+            : null;
+          resolve(latestAlarm);
+        });
+      }).catch(reject);
+    });
+  }
+  
+  async function initialize() {
+    
+    try {
+      initPagination();
+      // Get values from localStorage
+      const floorId = localStorage.getItem('selectedMotorId');
+      const mocoId = localStorage.getItem('floorMocoId');
+      
+      console.log("Retrieved from localStorage - floorId:", floorId, "mocoId:", mocoId);
+      
+      if (!floorId || !mocoId) {
+        showError('No controller selected. Please select a motor from the main page.');
+        return;
+      }
+
+      // Construct the correct path
+      const mocoPath = `station:|slot:/Drivers/somfy/maincontroller/Floor${floorId}/Moco${mocoId}`;
+      console.log("Constructed mocoPath:", mocoPath);
+      
+      // Verify the path exists
+      // const exists = await baja.Ord.make(mocoPath).exists();
+      // if (!exists) {
+      //   showError(`Controller path does not exist: ${mocoPath}`);
+      //   return;
+      // }
+
+      // Get and display motors
+      const motors = await getMotorsWithStatus(mocoPath);
+      if (motors.length === 0) {
+        showError('No motors found for the selected controller');
+        return;
+      }
+      
+       allMotors = motors; 
+      
+      displayMotorCards(motors);
+    } catch (error) {
+      console.error("Initialization error:", error);
+      showError(`Failed to load motor data: ${error.message}`);
+    }
+  }
+
+  async function getMotorsWithStatus(mocoPath) {
+    try {
+      console.log("Getting motors for path:", mocoPath);
+      const motorNames = await getFolderNames(mocoPath);
+      console.log("Found motors:", motorNames);
+      
+      const motors = [];
+      let validMotorCount = 0;
+      
+      for (const motorName of motorNames) {
+        // Skip MocoFault folder
+        if (motorName.toLowerCase() === 'mocofault') {
+          console.log("Skipping MocoFault folder");
+          continue;
+        }
+
+        const motorPath = `${mocoPath}/${motorName}`;
+        const positionPath = `${motorPath}/position`;
+        
+        // Check if position point exists
+        if (!(await pointExists(positionPath))) {
+          console.log(`Position point not found for ${motorName}, skipping`);
+          continue;
+        }
+
+        // Get position value
+        const position = await getPointValue(positionPath);
+        if (position === null) {
+          console.log(`Could not get position value for ${motorName}, skipping`);
+          continue;
+        }
+
+        // Check for errors
+        let error = "No fault";
+        const errorPath = `${motorPath}/error`;
+        if (await pointExists(errorPath)) {
+          const errorValue = await getPointValue(errorPath);
+          error = errorValue ? "Fault" : "No fault";
+        }
+        
+        // Get latest alarm
+        let latestAlarm = null;
+        try {
+          latestAlarm = await fetchLatestAlarm(motorPath, motorName);
+        } catch (alarmError) {
+          console.log(`Error fetching alarm for ${motorName}:`, alarmError);
+        }
+        
+        // Add motor to list
+        validMotorCount++;
+        motors.push({
+          id: validMotorCount,
+          name: motorName,
+          position: position,
+          error: error,
+          alarm: latestAlarm ? latestAlarm.message : null,
+          path: motorPath
+        });
+        
+        console.log(`Added motor ${motorName} with position ${position}%`);
+      }
+      
+      return motors;
+    } catch (error) {
+      console.error("Error in getMotorsWithStatus:", error);
+      throw error;
+    }
+  }
+
+  function getFolderNames(parentPath) {
+    return new Promise((resolve, reject) => {
+      baja.Ord.make(parentPath).get({ subscriber: sub })
+        .then(parent => {
+          if (!parent) {
+            console.warn("Parent folder not found:", parentPath);
+            resolve([]);
+            return;
+          }
+          
+          const names = parent.getSlots()
+            .properties()
+            .isComponent()
+            .toArray()
+            .map(slot => slot.getName());
+            
+          console.log(`Found folder names at ${parentPath}:`, names);
+          resolve(names);
+        })
+        .catch(err => {
+          console.error("Error getting folder names:", err);
+          reject(err);
+        });
+    });
+  }
+
+  async function pointExists(path) {
+    try {
+      const point = await baja.Ord.make(path).get({ subscriber: sub });
+      return point && point.has('out');
+    } catch (error) {
+      console.log(`Point existence check failed for ${path}:`, error);
+      return false;
+    }
+  }
+
+  async function getPointValue(path) {
+    try {
+      const point = await baja.Ord.make(path).get({ subscriber: sub });
+      if (!point || !point.has('out')) {
+        console.log(`Point or out slot not found at ${path}`);
+        return null;
+      }
+      const value = (await point.get('out')).getValue();
+      console.log(`Got value from ${path}:`, value);
+      return value;
+    } catch (error) {
+      console.log(`Error getting point value from ${path}:`, error);
+      return null;
+    }
+  }
+  
+  let currentPage = 1;
+let motorsPerPage = getItemsPerPage(); // Initialize with current screen size
+let allMotors = [];
+let motorState = {};
+
+// Function to determine items per page based on screen size
+function getItemsPerPage() {
+  if (window.innerWidth >= 1920) return 8; // TV / very large screens
+  if (window.innerWidth >= 1600) return 8; // desktops
+  if (window.innerWidth >= 768) return 6;  // tablets
+  return 6; // mobiles
+}
+
+// Update pagination when window is resized
+function handleResize() {
+  const newItemsPerPage = getItemsPerPage();
+  
+  // Only update if the items per page changed
+  if (newItemsPerPage !== motorsPerPage) {
+    motorsPerPage = newItemsPerPage;
+    
+    // Recalculate current page to maintain relative position
+    const firstItemIndex = (currentPage - 1) * motorsPerPage;
+    currentPage = Math.max(1, Math.floor(firstItemIndex / motorsPerPage) + 1);
+    
+    // Update the display
+    displayMotorCards();
+  }
+}
+
+// Add resize event listener
+window.addEventListener('resize', handleResize);
+
+function updatePageDisplay() {
+  const pageDisplay = document.getElementById('current-page');
+  if (pageDisplay) {
+    pageDisplay.textContent = currentPage;
+  }
+}
+
+// Initialize pagination controls
+function initPagination() {
+  updatePageDisplay();
+  
+  document.querySelector('.prev-btn')?.addEventListener('click', function() {
+    if (currentPage > 1) {
+      currentPage--;
+      updatePageDisplay();
+      displayMotorCards();
+    }
+  });
+  
+  // Next button click handler
+  document.querySelector('.next-btn')?.addEventListener('click', function() {
+    if (currentPage * motorsPerPage < allMotors.length) {
+      currentPage++;
+      updatePageDisplay();
+      displayMotorCards();
+    }
+  });
+}
+
+function updatePaginationControls() {
+  const pageNumber = document.getElementById('current-page');
+  const prevBtn = document.querySelector('.prev-btn');
+  const nextBtn = document.querySelector('.next-btn');
+  
+  if (pageNumber) {
+    pageNumber.textContent = currentPage;
+  }
+  
+  if (prevBtn) {
+    prevBtn.style.opacity = currentPage > 1 ? '1' : '0.5';
+    prevBtn.style.pointerEvents = currentPage > 1 ? 'auto' : 'none';
+  }
+  
+  if (nextBtn) {
+    const hasMorePages = currentPage * motorsPerPage < allMotors.length;
+    nextBtn.style.opacity = hasMorePages ? '1' : '0.5';
+    nextBtn.style.pointerEvents = hasMorePages ? 'auto' : 'none';
+  }
+}
+
+function displayMotorCards(motors) {
+  const container = document.getElementById('motorsContainer');
+  if (!container) return;
+  
+  container.innerHTML = '';
+  
+  if (!allMotors.length) {
+    container.innerHTML = '<div class="text-center py-8">No motors found</div>';
+    return;
+  }
+
+  // Calculate slice indices
+  const startIndex = (currentPage - 1) * motorsPerPage;
+  const endIndex = startIndex + motorsPerPage;
+  const motorsToDisplay = allMotors.slice(startIndex, endIndex);
+    
+  motorsToDisplay.forEach(motor => {
+    const motorContainer = document.createElement('div');
+    motorContainer.className = 'motor-1-container';
+    motorContainer.id = `motor-${motor.id}-container`;
+    motorContainer.dataset.motorPath = motor.path;
+    
+    motorContainer.innerHTML = `
+      <div class="motor-1-body" id="motor-${motor.id}-body">
+        <div class="motor-1-slider-background">
+          <div class="motor-1-slider-end"></div>
+          ${createSliderLines(motor.position)}
+        </div>
+        <div class="slider-n-4">
+          <div class="control">
+            <div class="bounds"></div>
+            <div class="dragger"></div>
+          </div>
+        </div>
+        
+        <div class="motor-1-controls">
+         ${motor.alarm ? `<div class="motor-alert"><span class="alarm">Alarm: </span>${motor.alarm}</div>` : ''}
+          <div class="motor-1-position-container">
+            <div class="motor-1-position-background"></div>
+            <div class="motor-1-position-percentage">${motor.position}%</div>
+            <div class="motor-1-slider-container">
+              <div class="motor-1-slider-button up-button" onclick="window.moveMotor('${motor.path}', 'up')">
+                <div class="ellipse-5"></div>
+                <img class="motor-1-slider-icon" src="file:^rc/SomfyDashbords/public/Images/controls/motor-1-slider-icon0.svg" />
+              </div>
+              <div class="motor-1-slider-button down-button" onclick="window.moveMotor('${motor.path}', 'down')">
+                <div class="ellipse-52"></div>
+                <img class="motor-1-slider-icon2" src="file:^rc/SomfyDashbords/public/Images/controls/motor-1-slider-icon1.svg" />
+              </div>
+            </div>
+            <div class="motor-1-position-header">
+              <div class="motor-1-position-text">Position</div>
+            </div>
+             <div class="motor-1-quick-close" onclick="window.toggleMotor('${motor.path}')">
+            <div class="motor-1-quick-close-text">${motorState[motor.path] ? "Quick Open" : "Quick Close"}</div>
+              <img class="solar-double-alt-arrow-down-bold" src="file:^rc/SomfyDashbords/public/Images/controls/solar-double-alt-arrow-down-bold0.svg" />
+            </div>
+          </div>
+        </div>
+        ${motor.error === "Fault" ? '<div class="alarm-icon"></div>' : ''}
+      </div>
+      <div class="motor-1-header">
+        <div class="motor-1-title">Motor ${motor.id}</div>
+        <img class="ix-certificate-success-filled" src="${motor.error === "Fault" ? 'error-icon.svg' : './Images/controls/ix-certificate-success-filled0.svg'}" />
+      </div>
+    `;
+    
+    container.appendChild(motorContainer);
+  });
+  
+  updatePaginationControls();
+}
+
+function createSliderLines(position) {
+  let linesHTML = '';
+  const activeLines = Math.round((position / 100) * 20);
+  
+  for (let i = 1; i <= 20; i++) {
+    const isActive = i <= activeLines;
+    linesHTML += `<div class="motor-1-slider-line${i > 1 ? i : ''}" style="background: ${isActive ? '#dfcabe' : '#ededed'}"></div>`;
+  }
+  
+  return linesHTML;
+}
+
+  // Move these to the top of your script section (before the require block)
+// let currentPage = 1;
+//   const motorsPerPage = 8;
+//   let allMotors = [];
+  
+//   // const sub = new baja.Subscriber();
+//   let motorState = {};
+//   function updatePageDisplay() {
+//     const pageDisplay = document.getElementById('current-page');
+//     if (pageDisplay) {
+//       pageDisplay.textContent = currentPage;
+//     }
+//   }
+//   // Initialize pagination controls
+//   function initPagination() {
+//     updatePageDisplay();
+    
+// document.querySelector('.prev-btn')?.addEventListener('click', function() {
+//       if (currentPage > 1) {
+//         currentPage--;
+//         updatePageDisplay();
+//         displayMotorCards();
+//       }
+//     });
+    
+//     // Next button click handler
+//     document.querySelector('.next-btn')?.addEventListener('click', function() {
+//       if (currentPage * motorsPerPage < allMotors.length) {
+//         currentPage++;
+//         updatePageDisplay();
+//         displayMotorCards();
+//       }
+//     });
+//   }
+
+//   function updatePaginationControls() {
+//     const pageNumber = document.getElementById('current-page');
+//     const prevBtn = document.querySelector('.prev-btn');
+//     const nextBtn = document.querySelector('.next-btn');
+    
+//     if (pageNumber) {
+//       pageNumber.textContent = currentPage;
+//     }
+    
+//     if (prevBtn) {
+//       prevBtn.style.opacity = currentPage > 1 ? '1' : '0.5';
+//       prevBtn.style.pointerEvents = currentPage > 1 ? 'auto' : 'none';
+//     }
+    
+//     if (nextBtn) {
+//       const hasMorePages = currentPage * motorsPerPage < allMotors.length;
+//       nextBtn.style.opacity = hasMorePages ? '1' : '0.5';
+//       nextBtn.style.pointerEvents = hasMorePages ? 'auto' : 'none';
+//     }
+//   }
+
+//   function displayMotorCards(motors) {
+// const container = document.getElementById('motorsContainer');
+//   if (!container) return;
+  
+//   container.innerHTML = '';
+  
+//   if (!allMotors.length) {
+//     container.innerHTML = '<div class="text-center py-8">No motors found</div>';
+//     return;
+//   }
+
+//   // Calculate slice indices (CORRECTED)
+//   const startIndex = (currentPage - 1) * motorsPerPage;
+//   const endIndex = startIndex + motorsPerPage;
+//   const motorsToDisplay = allMotors.slice(startIndex, endIndex);
+    
+//     motorsToDisplay.forEach(motor => {
+//       const motorContainer = document.createElement('div');
+//       motorContainer.className = 'motor-1-container';
+//       motorContainer.id = `motor-${motor.id}-container`;
+//       motorContainer.dataset.motorPath = motor.path;
+      
+//       motorContainer.innerHTML = `
+//         <div class="motor-1-body" id="motor-${motor.id}-body">
+//           <div class="motor-1-slider-background">
+//             <div class="motor-1-slider-end"></div>
+//             ${createSliderLines(motor.position)}
+//           </div>
+//           <div class="slider-n-4">
+//             <div class="control">
+//               <div class="bounds"></div>
+//               <div class="dragger"></div>
+//             </div>
+//           </div>
+          
+//           <div class="motor-1-controls">
+//           ${motor.alarm ? `<div class="motor-alert"><span class="alarm">Alarm: </span>${motor.alarm}</div>` : ''}
+//             <div class="motor-1-position-container">
+//               <div class="motor-1-position-background"></div>
+//               <div class="motor-1-position-percentage">${motor.position}%</div>
+//               <div class="motor-1-slider-container">
+//                 <div class="motor-1-slider-button up-button" onclick="window.moveMotor('${motor.path}', 'up')">
+//                   <div class="ellipse-5"></div>
+//                   <img class="motor-1-slider-icon" src="file:^rc/SomfyDashbords/public/Images/controls/motor-1-slider-icon0.svg" />
+//                 </div>
+//                 <div class="motor-1-slider-button down-button" onclick="window.moveMotor('${motor.path}', 'down')">
+//                   <div class="ellipse-52"></div>
+//                   <img class="motor-1-slider-icon2" src="file:^rc/SomfyDashbords/public/Images/controls/motor-1-slider-icon1.svg" />
+//                 </div>
+//               </div>
+//               <div class="motor-1-position-header">
+//                 <div class="motor-1-position-text">Position</div>
+//               </div>
+//               <div class="motor-1-quick-close" onclick="window.toggleMotor('${motor.path}')">
+//               <div class="motor-1-quick-close-text">${motorState[motor.path] ? "Quick Open" : "Quick Close"}</div>
+//                 <img class="solar-double-alt-arrow-down-bold" src="file:^rc/SomfyDashbords/public/Images/controls/solar-double-alt-arrow-down-bold0.svg" />
+//               </div>
+//             </div>
+//           </div>
+//           ${motor.error === "Fault" ? '<div class="alarm-icon"></div>' : ''}
+//         </div>
+//         <div class="motor-1-header">
+//           <div class="motor-1-title">Motor ${motor.id}</div>
+//           <img class="ix-certificate-success-filled" src="${motor.error === "Fault" ? 'error-icon.svg' : './Images/controls/ix-certificate-success-filled0.svg'}" />
+//         </div>
+        
+//       `;
+      
+//       container.appendChild(motorContainer);
+//     });
+    
+// updatePaginationControls();
+  
+//   }
+
+//   function createSliderLines(position) {
+//     let linesHTML = '';
+//     const activeLines = Math.round((position / 100) * 20);
+    
+//     for (let i = 1; i <= 20; i++) {
+//       const isActive = i <= activeLines;
+//       linesHTML += `<div class="motor-1-slider-line${i > 1 ? i : ''}" style="background: ${isActive ? '#dfcabe' : '#ededed'}"></div>`;
+//     }
+    
+//     return linesHTML;
+//   }
+
+  let isUpdating = false;
+
+  window.moveMotor = async function(path, direction) {
+    if (isUpdating) return;
+    isUpdating = true;
+    try {
+      const actionPath = `${path}/position`;
+      console.log(`Moving motor ${direction} at path: ${actionPath}`);
+      
+      const point = await baja.Ord.make(actionPath).get({ subscriber: sub });
+
+      if (!point || !point.has('out')) {
+        throw new Error('Position point not found');
+      }
+
+      let currentValue = await getPointValue(actionPath) || 0;
+      let newValue = direction === 'up' ? Math.max(0, currentValue - 5) : Math.min(100, currentValue + 5);
+
+      console.log(`Current position: ${currentValue}%, New position: ${newValue}%`);
+
+      const override = baja.$("control:NumericOverride", {
+        value: newValue,
+        duration: baja.RelTime.make({ seconds: 0 })
+      });
+
+      await point.invoke({
+        slot: 'override',
+        value: override
+      });
+
+      await waitForPositionUpdate(path, newValue);
+    updateMotorCardUI(path, newValue);
+    showMessage(`Motor moved ${direction} to ${newValue}%`);
+      // Delay to allow Niagara to update
+      // await new Promise(resolve => setTimeout(resolve, 500));
+
+      // const updatedValue = await getPointValue(actionPath);
+      // updateMotorCardUI(path, updatedValue);
+      // showMessage(`Motor moved ${direction} to ${updatedValue}%`);
+    } catch (error) {
+      console.error("Error in moveMotor:", error);
+      showError(`Failed to move motor: ${error.message}`);
+    } finally {
+      isUpdating = false;
+    }
+  };
+  
+async function waitForPositionUpdate(path, expectedValue, attempts = 10) {
+  for (let i = 0; i < attempts; i++) {
+    const current = await getPointValue(`${path}/position`);
+    console.log(`Attempt ${i + 1}: current = ${current}, expected = ${expectedValue}`);
+    
+    // If comparing floats:
+    if (Math.abs(current - expectedValue) < 0.1) return true;
+    
+    await new Promise(resolve => setTimeout(resolve, 300));
+  }
+  throw new Error('Position update not confirmed');
+}
+
+
+  window.toggleMotor = async function(path) {
+    if (isUpdating) return;
+    isUpdating = true;
+    try {
+      const ordPath = `${path}/openclose`;
+      console.log(`Toggling motor at path: ${ordPath}`);
+      
+      const point = await baja.Ord.make(ordPath).get({ lease: true });
+
+      if (!point) {
+        throw new Error("Control point not found");
+      }
+
+      // Get motor status before deciding action
+      const motorStatus = await point.get("out").getValue();
+      console.log("Current motor status:", motorStatus);
+
+      // Determine the action based on motor status
+      const actionToInvoke = motorStatus ? "emergencyInactive" : "emergencyActive";
+      console.log("Action to invoke:", actionToInvoke);
+
+      if (!point.has(actionToInvoke)) {
+        throw new Error(`The action '${actionToInvoke}' is not available on this point.`);
+      }
+
+      // Invoke the selected action to toggle the motor
+      await point.invoke(actionToInvoke);
+      console.log(`Motor ${motorStatus ? "stopped" : "started"} successfully`);
+
+      // Update local state
+      motorState[path] = !motorStatus;
+
+      // Set position accordingly (0 if started, 100 if stopped)
+      const newPosition = motorState[path] ? 0 : 100;
+      await setMotorPosition(path, newPosition);
+
+      updateButtonState(path);
+      updateMotorCardUI(path, newPosition);
+
+      showMessage(`Motor ${motorState[path] ? "started" : "stopped"}`);
+    } catch (error) {
+      console.error("Error in toggleMotor:", error);
+      showError(`Failed to toggle motor: ${error.message}`);
+    } finally {
+      isUpdating = false;
+    }
+  };
+
+  window.setMotorPosition = async function(path, position) {
+    if (isUpdating) return;
+    isUpdating = true;
+    position = parseInt(position);
+    if (isNaN(position)) {
+      showError('Please enter a valid number');
+      isUpdating = false;
+      return;
+    }
+    position = Math.max(0, Math.min(100, position));
+
+    try {
+      const point = await baja.Ord.make(`${path}/position`).get({ lease: true });
+      if (!point || !point.has('override')) {
+        throw new Error('Position point not found');
+      }
+
+      console.log(`Setting motor position to ${position}% at path: ${path}/position`);
+
+      const override = baja.$("control:NumericOverride", {
+        value: position,
+        duration: baja.RelTime.make({ seconds: 0 })
+      });
+
+      await point.invoke({
+        slot: 'override',
+        value: override
+      });
+
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      const updatedValue = await getPointValue(`${path}/position`);
+      updateMotorCardUI(path, updatedValue);
+      showMessage(`Position set to ${updatedValue}%`);
+    } catch (error) {
+      console.error("Error in setMotorPosition:", error);
+      showError(`Failed to set position: ${error.message}`);
+    } finally {
+      isUpdating = false;
+    }
+  };
+
+  function updateMotorCardUI(path, position) {
+    const motorContainer = document.querySelector(`.motor-1-container[data-motor-path="${path}"]`);
+    if (!motorContainer) {
+      console.error(`Motor container not found for path: ${path}`);
+      return;
+    }
+
+    // Update position display
+    const positionElement = motorContainer.querySelector('.motor-1-position-percentage');
+    if (positionElement) {
+      positionElement.textContent = `${position}%`;
+    }
+
+    // Update slider lines
+    const sliderBackground = motorContainer.querySelector('.motor-1-slider-background');
+    if (sliderBackground) {
+      const activeLines = Math.round((position / 100) * 20);
+      
+      for (let i = 1; i <= 20; i++) {
+        const line = sliderBackground.querySelector(`.motor-1-slider-line${i > 1 ? i : ''}`);
+        if (line) {
+          line.style.background = i <= activeLines ? '#dfcabe' : '#ededed';
+        }
+      }
+    }
+  }
+
+  async function updateButtonState(path) {
+    try {
+      const ordPath = `${path}/openclose`;
+      const point = await baja.Ord.make(ordPath).get({ lease: true });
+
+      if (!point) {
+        throw new Error("Control point not found");
+      }
+
+      // Use the local state instead of fetching the motor status again
+      const motorStatus = motorState[path] ?? (await point.get("out").getValue());
+      console.log(`Updating button state for ${path}:`, motorStatus ? "Open" : "Close");
+
+      // Update the quick close button text based on the local motor state
+      const quickCloseButton = document.querySelector(`.motor-1-container[data-motor-path="${path}"] .motor-1-quick-close-text`);
+      if (quickCloseButton) {
+        quickCloseButton.textContent = motorStatus ? "Quick Open" : "Quick Close";
+      }
+    } catch (error) {
+      console.error("Error updating button state:", error);
+    }
+  }
+
+  function showError(message) {
+    console.error("Showing error:", message);
+    const alertElement = document.createElement('div');
+    alertElement.className = 'alert error';
+    alertElement.textContent = message;
+    alertElement.style.position = 'fixed';
+    alertElement.style.bottom = '20px';
+    alertElement.style.left = '50%';
+    alertElement.style.transform = 'translateX(-50%)';
+    alertElement.style.padding = '10px 20px';
+    alertElement.style.backgroundColor = '#ff4444';
+    alertElement.style.color = 'white';
+    alertElement.style.borderRadius = '5px';
+    alertElement.style.zIndex = '1000';
+    
+    document.body.appendChild(alertElement);
+    
+    setTimeout(() => {
+      alertElement.remove();
+    }, 3000);
+  }
+
+  function showMessage(message) {
+    console.log("Showing message:", message);
+    const messageElement = document.createElement('div');
+    messageElement.className = 'alert success';
+    messageElement.textContent = message;
+    messageElement.style.position = 'fixed';
+    messageElement.style.bottom = '20px';
+    messageElement.style.left = '50%';
+    messageElement.style.transform = 'translateX(-50%)';
+    messageElement.style.padding = '10px 20px';
+    messageElement.style.backgroundColor = '#00C851';
+    messageElement.style.color = 'white';
+    messageElement.style.borderRadius = '5px';
+    messageElement.style.zIndex = '1000';
+    
+    document.body.appendChild(messageElement);
+    
+    setTimeout(() => {
+      messageElement.remove();
+    }, 3000);
+  }
+initialize();
+  // Initialize the dashboard when DOM is loaded
+  // document.addEventListener('DOMContentLoaded', function() {
+  //   // Mobile nav toggle functionality
+  //   const mobileNavToggle = document.getElementById('mobileNavToggle');
+  //   const navCollapse = document.getElementById('navCollapse');
+    
+  //   if (mobileNavToggle && navCollapse) {
+  //     mobileNavToggle.addEventListener('click', function() {
+  //       navCollapse.classList.toggle('show');
+  //     });
+  //   }
+    
+  //   // Initialize the motor dashboard
+    
+  // });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Mobile nav toggle
+  const mobileNavToggle = document.getElementById('mobileNavToggle');
+  const navCollapse = document.getElementById('navCollapse');
+  
+  if (mobileNavToggle && navCollapse) {
+    mobileNavToggle.addEventListener('click', function() {
+      navCollapse.classList.toggle('show');
+    });
+  }
+
+  // Pagination buttons
+  document.querySelector('.ic-round-navigate-next')?.addEventListener('click', function() {
+    if (currentPage > 1) {
+      currentPage--;
+      displayMotorCards(allMotors);
+    }
+  });
+  
+  document.querySelector('.ic-round-navigate-next2')?.addEventListener('click', function() {
+    if (currentPage * motorsPerPage < allMotors.length) {
+      currentPage++;
+      displayMotorCards(allMotors);
+    }
+  });
+});
+</script>
+</body>
+
+</html>

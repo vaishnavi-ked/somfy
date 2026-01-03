@@ -1,0 +1,47 @@
+/* Note: 'Blair ITC Medium' is a custom font. A fallback 'sans-serif' is used. */
+/* Please ensure the custom font is loaded correctly in your project. */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f2f5;
+  color: #000000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+ @font-face {
+  font-family: 'BlairITC';
+  src: url('file:^rc/FinalFigmaDesigns/public/fonts/Blair ITC Medium/Blair ITC Medium.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+/* Define the font */
+@font-face {
+  font-family: 'Poppins';
+  src: url('file:^rc/FinalFigmaDesigns/public/fonts/Poppins-Regular.ttf') format('truetype'); /* or .otf if using OpenType */
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('file:^rc/FinalFigmaDesigns/public/fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Helvetica';
+  src: url('file:^rc/FinalFigmaDesigns/public/fonts/Helvetica-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ProximaNovaA-Thin';
+  src: url('file:^rc/FinalFigmaDesigns/public/fonts/ProximaNovaA-Thin.ttf') format('truetype'); /* or .otf if using OpenType */
+  font-weight: 100;
+  font-style: normal;
+}

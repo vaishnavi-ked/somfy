@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Motor Control Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    /* Your existing CSS - kept exactly as is */
+ .somfy-2-1,
+    .somfy-2-1 * {
+      box-sizing: border-box;
+    }
+    .somfy-2-1 {
+      border: 2px solid #041846;
+      background: #fcfcfc;
+      border-radius: 21px;
+      min-height: 100vh;
+      width: 100%;
+      padding: 15px;
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 80px;
+    }
+    .motor-1-container {
+      width: 330px;
+      height: 384px;
+       flex: 1; /* Takes remaining space */
+      position: relative; /* Changed from absolute to relative */
+      margin: 10px auto;
+      top: 70px;
+    }
+    
+.motor-1-body {
+  background: #ffffff;
+  border-radius: 10px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.25);
+  border-width: 1px;
+  width: 330px;
+  height: 356px;
+  position: absolute;
+  left: 0px;
+  top: 28px;
+  box-shadow: 0px 4px 17.3px 0px rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+}
+.motor-1-slider-background {
+  width: 189px;
+  height: 303px;
+  position: absolute;
+  left: 18px;
+  top: 33px;
+}
+.motor-1-slider-end {
+  background: #545a6c;
+  border-radius: 3.02px;
+  width: 160px;
+  height: 28px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+.motor-1-slider-line {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 31px;
+}
+.motor-1-slider-line2 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 45px;
+}
+.motor-1-slider-line3 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 58px;
+}
+.motor-1-slider-line4 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 72px;
+}
+.motor-1-slider-line5 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 86px;
+}
+.motor-1-slider-line6 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 99px;
+}
+.motor-1-slider-line7 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 113px;
+}
+.motor-1-slider-line8 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 127px;
+}
+.motor-1-slider-line9 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 140px;
+}
+.motor-1-slider-line10 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 154px;
+}
+.motor-1-slider-line11 {
+  background: #dfcabe;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 167px;
+}
+.motor-1-slider-line12 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 181px;
+}
+.motor-1-slider-line13 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 195px;
+}
+.motor-1-slider-line14 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 208px;
+}
+.motor-1-slider-line15 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 222px;
+}
+.motor-1-slider-line16 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 236px;
+}
+.motor-1-slider-line17 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 249px;
+}
+.motor-1-slider-line18 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 263px;
+}
+.motor-1-slider-line19 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 277px;
+}
+.motor-1-slider-line20 {
+  background: #ededed;
+  border-radius: 2.26px;
+  width: 160px;
+  height: 10px;
+  position: absolute;
+  left: 0px;
+  top: 290px;
+}
+.slider-n-4 {
+  background: rgba(61, 66, 74, 0.1);
+  border-radius: 2.53px;
+  width: 300px;
+  height: 13px;
+  position: absolute;
+  left: 200px;
+  top: 33px;
+  transform-origin: 0 0;
+  transform: rotate(90deg) scale(1, 1);
+}
+.control {
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(to left, #031449, #031449);
+  border-radius: 2.53px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0.63px;
+  display: flex;
+  flex-direction: row;
+  gap: 151.5px;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+  position: absolute;
+  left: 0px;
+  bottom: 0.01%;
+  top: -0.01%;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+}
+.bounds {
+  flex-shrink: 0;
+  width: 0.63px;
+  height: 25.25px;
+  position: relative;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+  overflow: hidden;
+}
+.dragger {
+  background: #ffffff;
+  border-radius: 2.53px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.62);
+  border-width: 1px;
+  align-self: stretch;
+  flex-shrink: 0;
+  width: 25.25px;
+  position: relative;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+}
+.motor-1-controls {
+  width: 128px;
+  height: 113px;
+  position: absolute;
+  left: 230px;
+  top: 220px;
+}
+.motor-1-position-container {
+  border: 2px solid yellow;
+  width: 110px;
+  height: 78px;
+  position: absolute;
+  left: -25px;
+  top: 0px;
+}
+.motor-1-position-background {
+  background: rgba(217, 217, 217, 0.1);
+  border-radius: 8px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.5);
+  border-width: 1px;
+  width: 74px;
+  height: 67px;
+  position: absolute;
+  left: 0px;
+  top: 11px;
+}
+.motor-1-position-percentage {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 29.09401512145996px;
+  font-weight: 400;
+  position: absolute;
+  left: 3px;
+  top: 31px;
+  width: 75px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.motor-1-slider-container {
+ 
+  border-radius: 9.75px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 1.22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 68px;
+  position: absolute;
+  left: 70px;
+  top: 10px;
+}
+.motor-1-slider-button {
+   border: 2px solid green;
+  flex-shrink: 0;
+  width: 28.52px;
+  height: 28.52px;
+  position: static;
+}
+.ellipse-5 {
+  background: #ededed;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: #545a6c;
+  border-width: 1.59px;
+  width: 64.81%;
+  height: 41.94%;
+  position: absolute;
+  right: 17.59%;
+  left: 17.59%;
+  bottom: 56.62%;
+  top: 1.44%;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+}
+.motor-1-slider-icon {
+  width: 28.36%;
+  height: 15.73%;
+  position: absolute;
+  right: 9.13%;
+  left: 36%;
+  bottom: 53.13%;
+  top: 16%;
+  overflow: visible;
+}
+.ellipse-52 {
+  background: #ededed;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: #545a6c;
+  border-width: 1.59px;
+  width: 64.81%;
+  height: 41.94%;
+  position: absolute;
+  right: -47.22%;
+  left: 82.41%;
+  bottom: -40.49%;
+  top: 98.56%;
+  transform-origin: 0 0;
+  transform: rotate(180deg) scale(1, 1);
+}
+.motor-1-slider-icon2 {
+  width: 28.35%;
+  height: 15.73%;
+  position: absolute;
+  right: 34.4%;
+  left: 37.25%;
+  bottom: 16.31%;
+  top: 70.97%;
+  overflow: visible;
+}
+.motor-1-position-header {
+  background: #fcfcfc;
+  padding: 3.88px;
+  display: flex;
+  flex-direction: row;
+  gap: 3.88px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  position: absolute;
+  left: 3px;
+  top: 0px;
+}
+.motor-1-position-text {
+  color: #000000;
+  text-align: left;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 11.643020629882812px;
+  font-weight: 400;
+  position: relative;
+}
+.motor-1-quick-close {
+  background: #ededed;
+  border-radius: 8px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.36);
+  border-width: 1px;
+  padding: 3.88px 8px 3.88px 8px;
+  display: flex;
+  flex-direction: row;
+  gap: 21px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 110px;
+  height: 27px;
+  position: absolute;
+  left: -25px;
+  top: 86px;
+}
+.motor-1-quick-close-text {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  position: relative;
+}
+.solar-double-alt-arrow-down-bold {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.motor-1-header {
+  background: #fcfcfc;
+  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 9px;
+  top: 0px;
+}
+.motor-1-title {
+  color: #000000;
+  text-align: left;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  position: relative;
+}
+.ix-certificate-success-filled {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+
+.pagination-container {
+  background: #ffffff;
+  border-radius: 10.27px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.36);
+  border-width: 1.28px;
+  padding: 4.98px 10.27px 4.98px 10.27px;
+  display: flex;
+  flex-direction: row;
+  gap: 3.85px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 154px;
+  height: 34.65px;
+  position: fixed;
+  /* left: calc(50% - 21px); */
+  /* top: 1005px; */
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  /* background: white; */
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.ic-round-navigate-next {
+  flex-shrink: 0;
+  width: 25.67px;
+  height: 25.67px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.page-number {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  position: relative;
+  width: 75.72px;
+}
+.ic-round-navigate-next2 {
+  flex-shrink: 0;
+  width: 25.67px;
+  height: 25.67px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.sort-by-container {
+  background: #ffffff;
+  border-radius: 10.27px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.36);
+  border-width: 1.28px;
+  padding: 4.98px 0px 4.98px 0px;
+  display: flex;
+  flex-direction: row;
+  gap: 3.85px;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 35px;
+  position: absolute;
+  left: calc(50% - -610px);
+  top: 77px;
+}
+.sort-by-text {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 15.399999618530273px;
+  font-weight: 400;
+  position: relative;
+}
+.material-symbols-sort-rounded {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.dashboard-title {
+  color: rgba(0, 0, 0, 0.49);
+  text-align: left;
+  font-family: "BlairItcMedium-Regular", sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  position: absolute;
+  left: 130px;
+  top: 14px;
+}
+.nav {
+  background: #ffffff;
+  border-radius: 7px;
+  width: 80px;
+  height: 1086px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  box-shadow: 0px 4px 43.6px 0px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+.logo {
+  width: 73px;
+  height: 25px;
+  position: absolute;
+  left: 8px;
+  top: 14px;
+  object-fit: cover;
+  aspect-ratio: 100/34;
+}
+.logo-full {
+  border-style: solid;
+  border-color: #041846;
+  border-width: 0px 0px 0px 5.96px;
+  padding: 9.94px 35.77px 9.94px 35.77px;
+  display: flex;
+  flex-direction: row;
+  gap: 16.89px;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 56px;
+  position: absolute;
+  left: -1px;
+  top: 257px;
+}
+.solar-graph-new-up-linear {
+  border-radius: 27.82px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0.99px;
+  padding: 17.89px;
+  display: flex;
+  flex-direction: row;
+  gap: 9.94px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 55.65px;
+  height: 55.65px;
+  position: relative;
+  overflow: hidden;
+}
+.lets-icons-layers-fill {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.logo-full2 {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0px 0px 0px 5.96px;
+  padding: 9.94px 35.77px 9.94px 35.77px;
+  display: flex;
+  flex-direction: row;
+  gap: 16.89px;
+  align-items: center;
+  justify-content: center;
+  width: 102px;
+  height: 56px;
+  position: absolute;
+  left: -13px;
+  top: 313px;
+}
+.material-symbols-light-history-rounded {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.logo-full3 {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0px 0px 0px 5.96px;
+  padding: 9.94px 35.77px 9.94px 35.77px;
+  display: flex;
+  flex-direction: row;
+  gap: 16.89px;
+  align-items: center;
+  justify-content: center;
+  width: 102px;
+  height: 56px;
+  position: absolute;
+  left: -13px;
+  top: 201px;
+}
+.solar-checklist-minimalistic-linear {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+.group3 {
+  width: 83.33%;
+  height: 83.33%;
+  position: absolute;
+  right: 8.33%;
+  left: 8.33%;
+  bottom: 8.33%;
+  top: 8.33%;
+  overflow: visible;
+}
+
+    
+    /* Motor grid layout */
+.motors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 5px; /* This controls both horizontal AND vertical gaps */
+  row-gap: 2px; /* This specifically controls only vertical gaps */
+  width: calc(100% - 100px);
+  padding: 10px;
+  margin-left: 90px;
+  box-sizing: border-box;
+}
+    
+    /* Mobile nav toggle */
+    .mobile-nav-toggle {
+      display: none;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1000;
+    }
+    
+    @media (max-width: 768px) {
+      .somfy-2-1 {
+        padding-bottom: 70px; /* Space for pagination */
+      }
+      
+      .nav {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 10px 0;
+      }
+      .logo {
+    position: static; /* Remove absolute positioning */
+    width: auto;
+    max-width: 80px;
+    height: auto;
+    max-height: 30px;
+    margin-left: 10px;
+    margin-right: auto; /* Pushes toggle button to right */
+  }
+
+
+      .logo-full, 
+      .logo-full2, 
+      .logo-full3 {
+        position: relative;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border-left: none !important;
+        padding: 10px !important;
+        height: auto;
+      }
+      
+      .motor-1-container {
+        width: 100%;
+        max-width: 320px;
+        margin: 15px auto;
+        left: 0;
+        top: 0;
+      }
+      
+      .dashboard-title, 
+      .sort-by-container {
+        position: relative;
+        left: 0 !important;
+        top: 0 !important;
+        margin: 10px;
+        text-align: center;
+      }
+      
+      .sort-by-container {
+        margin: 10px auto;
+      }
+      
+      .motors-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 10px;
+        margin-left: -10px;
+      }
+      
+      .pagination-container {
+        display: flex;
+        justify-content: center;
+    width: auto; /* Let it size to content */
+    min-width: 200px; /* Minimum width to prevent crowding */
+    padding: 8px 15px; /* Slightly larger padding for mobile */
+    height: auto;
+    bottom: 10px;
+  }
+       .ic-round-navigate-next,
+  .ic-round-navigate-next2 {
+    width: 22px; /* Slightly smaller for mobile */
+    height: 22px;
+  }
+
+  .page-number {
+    font-size: 14px; /* Slightly smaller font for mobile */
+    width: auto; /* Let it size naturally */
+    padding: 0 10px; /* Add some horizontal spacing */
+  }
+      
+      /* Mobile navigation toggle */
+      .mobile-nav-toggle {
+        display: block;
+    position: fixed;
+    right: 15px;
+    left: auto; /* Override any left positioning */
+    top: 5.4%;
+    transform: translateY(-50%);
+    padding: 8px;
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    z-index: 1000;
+  }
+
+  /* Hide the original logo positioning */
+  .nav-collapse .logo {
+    display: none;
+  }
+      
+      .nav-collapse {
+        display: none;
+        padding-top: 50px; /* Space for toggle button */
+      }
+      
+      .nav-collapse.show {
+        display: block;
+      }
+    }
+   
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-header">
+    <div class="dashboard-title">Motor Control Dashboard</div>
+  </div>
+
+  <div class="container">
+    <div class="row" id="motorCardsContainer">
+      <!-- Motor cards will be generated here -->
+    </div>
+  </div>
+
+  <script>
+    const motors = [
+      { id: 1, name: "Motor 1", position: 55 },
+      { id: 2, name: "Motor 2", position: 30 },
+      { id: 3, name: "Motor 3", position: 80 },
+      { id: 4, name: "Motor 4", position: 10 }
+    ];
+
+    const motorContainer = document.getElementById('motorCardsContainer');
+
+    motors.forEach(motor => {
+      const col = document.createElement('div');
+      col.className = 'col-md-6 col-lg-4';
+
+      const card = document.createElement('div');
+      card.className = 'motor-card';
+      card.innerHTML = `
+        <div class="motor-name">${motor.name}</div>
+        <div class="motor-position" id="position-${motor.id}">${motor.position}%</div>
+        <div class="slider-container">
+          <div class="slider-button" id="up-${motor.id}"><i class="bi bi-chevron-up"></i></div>
+          <div class="slider-button" id="down-${motor.id}"><i class="bi bi-chevron-down"></i></div>
+        </div>
+        <div class="slider-line-container" id="lines-${motor.id}"></div>
+      `;
+
+      col.appendChild(card);
+      motorContainer.appendChild(col);
+
+      const linesContainer = document.getElementById(`lines-${motor.id}`);
+      for (let i = 0; i < 20; i++) {
+        const line = document.createElement('div');
+        line.className = 'slider-line';
+        if (i < Math.round((motor.position / 100) * 20)) {
+          line.classList.add('active');
+        }
+        linesContainer.appendChild(line);
+      }
+
+      document.getElementById(`up-${motor.id}`).addEventListener('click', () => {
+        if (motor.position < 100) {
+          motor.position += 5;
+          updateMotorUI(motor.id, motor.position);
+        }
+      });
+
+      document.getElementById(`down-${motor.id}`).addEventListener('click', () => {
+        if (motor.position > 0) {
+          motor.position -= 5;
+          updateMotorUI(motor.id, motor.position);
+        }
+      });
+    });
+
+    function updateMotorUI(id, position) {
+      document.getElementById(`position-${id}`).textContent = `${position}%`;
+      const lines = document.getElementById(`lines-${id}`).children;
+      for (let i = 0; i < lines.length; i++) {
+        if (i < Math.round((position / 100) * 20)) {
+          lines[i].classList.add('active');
+        } else {
+          lines[i].classList.remove('active');
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>

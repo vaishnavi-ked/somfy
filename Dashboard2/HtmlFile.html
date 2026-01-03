@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sensor Status</title>
+    <link rel="icon" type="image/x-icon" href="./images/favicon.ico"> <!-- Favicon -->
+    <link rel="stylesheet" href="file:^rc/Dashboard2/style.css">
+     <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min',
+                "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min"
+                // "baja!schedule:Schedule": "/module/bajaScript/rc/schedule/Schedule",
+            },
+            hbs: {
+                disableI18n: true
+            },
+            shim: {
+    "bootstrap": {
+      deps: ["jquery"]
+    }
+  }
+        };
+        console.log("RequireJS paths set:", require);
+    </script>
+    <link rel="stylesheet" href="bootstrapmin.css">
+    <link rel="stylesheet" href="bootstrapicons.css">
+
+</head>
+<body> <!-- Added h-screen to fill the viewport -->
+
+ <div class="container-fluid">
+    <!-- Sidebar / Topbar -->
+  <!-- <nav class="d-none d-md-flex flex-column sidebar p-3">
+    <a class="navbar-brand mb-4" href="#">
+      <img src="logo0.png" alt="Logo" height="30" />
+    </a>
+    <ul class="nav flex-column">
+      <li class="nav-item mb-3">
+        <a href="#" class="nav-link"><img src="group4.svg" alt="Icon1" /> Menu 1</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a href="#" class="nav-link"><img src="material-symbols-light-history-rounded0.svg" alt="Icon2" /> Menu 2</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a href="#" class="nav-link"><img src="logo-full2.svg" alt="Icon3" /> Menu 3</a>
+      </li>
+    </ul>
+  </nav> -->
+   <div class="d-none d-md-flex flex-column sidebar p-3">
+      <div class="logo-full">
+        <div class="solar-graph-new-up-linear">
+          <div class="lets-icons-layers-light">
+            <img class="group5" src="group4.svg" />
+          </div>
+        </div>
+      </div>
+      <div class="logo-full2">
+        <div class="solar-graph-new-up-linear">
+          <img
+            class="material-symbols-light-history-rounded"
+            src="material-symbols-light-history-rounded0.svg"
+          />
+        </div>
+      </div>
+      <img class="logo-full3" src="logo-full2.svg" />
+      <img class="logo" src="logo0.png" />
+    </div>
+
+  <!-- Top navbar for small screens -->
+  <nav class="navbar navbar-light bg-light d-md-none position-relative mobnav">
+    <div class="navbarcontent">
+      <a class="navbar-brand" href="#">
+        <img src="logo0.png" alt="Logo" height="30" />
+      </a>
+      <button class="btn btn-outline-secondary" id="menuToggle">☰</button>
+    </div>
+
+    <!-- Dropdown menu just below the button -->
+    <div class="dropdown-menu-mobile" id="mobileDropdown">
+      <a class="nav-link" href="#"><img src="group4.svg" alt="Icon1" /> Menu 1</a>
+      <a class="nav-link" href="#"><img src="material-symbols-light-history-rounded0.svg" alt="Icon2" /> Menu 2</a>
+      <a class="nav-link" href="#"><img src="logo-full2.svg" alt="Icon3" /> Menu 3</a>
+    </div>
+  </nav>
+<div class="title"><h2>Sensor Status Dashboard</h2></div>
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="lux-level-container">
+             <img class="tabler-sun-filled2" src="tabler-sun-filled1.svg" />
+             <div class="lux-level-label">Lux Level</div>
+           </div>
+         <div class="lux-level-gauge-container">
+           <div class="compass">
+             <div class="rose-bg"></div>
+             <img class="_16-dir-line" src="_16-dir-line0.svg" />
+             <img class="_16-dir-range" src="_16-dir-range0.svg" />
+             <img class="we-line" src="we-line0.svg" />
+             <img class="ns-line" src="ns-line0.svg" />
+             <div class="rose-boder"></div>
+             <div class="bg"></div>
+             <div class="south-value">SOUTH</div>
+             <div class="east-value">EAST</div>
+             <div class="west-value">WEST</div>
+             <div class="n">
+               <div id="north-value">900</div>
+             </div>
+             <div class="w">
+               <div id="west-label">850</div>
+             </div>
+             <div class="s">
+               <div id="south-label">550</div>
+             </div>
+             <div class="e">
+               <div id="east-label">300</div>
+             </div>
+             <img class="we-pointer" src="we-pointer0.svg" />
+             <img class="ns-pointer" src="ns-pointer0.svg" />
+             <div class="north-label">NORTH</div>
+             <div class="tabler-bulb-filled">
+               <img class="tabler-sun-filled" src="tabler-sun-filled0.svg" />
+             </div>
+           </div>
+           <!-- <div class="high">*lux</div> -->
+         </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="pagination-container">
+            <img class="raphael-temp" src="raphael-temp0.svg" />
+            <div class="temperature-label">Temperature</div>
+          </div>
+        <div class="temperature-gauge-container">
+          
+          <div class="gauge-container">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <!-- Gradient -->
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#DAEE77" />
+                  <stop offset="26%" stop-color="#B3FE00" />
+                  <stop offset="44%" stop-color="#FFE620" />
+                  <stop offset="70%" stop-color="#FF9500" />
+                  <stop offset="100%" stop-color="#FA114F" />
+                </linearGradient>
+
+                <!-- Shadow filter -->
+                <filter id="gaugeShadow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#999" flood-opacity="0.5"/>
+                </filter>
+              </defs>
+
+              <!-- Gauge arc path -->
+              <path id="gaugeArc"
+                    d=""
+                    fill="none"
+                    stroke="url(#gaugeGradient)"
+                    stroke-width="20"
+                    stroke-linecap="round" />
+
+              <!-- Pointer Circle -->
+              <circle id="gaugePointer" r="8" class="pointer" fill="#22c55e" />
+            </svg>
+            <div class="temperature-display" id="tempText">0°C</div>
+            <div class="temperature-labels">optimal <br> temperature</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+         <div class="occupancy-container">
+           <img
+             class="fluent-people-team-24-filled"
+             src="fluent-people-team-24-filled0.svg"
+           />
+           <div class="occupancy-label">Occupancy</div>
+         </div>
+       <div class="occupancy-grid">
+        
+         <div class="occupancy-zones">
+           <img class="union" src="union0.svg" />
+           <div class="zone-3-background"></div>
+           <div class="zone-4-background"></div>
+           <div class="zone-2-people-count">
+             <span>
+               <span id="zone-2-people-count-span">8</span>
+               <span class="zone-2-people-count-span3">people</span>
+             </span>
+           </div>
+           <div class="zone-2-background"></div>
+           <div class="zone-1-background"></div>
+           <div class="zone-1-people-count">
+             <span>
+               <span id="zone-1-people-count-span">5</span>
+               <span class="zone-1-people-count-span3">people</span>
+             </span>
+           </div>
+           <div class="zone-1-label">Zone 1</div>
+           <div class="zone-2-label">Zone 2</div>
+           <div class="zone-4-label">Zone 4</div>
+           <div class="zone-3-label">Zone 3</div>
+           <div class="zone-3-people-count">
+             <span>
+               <span id="zone-3-people-count-span">3</span>
+               <span class="zone-3-people-count-span3">people</span>
+             </span>
+           </div>
+           <div class="zone-4-people-count">
+             <span>
+               <span id="zone-4-people-count-span">4</span>
+               <span class="zone-4-people-count-span3">people</span>
+             </span>
+           </div>
+         </div>
+       </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="light-level-container">
+      <!--<img class="tabler-bulb-filled3" src="tabler-bulb-filled2.svg" />-->
+      <div class="light-level-label">Light Level</div>
+    </div>
+         <div class="light-level-gauge-container">
+            <div class="light-level-details">
+        <div class="ns-linesdfg"><img class="we-line2" src="we-line1.svg" /></div>
+        <div class="ns-linesdfg"><img class="ns-line2" src="ns-line1.svg" /></div>
+        <div class="bg2"></div>
+        <img class="tabler-bulb-filled2" src="tabler-bulb-filled1.svg" />
+        <div class="light-level-150-container">
+          <div class="light-level-150-label">
+            <span>
+              <span id="light-level-150-label-span">150</span>
+              <span class="light-level-150-label-span3">lux</span>
+            </span>
+          </div>
+        </div>
+        <div class="light-level-100-container">
+          <div class="light-level-100-label">
+            <span>
+              <span id="light-level-100-label-span">100</span>
+              <span class="light-level-100-label-span3">lux</span>
+            </span>
+          </div>
+        </div>
+        <div class="light-level-170-container">
+          <div class="light-level-170-label">
+            <span>
+              <span id="light-level-170-label-span">170</span>
+              <span class="light-level-170-label-span3">lux</span>
+            </span>
+          </div>
+        </div>
+        <div class="light-level-200-container">
+          <div class="light-level-200-label">
+            <span>
+              <span id="light-level-200-label-span">200</span>
+              <span class="light-level-200-label-span3">lux</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+      </div>
+      <div class="col-12 col-md-4">
+         <div class="wind-container">
+      <div class="mingcute-wind-fill2">
+        <img class="group3" src="group2.svg" />
+      </div>
+      <div class="wind-label">Wind</div>
+    </div>
+        <div class="wind-gauge-container">
+      <div class="wind-details">
+  <div class="mingcute-wind-fill">
+    <img class="group" src="group0.svg" />
+  </div>
+  <div class="high2">
+    <span id="high-2-span">22</span>
+    <span class="high-2-span2">Km/h</span>
+  </div>
+  <div class="high3">North-East</div>
+</div>
+
+    </div>
+      </div>
+      <div class="col-12 col-md-4">
+          <div class="rain-status-container">
+      <div class="lets-icons-rain-fill">
+        <img class="group4" src="group3.svg" />
+      </div>
+      <div class="rain-status-label">Rain Status</div>
+    </div>
+    <div class="rain-gauge-container">
+<!--  <div class="gauge-container">-->
+<!--    <svg viewBox="0 0 200 200">-->
+<!--      <defs>-->
+<!--        <linearGradient id="gaugeGradientRain" x1="0%" y1="0%" x2="100%" y2="0%">-->
+<!--          <stop offset="0%" stop-color="#DAEE77" />-->
+<!--          <stop offset="26%" stop-color="#B3FE00" />-->
+<!--          <stop offset="44%" stop-color="#FFE620" />-->
+<!--          <stop offset="70%" stop-color="#FF9500" />-->
+<!--          <stop offset="100%" stop-color="#FA114F" />-->
+<!--        </linearGradient>-->
+<!--        <filter id="gaugeShadowRain" x="-50%" y="-50%" width="200%" height="200%">-->
+<!--          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#999" flood-opacity="0.5"/>-->
+<!--        </filter>-->
+<!--      </defs>-->
+<!--      <path id="gaugeArcRain"-->
+<!--            d=""-->
+<!--            fill="none"-->
+<!--            stroke="url(#gaugeGradientRain)"-->
+<!--            stroke-width="20"-->
+<!--            stroke-linecap="round" />-->
+<!--      <circle id="gaugePointerRain" r="8" class="pointer2" fill="#1e6fcc" />-->
+<!--    </svg>-->
+<!--    <div class="rain-display" id="rainText">0%</div>-->
+<!--    <div class="rain-labels">Chance Of Rain</div>-->
+<!--    <div class="icon-park-solid-umbrella">-->
+<!--      <img class="group2" src="black-opened-umbrella-symbol-with-rain-drops-falling-on-it-svgrepo-com.svg" />-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+       <div class="rain-gauge-container">
+      <div class="gauge-container">
+        <svg viewBox="0 0 200 200">
+          <defs> 
+            <linearGradient id="gaugeGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#DAEE77" />
+              <stop offset="26%" stop-color="#B3FE00" />
+              <stop offset="44%" stop-color="#FFE620" />
+              <stop offset="70%" stop-color="#FF9500" />
+              <stop offset="100%" stop-color="#FA114F" />
+            </linearGradient>
+
+           
+            <filter id="gaugeShadow1" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#999" flood-opacity="0.5"/>
+            </filter>
+          </defs>
+
+           
+          <path id="gaugeArc1"
+                d=""
+                fill="none"
+                stroke="url(#gaugeGradient1)"
+                stroke-width="20"
+                stroke-linecap="round" />
+          <circle id="gaugePointer1" r="8" class="pointer2" fill="#22c55e" />
+        </svg>
+        <div class="rain-display" id="rainText">0°C</div>
+        <div class="rain-labels">Chance Of Rain</div>
+        <div class="icon-park-solid-umbrella">
+          <img class="group2" src="black-opened-umbrella-symbol-with-rain-drops-falling-on-it-svgrepo-com.svg" />
+        </div>
+      </div>
+    </div>
+      </div>
+    </div>
+  </div>
+  
+  </div>
+
+  <script src="bootstrapbundlemin.js"></script>
+  <script src="file:^newxlsx.js"></script>
+<script type="text/javascript" 
+        data-main="/module/bajaScript/rc/plugin/baja" 
+        src="file:^rc/requireJs.js"></script>
+      
+      
+
+<script>
+require([
+  'baja!',
+  'baja!control:NumericWritable',
+  'baja!control:BooleanWritable',
+  'baja!control:StringWritable'
+], function (
+  baja,
+  NumericWritable,
+  BooleanWritable,
+  StringWritable
+) {
+  "use strict";
+
+  const sub = new baja.Subscriber();
+
+  // Define the ORDs (Object Reference Descriptors) for the sensor points
+  const sensorOrds = {
+    luxLevel: {
+      east: "station:|slot:/Drivers/somfy/LuxLevel/lux_east",
+      west: "station:|slot:/Drivers/somfy/LuxLevel/lux_west",
+      north: "station:|slot:/Drivers/somfy/LuxLevel/lux_north",
+      south: "station:|slot:/Drivers/somfy/LuxLevel/lux_south"
+    },
+    occupancy: {
+      zone1: "station:|slot:/Drivers/somfy/occupancy/occupancyZone1",
+      zone2: "station:|slot:/Drivers/somfy/occupancy/occupancyZone2",
+      zone3: "station:|slot:/Drivers/somfy/occupancy/occupancyZone3",
+      zone4: "station:|slot:/Drivers/somfy/occupancy/occupancyZone4"
+    },
+    lightLevel: {
+      zone1: "station:|slot:/Drivers/somfy/LightLevel/zone1",
+      zone2: "station:|slot:/Drivers/somfy/LightLevel/zone2",
+      zone3: "station:|slot:/Drivers/somfy/LightLevel/zone3",
+      zone4: "station:|slot:/Drivers/somfy/LightLevel/zone4"
+    },
+    temperature: "station:|slot:/Drivers/somfy/Tempreature",
+    windSpeed: "station:|slot:/Drivers/somfy/Wind/windSpeed",
+    windDirection: "station:|slot:/Drivers/somfy/Wind/WindDirection",
+    rainStatus: "station:|slot:/Drivers/somfy/RainStatus"
+  };
+
+  // Initialize gauge variables
+  const gaugeArc = document.getElementById('gaugeArc');
+  const pointer = document.getElementById('gaugePointer');
+  const gaugeArc1 = document.getElementById('gaugeArc1');
+  const pointer1 = document.getElementById('gaugePointer1');
+   const gaugeArcBg = document.createElementNS('http://www.w3.org/2000/svg', 'path'); 
+  gaugeArc1.parentNode.insertBefore(gaugeArcBg, gaugeArc1);
+  
+  // Gauge configuration
+  const tempCenterX = 100;
+  const tempCenterY = 100;
+  const tempRadius = 70;
+  const tempStartAngle = 240;
+  const tempSweepAngle = 241;
+  
+  const rainCenterX = 100;
+  const rainCenterY = 100;
+  const rainRadius = 70;
+  const rainStartAngle = 240;
+  const rainSweepAngle = 241;
+
+  // Convert polar to cartesian coordinates
+  function polarToCartesian(cx, cy, r, angleInDegrees) {
+    const angle = (angleInDegrees - 90) * Math.PI / 180;
+    return {
+      x: cx + r * Math.cos(angle),
+      y: cy + r * Math.sin(angle)
+    };
+  }
+
+  // Describe an SVG arc path
+  function describeArc(cx, cy, r, startAngle, endAngle) {
+    const start = polarToCartesian(cx, cy, r, endAngle);
+    const end = polarToCartesian(cx, cy, r, startAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+    return [
+      "M", start.x, start.y,
+      "A", r, r, 0, largeArc, 0, end.x, end.y
+    ].join(" ");
+  }
+
+  // Initialize gauge arcs
+  gaugeArc.setAttribute("d", describeArc(tempCenterX, tempCenterY, tempRadius, tempStartAngle, tempStartAngle + tempSweepAngle));
+  gaugeArc1.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, rainStartAngle + rainSweepAngle));
+
+  // Update temperature gauge
+  function updateTempGauge(temp) {
+    const clampedTemp = Math.max(0, Math.min(100, temp));
+    const angle = tempStartAngle + (clampedTemp / 100) * tempSweepAngle;
+    const point = polarToCartesian(tempCenterX, tempCenterY, tempRadius, angle);
+
+    pointer.setAttribute("cx", point.x);
+    pointer.setAttribute("cy", point.y);
+    pointer.setAttribute("fill", getTempPointerColor(clampedTemp));
+    document.getElementById('tempText').textContent = `${clampedTemp}°C`;
+  }
+
+  function getTempPointerColor(temp) {
+    if (temp <= 35) return '#22c55e';
+    if (temp <= 50) return '#A8F087';
+    if (temp <= 65) return '#fbbf24';
+    if (temp <= 83) return '#f97316';
+    return '#ef4444';
+  }
+// Initialize gauge arcs
+gaugeArc.setAttribute("d", describeArc(tempCenterX, tempCenterY, tempRadius, tempStartAngle, tempStartAngle + tempSweepAngle));
+gaugeArc1.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, rainStartAngle + rainSweepAngle));
+
+// Background arc (faint blue - static background)
+gaugeArcBg.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, rainStartAngle + rainSweepAngle));
+gaugeArcBg.setAttribute("fill", "none");
+gaugeArcBg.setAttribute("stroke", "#a0c8f0"); // Faint blue
+gaugeArcBg.setAttribute("stroke-width", "20");
+gaugeArcBg.setAttribute("stroke-linecap", "round");
+  
+// Foreground arc (dark blue - will be updated)
+gaugeArc1.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, rainStartAngle)); // Start with 0
+gaugeArc1.setAttribute("fill", "none");
+gaugeArc1.setAttribute("stroke", "#1e6fcc"); // Dark blue
+gaugeArc1.setAttribute("stroke-width", "20");
+gaugeArc1.setAttribute("stroke-linecap", "round");
+
+// Update rain gauge function
+function updateRainGauge(rain) {
+  const clampedRain = Math.max(0, Math.min(100, rain));
+  const angle = rainStartAngle + (clampedRain / 100) * rainSweepAngle;
+  const point = polarToCartesian(rainCenterX, rainCenterY, rainRadius, angle);
+
+  // Use the correct elements (gaugeArc1 and pointer1)
+  gaugeArc1.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, angle));
+  pointer1.setAttribute("cx", point.x);
+  pointer1.setAttribute("cy", point.y);
+  pointer1.setAttribute("fill", "#1e6fcc"); // Different color for rain gauge
+  document.getElementById('rainText').textContent = `${clampedRain}%`;
+}
+
+  // Fetch and update a single point
+  function fetchAndUpdate(ordPath, elementId, isPercentage = false, callback = null) {
+    baja.Ord.make(ordPath).get({ subscriber: sub }).then((point) => {
+      console.log(`Fetched from ${ordPath}:`, point.getOutDisplay());
+
+      let rawValue = point.getOutDisplay();
+      let cleanedValue;
+      
+      // Extract numeric value from the point display
+      const numMatch = rawValue.match(/[-+]?\d*\.?\d+/);
+      cleanedValue = numMatch ? parseFloat(numMatch[0]) : 0;
+      
+      if (isPercentage) {
+        cleanedValue = Math.max(0, Math.min(100, cleanedValue));
+      }
+
+      // Update the DOM element
+      const element = document.getElementById(elementId);
+      if (element) {
+        if (isPercentage) {
+          element.textContent = `${cleanedValue}%`;
+        } else {
+          element.textContent = cleanedValue;
+        }
+      }
+
+      // Call callback if provided (for gauge updates)
+      if (callback) {
+        callback(cleanedValue);
+      }
+
+    }).catch((err) => console.error(`Error fetching ${ordPath}:`, err));
+  }
+
+  // Update all dashboard elements
+  function updateDashboard() {
+    // Lux Levels
+    fetchAndUpdate(sensorOrds.luxLevel.east, 'east-value');
+    fetchAndUpdate(sensorOrds.luxLevel.west, 'west-label');
+    fetchAndUpdate(sensorOrds.luxLevel.north, 'north-value');
+    fetchAndUpdate(sensorOrds.luxLevel.south, 'south-label');
+
+    // Occupancy
+    fetchAndUpdate(sensorOrds.occupancy.zone1, 'zone-1-people-count-span');
+    fetchAndUpdate(sensorOrds.occupancy.zone2, 'zone-2-people-count-span');
+    fetchAndUpdate(sensorOrds.occupancy.zone3, 'zone-3-people-count-span');
+    fetchAndUpdate(sensorOrds.occupancy.zone4, 'zone-4-people-count-span');
+
+    // Light Levels
+    fetchAndUpdate(sensorOrds.lightLevel.zone1, 'light-level-150-label-span');
+    fetchAndUpdate(sensorOrds.lightLevel.zone2, 'light-level-100-label-span');
+    fetchAndUpdate(sensorOrds.lightLevel.zone3, 'light-level-170-label-span');
+    fetchAndUpdate(sensorOrds.lightLevel.zone4, 'light-level-200-label-span');
+    
+
+    // Temperature (with gauge update)
+    fetchAndUpdate(sensorOrds.temperature, 'tempText', false, updateTempGauge);
+
+    // Wind
+    fetchAndUpdate(sensorOrds.windSpeed, 'high-2-span');
+    fetchAndUpdate(sensorOrds.windDirection, 'high3');
+
+    // Rain (with gauge update)
+    fetchAndUpdate(sensorOrds.rainStatus, 'rainText', true, updateRainGauge);
+  }
+
+  // Initialize with default values
+  updateTempGauge(0);
+  updateRainGauge(0);
+
+  // Initial data fetch
+  updateDashboard();
+
+  // Set up auto-refresh every 10 seconds
+  setInterval(updateDashboard, 1000);
+
+  // Mobile menu toggle
+  const toggleBtn = document.getElementById("menuToggle");
+  const dropdown = document.getElementById("mobileDropdown");
+
+  toggleBtn.addEventListener("click", () => {
+    dropdown.classList.toggle("show");
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener("click", (e) => {
+    
+    if (!toggleBtn.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.remove("show");
+    }
+  });
+  // At the end of your require callback:
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize with default values
+  updateTempGauge(0);
+  updateRainGauge(0);
+  
+  // Initial data fetch
+  updateDashboard();
+});
+});
+</script>
+<script>
+    const toggleBtn = document.getElementById("menuToggle");
+    const dropdown = document.getElementById("mobileDropdown");
+
+    toggleBtn.addEventListener("click", () => {
+      dropdown.classList.toggle("show");
+    });
+
+    // Optional: Close dropdown if clicked outside
+    document.addEventListener("click", (e) => {
+      if (!toggleBtn.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive 3 Columns</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="./style.css"> -->
+  <style>
+    body{
+      margin: 0;
+      padding: 0;
+    }
+   .container-fluid {
+    border: 2px solid green;
+  max-width: auto;
+   min-height: 100vh;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+  justify-content: center;
+  gap: 20px; /* optional spacing between cards */
+}
+
+.col-12,
+.col-md-4 {
+  padding: 15px;
+}
+
+   .lux-level-gauge-container {
+  background: #ffffff;
+  border-radius: 10px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.25);
+  border-width: 1px;
+  width: 400px;
+  height: 320px;
+  position: absolute;
+  left: 162px;
+  top: 70px;
+  box-shadow: 0px 4px 17.3px 0px rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+}
+
+.compass {
+    /* border: 2px solid red; */
+  width: 259px;
+  height: 259px;
+  position: absolute;
+  left: 55px;
+  top: 38px;
+}
+.rose-bg {
+  background: #ffffff;
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  right: 0%;
+  left: 0%;
+  bottom: 0%;
+  top: 0%;
+}
+._16-dir-line {
+  width: 83.15%;
+  height: 83.15%;
+  position: absolute;
+  right: 8.43%;
+  left: 8.43%;
+  bottom: 8.43%;
+  top: 8.43%;
+  overflow: visible;
+}
+._16-dir-range {
+  width: 82%;
+  height: 82%;
+  position: absolute;
+  right: 9%;
+  left: 9%;
+  bottom: 9%;
+  top: 9%;
+  overflow: visible;
+}
+.we-line {
+  width: 61.89%;
+  height: 0%;
+  position: absolute;
+  right: -12.04%;
+  left: 50.15%;
+  bottom: 18.9%;
+  top: 81.1%;
+  transform: translate(-0.9px, -222.19px);
+  overflow: visible;
+}
+.ns-line {
+  width: 50%;
+  height: 0%;
+  position: absolute;
+  right: 25%;
+  left: 25%;
+  bottom: 50%;
+  top: 50%;
+  overflow: visible;
+}
+.rose-boder {
+  border-radius: 50%;
+  border-style: solid;
+  border-color: #5c9bd9;
+  border-width: 1.8px;
+  width: 90%;
+  height: 90%;
+  position: absolute;
+  right: 5%;
+  left: 5%;
+  bottom: 5%;
+  top: 5%;
+}
+.logo-group {
+  position: absolute;
+  inset: 0;
+}
+.bg {
+  background: #ffffff;
+  border-radius: 50%;
+  width: 15%;
+  height: 15%;
+  position: absolute;
+  right: 42.5%;
+  left: 42.5%;
+  bottom: 42.5%;
+  top: 42.5%;
+}
+.text {
+  position: absolute;
+  inset: 0;
+}
+.south-value {
+  color: var(--blue, #0d7fef);
+  text-align: center;
+  font-family: "Helvetica-Bold", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  position: absolute;
+  right: 43.6%;
+  left: 41%;
+  width: 12.8%;
+  bottom: 12.29%;
+  top: 83.54%;
+  height: 4.18%;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+}
+.east-value {
+  color: var(--blue, #0d7fef);
+  text-align: center;
+  font-family: "Helvetica-Bold", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  position: absolute;
+  right: 13.42%;
+  left: 76.83%;
+  width: 9.75%;
+  bottom: 47.96%;
+  top: 47.87%;
+  height: 4.18%;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+}
+.west-value {
+  color: var(--blue, #0d7fef);
+  text-align: center;
+  font-family: "Helvetica-Bold", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  position: absolute;
+  right: 78.34%;
+  left: 11.08%;
+  width: 10.58%;
+  bottom: 47.72%;
+  top: 48.1%;
+  height: 4.18%;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+}
+.n {
+  background: #ffffff;
+  padding: 0px 7.18px 0px 7.18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3.59px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  left: 105px;
+  top: 0px;
+}
+.north-value {
+  color: var(--blue, #0d7fef);
+  text-align: center;
+  font-family: "Helvetica-Bold", sans-serif;
+  font-size: 26px;
+  line-height: 25.85px;
+  font-weight: 700;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.w {
+  background: #ffffff;
+  padding: 7.9px 0px 7.9px 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 3.59px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  left: -21px;
+  top: 110px;
+}
+.west-label {
+  color: var(--blue, #0d7fef);
+  text-align: center;
+  font-family: "Helvetica-Bold", sans-serif;
+  font-size: 26px;
+  line-height: 24.41px;
+  font-weight: 700;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s {
+  background: #ffffff;
+  padding: 0px 7.18px 0px 7.18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3.59px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  left: 100px;
+  top: 233px;
+}
+.south-label {
+  color: var(--blue, #0d7fef);
+  text-align: center;
+  font-family: "Helvetica-Bold", sans-serif;
+  font-size: 26px;
+  line-height: 25.85px;
+  font-weight: 700;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.e {
+  background: #ffffff;
+  padding: 7.18px 0px 7.18px 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 3.59px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  left: 235px;
+  top: 110.83px;
+}
+.east-label {
+  color: var(--blue, #0d7fef);
+  text-align: center;
+  font-family: "Helvetica-Bold", sans-serif;
+  font-size: 26px;
+  line-height: 25.85px;
+  font-weight: 700;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.we-pointer {
+  width: 82%;
+  height: 0%;
+  position: absolute;
+  right: 9%;
+  left: 9%;
+  bottom: 49.6%;
+  top: 50.4%;
+  overflow: visible;
+}
+.ns-pointer {
+  width: 82%;
+  height: 0%;
+  position: absolute;
+  right: -32%;
+  left: 50%;
+  bottom: 9%;
+  top: 91%;
+  transform: translate(-0.9px, -294.38px);
+  overflow: visible;
+}
+.north-label {
+  color: var(--blue, #0d7fef);
+  text-align: center;
+  font-family: "Helvetica-Bold", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  position: absolute;
+  right: 42.68%;
+  left: 43.29%;
+  width: 14.02%;
+  bottom: 83.93%;
+  top: 11.89%;
+  height: 4.18%;
+  transform-origin: 0 0;
+  transform: rotate(0deg) scale(1, 1);
+}
+.tabler-bulb-filled {
+  width: 34px;
+  height: 34px;
+  position: absolute;
+  left: 113px;
+  top: 113px;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+.tabler-sun-filled {
+  width: 34px;
+  height: 34px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+.high {
+  color: #464646;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 19.923309326171875px;
+  font-weight: 400;
+  position: absolute;
+  left: 324px;
+  top: -6px;
+  width: 197.14px;
+  height: 75.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.temperature-gauge-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 10px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.25);
+  border-width: 1px;
+  width: 400px;
+  height: 320px;
+  position: absolute;
+  left: 600px;
+  top: 70px;
+  box-shadow: 0px 4px 17.3px 0px rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+}
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+   .temperature-display {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 38px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .pointer {
+      stroke: #fff;
+      stroke-width: 2;
+    }
+    .temperature-labels {
+        /* border: 2px solid red; */
+      position: absolute;
+      top: 65%;
+      width: 50%;
+      left: 26%;
+      text-align: center;
+      font-size: 18px;
+      color: #000;
+      font-family: poppins, sans-serif;
+    }
+
+.occupancy-grid {
+  background: #ffffff;
+  border-radius: 10px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.25);
+  border-width: 1px;
+  width: 400px;
+  height: 320px;
+  position: absolute;
+  left: 1038px;
+  top: 70px;
+  box-shadow: 0px 4px 17.3px 0px rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+}
+.occupancy-zones {
+  width: 305.5px;
+  height: 305.5px;
+  position: absolute;
+  left: 52px;
+  top: 33px;
+}
+.union {
+  border-radius: 0px;
+  width: 305.5px;
+  height: 280px;
+  position: absolute;
+  left: 0px;
+  top: -5px;
+  overflow: visible;
+}
+.zone-3-background {
+  background: rgba(255, 238, 30, 0.4);
+  border-radius: 20.2px;
+  width: 40%;
+  height: 40%;
+  position: absolute;
+  right: 52.65%;
+  left: 5%;
+  bottom: 53.06%;
+  top: 0.65%;
+}
+.zone-4-background {
+  background: rgba(255, 238, 30, 0.4);
+  border-radius: 20.2px;
+  width: 40%;
+  height: 40%;
+  position: absolute;
+  right: 0.62%;
+  left: 55%;
+  bottom: 53.1%;
+  top: 0.62%;
+}
+.zone-2-people-count {
+  color: #000000;
+  text-align: center;
+  position: absolute;
+  right: 12.6%;
+  left: 64.16%;
+  width: 23.24%;
+  bottom: 60.72%;
+  top: 8.84%;
+  height: 30.44%;
+}
+.zone-2-people-count-span {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1; /* Reduces vertical space */
+  display: block;
+}
+
+.zone-2-people-count-span3 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  display: block;
+  margin-top: -4px; /* Pulls it closer to the number */
+}
+
+/* .zone-2-people-count-span {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 50px;
+  font-weight: 700;
+}
+.zone-2-people-count-span2 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 37.87190246582031px;
+  font-weight: 700;
+}
+.zone-2-people-count-span3 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+} */
+.zone-2-background {
+  background: rgba(255, 238, 30, 0.4);
+  border-radius: 20.2px;
+  width: 40%;
+  height: 40%;
+  position: absolute;
+  right: 0.61%;
+  left: 55%;
+  bottom: 0.69%;
+  top: 47%;
+}
+.zone-1-background {
+  background: rgba(255, 238, 30, 0.4);
+  border-radius: 20.2px;
+  width: 40%;
+  height: 40%;
+  position: absolute;
+  right: 52.65%;
+  left: 5%;
+  bottom: 0.69%;
+  top: 47%;
+}
+.zone-1-people-count {
+  color: #000000;
+  text-align: center;
+  position: absolute;
+  right: 64.65%;
+  left: 12.11%;
+  width: 23.24%;
+  bottom: 60.72%;
+  top: 8.84%;
+  height: 30.44%;
+}
+.zone-1-people-count-span {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1; /* Reduces vertical space */
+  display: block;
+}
+
+.zone-1-people-count-span3 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  display: block;
+  margin-top: -4px; /* Pulls it closer to the number */
+}
+/* .zone-1-people-count-span {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 50px;
+  font-weight: 700;
+}
+.zone-1-people-count-span2 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 37.87190246582031px;
+  font-weight: 700;
+}
+.zone-1-people-count-span3 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+} */
+.zone-1-label {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  position: absolute;
+  right: 69.56%;
+  left: 17.35%;
+  width: 14.08%;
+  bottom: 53.85%;
+  top: 32.61%;
+  height: 6.55%;
+}
+.zone-2-label {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  position: absolute;
+  right: 16.53%;
+  left: 69.39%;
+  width: 14.08%;
+  bottom: 53.85%;
+  top: 32.61%;
+  height: 6.55%;
+}
+.zone-4-label {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  position: absolute;
+  right: 16.2%;
+  left: 69.39%;
+  width: 14.4%;
+  bottom: 1.47%;
+  top: 78.98%;
+  height: 6.55%;
+}
+.zone-3-label {
+  color: #000000;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  position: absolute;
+  right: 68.25%;
+  left: 17.68%;
+  width: 14.08%;
+  bottom: 0.82%;
+  top: 78.98%;
+  height: 6.55%;
+}
+.zone-3-people-count {
+  color: #000000;
+  text-align: center;
+  position: absolute;
+  right: 64.65%;
+  left: 12.11%;
+  width: 23.24%;
+  bottom: 12.27%;
+  top: 55.28%;
+  height: 30.44%;
+}
+.zone-3-people-count-span {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1; /* Reduces vertical space */
+  display: block;
+}
+
+.zone-3-people-count-span3 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  display: block;
+  margin-top: -4px; /* Pulls it closer to the number */
+}
+/* .zone-3-people-count-span {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 50px;
+  font-weight: 700;
+}
+.zone-3-people-count-span2 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 37.87190246582031px;
+  font-weight: 700;
+}
+.zone-3-people-count-span3 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+} */
+.zone-4-people-count {
+  color: #000000;
+  text-align: center;
+  position: absolute;
+  right: 12.6%;
+  left: 64.16%;
+  width: 23.24%;
+  bottom: 12.27%;
+  top: 55.28%;
+  height: 30.44%;
+}
+.zone-4-people-count-span {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1; /* Reduces vertical space */
+  display: block;
+}
+
+.zone-4-people-count-span3 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  display: block;
+  margin-top: -4px; /* Pulls it closer to the number */
+}
+/* .zone-4-people-count-span {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 50px;
+  font-weight: 700;
+}
+.zone-4-people-count-span2 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 37.87190246582031px;
+  font-weight: 700;
+}
+.zone-4-people-count-span3 {
+  font-family: "Poppins-Bold", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+} */
+/* Responsive Layout Overrides */
+@media (max-width: 1200px) {
+  .lux-level-gauge-container,
+  .temperature-gauge-container,
+  .occupancy-grid {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 10px auto;
+    width: 90%;
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .lux-level-gauge-container{
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 301.6px;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    margin: 10px 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+  }
+  .temperature-gauge-container{
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 301.6px !important;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    margin: 10px 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .occupancy-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    margin: 10px 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .compass {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    margin: 0 auto;
+  }
+
+  .occupancy-zones {
+    position: relative !important;
+    /* width: 100% !important;
+    max-width: 90vw;
+    height: auto !important; */
+    aspect-ratio: 1;
+    /* margin: auto; */
+    left: auto !important;
+    top: 20px;
+    margin: 0 auto;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="container-fluid mt-4">
+    <div class="row">
+      <div class="col-12 col-md-4">
+         <div class="lux-level-gauge-container">
+      <div class="compass">
+        <div class="rose-bg"></div>
+        <img class="_16-dir-line" src="_16-dir-line0.svg" />
+        <img class="_16-dir-range" src="_16-dir-range0.svg" />
+        <img class="we-line" src="we-line0.svg" />
+        <img class="ns-line" src="ns-line0.svg" />
+        <div class="rose-boder"></div>
+        <div class="bg"></div>
+        <div class="south-value">SOUTH</div>
+        <div class="east-value">EAST</div>
+        <div class="west-value">WEST</div>
+        <div class="n">
+          <div class="north-value">900</div>
+        </div>
+        <div class="w">
+          <div class="west-label">850</div>
+        </div>
+        <div class="s">
+          <div class="south-label">550</div>
+        </div>
+        <div class="e">
+          <div class="east-label">300</div>
+        </div>
+        <img class="we-pointer" src="we-pointer0.svg" />
+        <img class="ns-pointer" src="ns-pointer0.svg" />
+        <div class="north-label">NORTH</div>
+        <div class="tabler-bulb-filled">
+          <img class="tabler-sun-filled" src="tabler-sun-filled0.svg" />
+        </div>
+      </div>
+      <!-- <div class="high">*lux</div> -->
+    </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="temperature-gauge-container">
+      <div class="gauge-container">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <!-- Gradient -->
+            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#DAEE77" />
+              <stop offset="26%" stop-color="#B3FE00" />
+              <stop offset="44%" stop-color="#FFE620" />
+              <stop offset="70%" stop-color="#FF9500" />
+              <stop offset="100%" stop-color="#FA114F" />
+            </linearGradient>
+
+            <!-- Shadow filter -->
+            <filter id="gaugeShadow" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#999" flood-opacity="0.5"/>
+            </filter>
+          </defs>
+
+          <!-- Gauge arc path -->
+          <path id="gaugeArc"
+                d=""
+                fill="none"
+                stroke="url(#gaugeGradient)"
+                stroke-width="20"
+                stroke-linecap="round" />
+
+          <!-- Pointer Circle -->
+          <circle id="gaugePointer" r="8" class="pointer" fill="#22c55e" />
+        </svg>
+        <div class="temperature-display" id="tempText">0°C</div>
+        <div class="temperature-labels">optimal <br> temperature</div>
+      </div>
+    </div>
+      </div>
+      <div class="col-12 col-md-4">
+       <div class="occupancy-grid">
+      <div class="occupancy-zones">
+        <img class="union" src="union0.svg" />
+        <div class="zone-3-background"></div>
+        <div class="zone-4-background"></div>
+        <div class="zone-2-people-count">
+          <span>
+            <span class="zone-2-people-count-span">8</span>
+            <span class="zone-2-people-count-span3">people</span>
+          </span>
+        </div>
+        <div class="zone-2-background"></div>
+        <div class="zone-1-background"></div>
+        <div class="zone-1-people-count">
+          <span>
+            <span class="zone-1-people-count-span">5</span>
+            <span class="zone-1-people-count-span3">people</span>
+          </span>
+        </div>
+        <div class="zone-1-label">Zone 1</div>
+        <div class="zone-2-label">Zone 2</div>
+        <div class="zone-4-label">Zone 4</div>
+        <div class="zone-3-label">Zone 3</div>
+        <div class="zone-3-people-count">
+          <span>
+            <span class="zone-3-people-count-span">3</span>
+            <span class="zone-3-people-count-span3">people</span>
+          </span>
+        </div>
+        <div class="zone-4-people-count">
+          <span>
+            <span class="zone-4-people-count-span">4</span>
+            <span class="zone-4-people-count-span3">people</span>
+          </span>
+        </div>
+      </div>
+    </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  // Temperature Gauge Script
+  const gaugeArc = document.getElementById('gaugeArc');
+  const pointer = document.getElementById('gaugePointer');
+  const tempText = document.getElementById('tempText');
+
+  const tempCenterX = 100;
+  const tempCenterY = 100;
+  const tempRadius = 70;
+  const tempStartAngle = 240;
+  const tempSweepAngle = 241; // Full 300° arc
+
+  // Convert polar to cartesian for arc
+  function polarToCartesian(cx, cy, r, angleInDegrees) {
+    const angle = (angleInDegrees - 90) * Math.PI / 180;
+    return {
+      x: cx + r * Math.cos(angle),
+      y: cy + r * Math.sin(angle)
+    };
+  }
+
+  // Build arc path
+  function describeArc(cx, cy, r, startAngle, endAngle) {
+    const start = polarToCartesian(cx, cy, r, endAngle);
+    const end = polarToCartesian(cx, cy, r, startAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+    return [
+      "M", start.x, start.y,
+      "A", r, r, 0, largeArc, 0, end.x, end.y
+    ].join(" ");
+  }
+
+  // Set arc path on load
+  const tempEndAngle = tempStartAngle + tempSweepAngle;
+  gaugeArc.setAttribute("d", describeArc(tempCenterX, tempCenterY, tempRadius, tempStartAngle, tempEndAngle));
+
+  // Update pointer
+  function updateTempGauge(temp) {
+    const clampedTemp = Math.max(0, Math.min(100, temp));
+    const angle = tempStartAngle + (clampedTemp / 100) * tempSweepAngle;
+    const point = polarToCartesian(tempCenterX, tempCenterY, tempRadius, angle);
+
+    pointer.setAttribute("cx", point.x);
+    pointer.setAttribute("cy", point.y);
+    pointer.setAttribute("fill", getTempPointerColor(clampedTemp));
+    tempText.textContent = `${clampedTemp}°C`;
+  }
+
+  function getTempPointerColor(temp) {
+    if (temp <= 35) return '#22c55e';
+    if (temp <= 50) return '#A8F087';
+    if (temp <= 65) return '#fbbf24';
+    if (temp <= 83) return '#f97316';
+    return '#ef4444';
+  }
+
+  // Initialize temperature gauge
+  updateTempGauge(95); // set initial temperature
+</script>
+<!-- <script>
+  // Rain Gauge Script
+  const gaugeArc1 = document.getElementById('gaugeArc1');
+  const pointer1 = document.getElementById('gaugePointer1');
+  const rainText = document.getElementById('rainText');
+
+  const rainCenterX = 100;
+  const rainCenterY = 100;
+  const rainRadius = 70;  // Increased from 20 to make it visible
+  const rainStartAngle = 240;
+  const rainSweepAngle = 241;
+
+  // Convert polar to cartesian for arc - same function as temperature gauge
+  function polarToCartesian(cx, cy, r, angleInDegrees) {
+    const angle = (angleInDegrees - 90) * Math.PI / 180;
+    return {
+      x: cx + r * Math.cos(angle),
+      y: cy + r * Math.sin(angle)
+    };
+  }
+
+  // Build arc path - same function as temperature gauge
+  function describeArc(cx, cy, r, startAngle, endAngle) {
+    const start = polarToCartesian(cx, cy, r, endAngle);
+    const end = polarToCartesian(cx, cy, r, startAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+    return [
+      "M", start.x, start.y,
+      "A", r, r, 0, largeArc, 0, end.x, end.y
+    ].join(" ");
+  }
+
+  // Set arc path on load
+  const rainEndAngle = rainStartAngle + rainSweepAngle;
+  gaugeArc1.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, rainEndAngle));
+
+  // Update pointer
+  function updateRainGauge(rain) {
+    const clampedRain = Math.max(0, Math.min(100, rain));
+    const angle = rainStartAngle + (clampedRain / 100) * rainSweepAngle;
+    const point = polarToCartesian(rainCenterX, rainCenterY, rainRadius, angle);
+
+    pointer1.setAttribute("cx", point.x);
+    pointer1.setAttribute("cy", point.y);
+    pointer1.setAttribute("fill", getRainPointerColor(clampedRain));
+    rainText.textContent = `${clampedRain}%`;
+  }
+
+  function getRainPointerColor(rain) {
+    if (rain <= 35) return '#22c55e';
+    if (rain <= 50) return '#A8F087';
+    if (rain <= 65) return '#fbbf24';
+    if (rain <= 83) return '#f97316';
+    return '#ef4444';
+  }
+
+  // Initialize rain gauge
+  updateRainGauge(30); // set initial rain chance
+</script> -->
+
+<script>
+  // Rain Gauge Script
+  const gaugeArc1 = document.getElementById('gaugeArc1');
+  const gaugeArcBg = document.createElementNS('http://www.w3.org/2000/svg', 'path'); // Background arc
+  const pointer1 = document.getElementById('gaugePointer1');
+  const rainText = document.getElementById('rainText');
+
+  // Add background arc to SVG
+  gaugeArc1.parentNode.insertBefore(gaugeArcBg, gaugeArc1);
+
+  const rainCenterX = 100;
+  const rainCenterY = 100;
+  const rainRadius = 70;
+  const rainStartAngle = 240;
+  const rainSweepAngle = 241;
+
+  // Convert polar to cartesian for arc
+  function polarToCartesian(cx, cy, r, angleInDegrees) {
+    const angle = (angleInDegrees - 90) * Math.PI / 180;
+    return {
+      x: cx + r * Math.cos(angle),
+      y: cy + r * Math.sin(angle)
+    };
+  }
+
+  // Build arc path
+  function describeArc(cx, cy, r, startAngle, endAngle) {
+    const start = polarToCartesian(cx, cy, r, endAngle);
+    const end = polarToCartesian(cx, cy, r, startAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+    return [
+      "M", start.x, start.y,
+      "A", r, r, 0, largeArc, 0, end.x, end.y
+    ].join(" ");
+  }
+
+  // Set up gauge arcs
+  const rainEndAngle = rainStartAngle + rainSweepAngle;
+  
+  // Background arc (faint blue)
+  gaugeArcBg.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, rainEndAngle));
+  gaugeArcBg.setAttribute("fill", "none");
+  gaugeArcBg.setAttribute("stroke", "#a0c8f0"); // Faint blue
+  gaugeArcBg.setAttribute("stroke-width", "20");
+  gaugeArcBg.setAttribute("stroke-linecap", "round");
+  
+  // Foreground arc (dark blue - will be updated)
+  gaugeArc1.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, rainStartAngle)); // Start with 0
+  gaugeArc1.setAttribute("fill", "none");
+  gaugeArc1.setAttribute("stroke", "#1e6fcc"); // Dark blue
+  gaugeArc1.setAttribute("stroke-width", "20");
+  gaugeArc1.setAttribute("stroke-linecap", "round");
+
+  // Update pointer and arc
+  function updateRainGauge(rain) {
+    const clampedRain = Math.max(0, Math.min(100, rain));
+    const angle = rainStartAngle + (clampedRain / 100) * rainSweepAngle;
+    const point = polarToCartesian(rainCenterX, rainCenterY, rainRadius, angle);
+
+    // Update foreground arc to show progress
+    gaugeArc1.setAttribute("d", describeArc(rainCenterX, rainCenterY, rainRadius, rainStartAngle, angle));
+    
+    // Update pointer position
+    pointer1.setAttribute("cx", point.x);
+    pointer1.setAttribute("cy", point.y);
+     pointer1.setAttribute("fill", "#1e6fcc"); // Dark blue pointer
+    rainText.textContent = `${clampedRain}%`;
+  }
+
+  // Initialize rain gauge
+  updateRainGauge(30); // set initial rain chance
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

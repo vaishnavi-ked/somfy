@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generated Page</title>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensor Status Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global.css">
+  <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min'
+            },
+            hbs: {
+                disableI18n: true
+            }
+        };
+    </script>
+  <style id="sections-styles">
+/* CSS for section section:dashboard */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+.dashboard-container {
+    display: flex;
+    /* margin: auto; */
+    background-color: var(--bg-main);
+    border-radius: 21px;
+    overflow: hidden;
+  }
+
+/*.sidebar {*/
+/*  flex-shrink: 0;*/
+/*  width: 88px;*/
+/*  background-color: var(--color-surface);*/
+/*  box-shadow: 0 0.21vw 2.29vw 0 rgba(0, 0, 0, 0.06);*/
+/*  padding: 5px 0;*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*  align-items: center;*/
+/*  gap: 57px;*/
+/*}*/
+
+/*.sidebar__logo img {*/
+  /*border: 2px solid red;*/
+/*  width: 91px;*/
+/*  height: 34px;*/
+/*  object-fit: contain;*/
+/*}*/
+
+/*.sidebar__nav {*/
+  /*border: 2px solid red;*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*  align-items: center;*/
+/*  gap: 56px;*/
+/*}*/
+
+/* .nav-item {*/
+/*  display: flex;*/
+/*  justify-content: center;*/
+/*  align-items: center;*/
+/*  width: 56px;*/
+/*  height: 56px;*/
+/*  border-radius: 28px;*/
+/*} */
+
+/*  .nav-item {*/
+/*    display: flex;*/
+/*    justify-content: center;*/
+/*    align-items: center;*/
+/*     width: 56px;*/
+/*  height: 56px;*/
+/*  }*/
+
+/*.nav-item.active .nav-item-icon-wrapper {*/
+   /*border: 2px solid red; */
+/*    display: flex;*/
+/*    justify-content: center;*/
+/*    align-items: center;*/
+/*   border: 0.31vw solid #041846;*/
+     /*border: 0.31vw solid var(--color-primary); */
+/*    border-radius: 5vw;*/
+/*    width: 56px;*/
+/*  height: 56px;*/
+/*  }*/
+
+/* .nav-item.active img {
+  filter: brightness(0) invert(1);
+  border: 2px solid red;
+} */
+
+.main-content {
+  /* border: 2px solid green; */
+  flex-grow: 1;
+  padding: 8px 40px;
+  overflow-y: auto;
+}
+
+.main-title, .section-title {
+  color: var(--color-text-secondary);
+  font-family: 'Poppins', sans-serif; /* Blair ITC Medium not available */
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 36px;
+  margin: 0 0 24px 0;
+}
+
+.section-title-history{
+  /* border: 2px solid red; */
+  color: var(--color-text-secondary);
+  font-family: 'Poppins', sans-serif; /* Blair ITC Medium not available */
+  font-weight: 100;
+  font-size: 20px;
+}
+
+.summary-cards {
+  /* border: 2px solid green; */
+  display: flex;
+  gap: 60px;
+  margin-bottom: 23px;
+}
+
+.card {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 0.21vw 0.9vw 0 rgba(0, 0, 0, 0.01);
+}
+
+.summary-card {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px;
+  min-height: 120px;
+}
+
+.card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card__title {
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.card__value {
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.summary-card__indicator {
+  width: 78px;
+  height: 78px;
+}
+
+.section-title {
+  margin-bottom: 21px;
+}
+
+.alarm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 52px;
+  margin-bottom: 10px;
+  /* border: 10px solid blue; */
+}
+
+.alarm-card {
+  padding: 8px 10px 10px 10px;
+  min-height: 125px;
+}
+
+.alarm-card__title {
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+  margin: 0 0 8px 0;
+}
+
+.alarm-card__status {
+  font-size: 15px;
+  font-weight: 100;
+  line-height: 1.5;
+  margin: 0 0 5px 0;
+}
+
+.alarm-card__details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 100;
+  line-height: 1;
+  color: var(--color-text-secondary);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1.3px solid rgba(0, 0, 0, 0.36);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  width: max-content;
+  margin: 0 auto;
+}
+
+.pagination__btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* .pagination__icon--prev {
+  transform: rotate(-180deg);
+} */
+
+.pagination__number {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0 12px;
+}
+
+/* Responsive Styles */
+@media (max-width: 1400px) {
+  .alarm-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .alarm-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .summary-cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+.sidebar {
+  flex-shrink: 0;
+  width: 88px;              /* same width everywhere */
+  background-color: var(--color-surface);
+  box-shadow: 0 0.21vw 2.29vw 0 rgba(0, 0, 0, 0.06);
+  padding: 5px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 57px;                /* spacing between logo and nav */
+}
+
+.sidebarlogo img {
+  width: 91px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.sidebarnav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  text-decoration: none;
+}
+
+.nav-item img {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-item-icon-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+}
+
+.nav-item.active .nav-item-icon-wrapper {
+  border: 0.31vw solid var(--color-primary);
+  border-radius: 5vw;
+}
+
+/* Responsive (tablet & mobile) – keep one version and reuse */
+@media (max-width: 913px) {
+  .dashboard-container {
+    flex-direction: column;
+    min-height: 100vh;
+    border-radius: 0;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 20px;
+    gap: 20px;
+  }
+
+  .sidebarnav {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .nav-item,
+  .nav-item-icon-wrapper {
+    width: 12vw;
+    height: 12vw;
+    border-radius: 6vw;
+  }
+}
+
+
+@media (max-width: 768px) {
+  /*.dashboard-container {*/
+  /*  flex-direction: column;*/
+  /*  min-height: 100vh;*/
+  /*  border-radius: 0;*/
+  /*}*/
+  /*.sidebar {*/
+  /*  width: 100%;*/
+  /*  height: auto;*/
+  /*  flex-direction: row;*/
+  /*  justify-content: space-between;*/
+  /*  padding: 10px 20px;*/
+  /*  gap: 20px;*/
+  /*}*/
+  /*.sidebar__nav {*/
+  /*  flex-direction: row;*/
+  /*  gap: 3px;*/
+  /*}*/
+  .main-content {
+    padding: 20px;
+  }
+  .alarm-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .nav-item.active .nav-item-icon-wrapper {
+    border-radius: 10vw;
+  }
+
+}
+  </style>
+  <script src="testing.js" defer></script>
+</head>
+<body>
+<section class="dashboard-section">
+  <div class="dashboard-container">
+   <!--<aside class="sidebar">-->
+   <!--   <a href="#" class="sidebar__logo">-->
+   <!--     <img src="images/logoes.png" alt="Somfy Logo">-->
+   <!--   </a>-->
+   <!--   <nav class="sidebar__nav">-->
+   <!--     <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/MainDashboard/index.html" class="nav-item"  data-id="main">-->
+   <!--       <img src="images/temperature-control (1).png" alt="Checklist Icon">-->
+   <!--     </a>-->
+   <!--     <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/SensorDashboard/index.html" class="nav-item" data-id="sensor">-->
+   <!--       <div class="nav-item-icon-wrapper">-->
+   <!--         <img src="images/blinds1.png" alt="Layers Icon">-->
+   <!--       </div>-->
+   <!--     </a>-->
+   <!--     <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/LogDashbboard/index.html" class="nav-item" data-id="log">-->
+   <!--       <img src="images/file (1).png" alt="History Icon">-->
+   <!--     </a>-->
+   <!--   </nav>-->
+   <!-- </aside>-->
+    <aside class="sidebar">
+  <a href="#" class="sidebarlogo">
+    <img src="images/267b2eff963bd06a1cd44a79db67a48838608911.png" alt="Somfy Logo">
+  </a>
+
+  <nav class="sidebarnav">
+    <a href="https://localhost/ord?file=rc/FinalFigmaDesigns/MainDashboard/index.html"
+       class="nav-item" data-id="main">
+      <img src="images/temperature-control 1.png" alt="Checklist Icon">
+    </a>
+
+    <a href="https://localhost/ord?file=rc/FinalFigmaDesigns/SensorDashboard/index.html"
+       class="nav-item" data-id="sensor">
+      <div class="nav-item-icon-wrapper">
+        <img src="images/blinds1.png" alt="Layers Icon">
+      </div>
+    </a>
+
+    <a href="https://localhost/ord?file=rc/FinalFigmaDesigns/LogDashbboard/index.html"
+       class="nav-item" data-id="log">
+      <img src="images/file 1.png" alt="History Icon">
+    </a>
+  </nav>
+</aside>
+
+    
+    <main class="main-content">
+      <h1 class="main-title">Sensor Status Dashboard</h1>
+      
+      <div class="summary-cards">
+        <div class="card summary-card">
+          <div class="card__content">
+            <h2 class="card__title">Energy Consumed</h2>
+            <p class="card__value">0 kWh</p>
+          </div>
+          <img src="images/Screenshot 2025-02-24 123108.png" alt="Indicator" class="summary-card__indicator">
+        </div>
+        <div class="card summary-card">
+          <div class="card__content">
+            <h2 class="card__title">Energy Saved</h2>
+            <p class="card__value">0 kWh</p>
+          </div>
+          <img src="images/Screenshot 2025-02-24 123215.png" alt="Indicator" class="summary-card__indicator">
+        </div>
+      </div>
+
+      <h2 class="section-title-history">Total Histories <span>15</span></h2>
+
+      <div class="alarm-grid"  id="alarmGrid">
+        <!-- Alarm cards are repeated. Showing one as a template. -->
+        <!-- <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div>
+        <div class="card alarm-card">
+          <h3 class="alarm-card__title">Alarm 1</h3>
+          <p class="alarm-card__status">Error: Fault</p>
+          <div class="alarm-card__details">
+            <span>Date: 2023-10-01</span>
+            <span>Time: 10:30 AM</span>
+          </div>
+        </div> -->
+      </div>
+
+      <nav class="pagination" aria-label="Alarms pagination">
+        <button class="pagination__btn">
+          <img src="images/355_654.svg" alt="Previous Page" class="pagination__icon--prev">
+        </button>
+        <span class="pagination__number">Page 1</span>
+        <button class="pagination__btn">
+          <img src="images/355_657.svg" alt="Next Page">
+        </button>
+      </nav>
+    </main>
+  </div>
+</section>
+ <script type="text/javascript" 
+            data-main="/module/bajaScript/rc/plugin/baja" 
+            src="file:^rc/requireJs.js"></script>
+            
+  <script>
+// document.addEventListener('DOMContentLoaded', function() {
+//     console.log("✅ DOM fully loaded");
+
+//     const navItems = document.querySelectorAll('.nav-item');
+//     console.log("Found nav items:", navItems.length);
+
+//     const savedActive = localStorage.getItem('activeNav');
+//     console.log("Saved active from localStorage:", savedActive);
+
+//     // Restore active state from storage
+//     if (savedActive) {
+//         const activeItem = document.querySelector(savedActive);
+//         console.log("Restoring active item:", activeItem);
+
+//         if (activeItem) {
+//             setActive(activeItem);
+//             console.log("✅ Active restored from storage");
+//         } else {
+//             console.log("⚠️ No element found for savedActive selector");
+//         }
+//     }
+
+//     navItems.forEach(item => {
+//         console.log("Attaching click handler to:", item);
+
+//         item.addEventListener('click', function() {
+//             console.log("👉 Clicked nav item:", this, "with data-id:", this.dataset.id);
+
+//             // Save clicked item selector
+//             const selector = `.nav-item[data-id="${this.dataset.id}"]`;
+//             localStorage.setItem('activeNav', selector);
+//             console.log("Saved to localStorage:", selector);
+
+//             setActive(this);
+//         });
+//     });
+
+//     function setActive(item) {
+//         console.log("🔹 Setting active for item:", item);
+
+//         navItems.forEach(nav => {
+//             console.log("   - Removing active from:", nav);
+//             nav.classList.remove('active');
+
+//             const wrapper = nav.querySelector('.nav-item-icon-wrapper');
+//             if (wrapper) {
+//                 console.log("   - Found wrapper, removing it from:", nav);
+
+//                 const img = wrapper.querySelector('img');
+//                 if (img) {
+//                     console.log("   - Moving image back to nav item:", img);
+//                     nav.appendChild(img);
+//                 }
+
+//                 wrapper.remove();
+//                 console.log("   - Wrapper removed");
+//             }
+//         });
+
+//         console.log("✅ Adding active class to clicked item");
+//         item.classList.add('active');
+
+//         const img = item.querySelector('img');
+//         if (img && !item.querySelector('.nav-item-icon-wrapper')) {
+//             console.log("   - Wrapping image inside .nav-item-icon-wrapper");
+
+//             const wrapper = document.createElement('div');
+//             wrapper.className = 'nav-item-icon-wrapper';
+
+//             item.appendChild(wrapper);
+//             wrapper.appendChild(img);
+
+//             console.log("   - Image wrapped successfully");
+//         } else {
+//             console.log("   - No image found or wrapper already exists");
+//         }
+//     }
+// });
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("✅ DOM fully loaded");
+
+    const navItems = document.querySelectorAll('.nav-item');
+    console.log("Found nav items:", navItems.length);
+
+    const savedActive = localStorage.getItem('activeNav');
+    console.log("Saved active from localStorage:", savedActive);
+
+    // Determine which item should be active by default
+    let defaultActiveSelector = savedActive || '.nav-item[data-id="main"]';
+    const defaultActiveItem = document.querySelector(defaultActiveSelector);
+
+    if (defaultActiveItem) {
+        console.log("Restoring default active item:", defaultActiveItem);
+        setActive(defaultActiveItem);
+    } else {
+        console.log("⚠️ No element found for defaultActiveSelector:", defaultActiveSelector);
+    }
+
+    navItems.forEach(item => {
+        console.log("Attaching click handler to:", item);
+
+        item.addEventListener('click', function() {
+            console.log("👉 Clicked nav item:", this, "with data-id:", this.dataset.id);
+
+            // Save clicked item selector
+            const selector = `.nav-item[data-id="${this.dataset.id}"]`;
+            localStorage.setItem('activeNav', selector);
+            console.log("Saved to localStorage:", selector);
+
+            setActive(this);
+        });
+    });
+
+    function setActive(item) {
+        console.log("🔹 Setting active for item:", item);
+
+        navItems.forEach(nav => {
+            console.log("   - Removing active from:", nav);
+            nav.classList.remove('active');
+
+            const wrapper = nav.querySelector('.nav-item-icon-wrapper');
+            if (wrapper) {
+                console.log("   - Found wrapper, removing it from:", nav);
+
+                const img = wrapper.querySelector('img');
+                if (img) {
+                    console.log("   - Moving image back to nav item:", img);
+                    nav.appendChild(img);
+                }
+
+                wrapper.remove();
+                console.log("   - Wrapper removed");
+            }
+        });
+
+        console.log("✅ Adding active class to clicked item");
+        item.classList.add('active');
+
+        const img = item.querySelector('img');
+        if (img && !item.querySelector('.nav-item-icon-wrapper')) {
+            console.log("   - Wrapping image inside .nav-item-icon-wrapper");
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'nav-item-icon-wrapper';
+
+            item.appendChild(wrapper);
+            wrapper.appendChild(img);
+
+            console.log("   - Image wrapped successfully");
+        } else {
+            console.log("   - No image found or wrapper already exists");
+        }
+    }
+});
+
+
+</script>
+</body>
+</htm>

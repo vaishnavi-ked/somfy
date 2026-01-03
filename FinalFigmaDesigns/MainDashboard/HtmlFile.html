@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generated Page</title>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensor Status Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global.css">
+  <script type="text/javascript">
+        var require = {
+            paths: {
+                "nmodule": "/module",
+                "baja": "/module/bajaScript/rc/plugin/baja",
+                "bajaScript": "/module/bajaScript/rc",
+                "bajaux": "/module/bajaux/rc",
+                "lex": "/module/js/rc/lex/lexplugin",
+                "log": "/module/js/rc/log/logPlugin",
+                "css": "/module/js/com/tridium/js/ext/require/css",
+                "jquery": "/module/js/rc/jquery/jquery",
+                "Handlebars": "/module/js/rc/handlebars/handlebars",
+                "Promise": "/module/js/rc/bluebird/bluebird",
+                "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+                "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+                "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+                "underscore": "/module/js/rc/underscore/underscore",
+                "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+                "dialogs": '/module/js/rc/dialogs/dialogs.built.min',
+                "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min"
+                // "baja!schedule:Schedule": "/module/bajaScript/rc/schedule/Schedule",
+            },
+            hbs: {
+                disableI18n: true
+            },
+            shim: {
+    "bootstrap": {
+      deps: ["jquery"]
+    }
+  }
+        };
+        console.log("RequireJS paths set:", require);
+    </script>
+  <style id="sections-styles">
+/* CSS for section section:dashboard */
+
+/*.sidebar {*/
+/*  flex-shrink: 0;*/
+/*  width: 88px;*/
+/*  background-color: var(--color-surface);*/
+/*  box-shadow: 0 0.21vw 2.29vw 0 rgba(0, 0, 0, 0.06);*/
+/*  padding: 5px 0;*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*  align-items: center;*/
+/*  gap: 57px;*/
+/*}*/
+
+/*.sidebar__logo img {*/
+  /*border: 2px solid red;*/
+/*  width: 91px;*/
+/*  height: 34px;*/
+/*  object-fit: contain;*/
+/*}*/
+
+/*.sidebar__nav {*/
+  /*border: 2px solid red;*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*  align-items: center;*/
+/*  gap: 56px;*/
+/*}*/
+
+/* .nav-item {*/
+/*  display: flex;*/
+/*  justify-content: center;*/
+/*  align-items: center;*/
+/*  width: 56px;*/
+/*  height: 56px;*/
+/*  border-radius: 28px;*/
+/*} */
+
+/* .nav-item {*/
+/*    display: flex;*/
+/*    justify-content: center;*/
+/*    align-items: center;*/
+/*     width: 56px;*/
+/*  height: 56px;*/
+/*  }*/
+
+/*.nav-item.active .nav-item-icon-wrapper {*/
+   /*border: 2px solid red; */
+/*    display: flex;*/
+/*    justify-content: center;*/
+/*    align-items: center;*/
+/*   border: 0.31vw solid #041846;*/
+     /*border: 0.31vw solid var(--color-primary); */
+/*    border-radius: 5vw;*/
+/*    width: 56px;*/
+/*  height: 56px;*/
+/*  }*/
+
+.sidebar {
+  flex-shrink: 0;
+  width: 88px;              /* same width everywhere */
+  background-color: var(--color-surface);
+  box-shadow: 0 0.21vw 2.29vw 0 rgba(0, 0, 0, 0.06);
+  padding: 5px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 57px;                /* spacing between logo and nav */
+}
+
+.sidebarlogo img {
+  width: 91px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.sidebarnav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  text-decoration: none;
+}
+
+.nav-item img {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-item-icon-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+}
+
+.nav-item.active .nav-item-icon-wrapper {
+  border: 0.31vw solid var(--color-primary);
+  border-radius: 5vw;
+}
+
+/* Responsive (tablet & mobile) – keep one version and reuse */
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
+    min-height: 100vh;
+    border-radius: 0;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 20px;
+    gap: 20px;
+  }
+
+  .sidebarnav {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .nav-item,
+  .nav-item-icon-wrapper {
+    width: 12vw;
+    height: 12vw;
+    border-radius: 6vw;
+  }
+}
+
+
+/*.nav-item.active img {*/
+/*  filter: brightness(0) invert(1);*/
+/*  padding: 0;*/
+/*  margin: 0;*/
+/*  width: 0.94vw;*/
+/*  height: 0.94vw;*/
+/*}*/
+
+
+  /*.nav-item__icon-wrapper {*/
+  /*  display: flex;*/
+  /*  justify-content: center;*/
+  /*  align-items: center;*/
+  /*  width: 2.92vw;*/
+  /*  height: 2.92vw;*/
+  /*}*/
+
+  .main-content {
+    flex-grow: 1;
+    padding: 0.52vw 1.46vw;
+  }
+  
+
+  .main-header {
+    margin-bottom: 1.15vw;
+  }
+
+  .dashboard-title {
+    font-family: 'Blair ITC Medium', var(--font-main);
+    font-size: 1.56vw;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.88vw;
+  }
+
+  .sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(21.35vw, 1fr));
+    gap: 2.08vw 2.76vw;
+  }
+
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 0.52vw;
+    box-shadow: 0px 0.21vw 0.9vw 0px rgba(0, 0, 0, 0.01);
+    padding: 1.30vw 1.04vw;
+    height: 43vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.26vw;
+  margin-bottom: 0.42vw;
+  margin-top: -2.60vw;
+  background-color: var(--bg-card);
+  width: auto;
+  align-self: flex-start;
+  padding: 0 0.42vw;
+  border-radius: 0.31vw;
+}
+
+  .card__icon {
+    width: 1.77vw;
+    height: 1.77vw;
+  }
+
+  .card__title {
+    font-size: 1.56vw;
+    font-weight: 400;
+    line-height: 2.34vw;
+  }
+
+  .card__content {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .lux-compass {
+    position: relative;
+    width: 18.70vw;
+    height: 18.70vw;
+  }
+  
+  .lux-compass__base-layers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+.lux-compass__base-layers img[alt="Compass background"] {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  top: 0.93vw;
+  left: 0.93vw;
+}
+
+.lux-compass__base-layers img[alt="Compass direction lines"] {
+  position: absolute;
+      width: 73%;
+  height: 73%;
+ top: 1.5vw;
+  left: 1.5vw;
+}
+
+.lux-compass__base-layers img[alt="Compass range"] {
+  position: absolute;
+   width: 75%;
+  height: 75%;
+ top: 1.4vw;
+  left: 1.4vw;
+}
+
+.lux-compass__base-layers img[alt="Compass border"] {
+  position: absolute;
+   width: 80%;
+  height: 80%;
+  top: 0.93vw;
+  left: 0.93vw;
+}
+
+.lux-compass__base-layers img[alt="WE line"] {
+  position: absolute;
+  top: 3vw;
+  left: 8.35vw;
+  height: 11.57vw;
+  transform: rotate(-180deg);
+}
+
+.lux-compass__base-layers img[alt="NS line"] {
+  position: absolute;
+  top: 8.35vw;
+  left: 3.59vw;
+  width: 10.16vw;
+}
+
+.lux-compass__base-layers img[alt="Logo group"] {
+  position: absolute;
+  top: 7.2vw;
+  left: 7.2vw;
+   width: 13%;
+  height: 13%;
+}
+
+.lux-compass__base-layers img[alt="lux indicator"] {
+  position: absolute;
+  top: 7.5vw;
+  left: 7.5vw;
+   width: 10%;
+  height: 10%;
+}
+
+ .lux-compass__label, .lux-compass__direction {
+  position: absolute;
+  font-family: var(--font-alt);
+  font-weight: 700;
+  color: var(--primary-blue);
+  text-align: center;
+ background-color: var(--bg-card);
+}
+
+.lux-compass__label {
+  font-size: 1.35vw;
+}
+
+.lux-compass__direction {
+  font-size: 0.68vw;
+}
+
+.label-north {
+  top: 0;
+  left: 45%;
+  transform: translateX(-50%);
+}
+
+.direction-north {
+  top: 2.22vw;
+  left: 45%;
+  transform: translateX(-50%);
+}
+
+.label-east {
+  top: 45%;
+  right: 1vw;
+  transform: translateY(-50%);
+}
+
+.direction-east {
+  top: 45%;
+  right: 3.5vw;
+  transform: translateY(-50%);
+}
+
+.label-south {
+  bottom: 1.9vw;
+  left: 45%;
+  transform: translateX(-50%);
+}
+
+.direction-south {
+  bottom: 4vw;
+  left: 45%;
+  transform: translateX(-50%);
+}
+
+.label-west {
+  top: 45%;
+  left: -1.04vw;
+  transform: translateY(-50%);
+}
+
+.direction-west {
+  top: 45%;
+  left: 1.8vw;
+  transform: translateY(-50%);
+}
+
+.lux-compass__unit-label {
+  position: absolute;
+  top: -0.94vw;
+  right: 1.30vw;
+  font-size: 1.04vw;
+  color: var(--text-subtle);
+}
+
+
+  .gauge-container {
+    position: relative;
+    width: 17.86vw;
+    height: 17.86vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .gauge-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gauge-indicator {
+    position: absolute;
+    top: 4.06vw;
+    left: -0.63vw;
+    width: 2.50vw;
+    height: 2.50vw;
+  }
+
+  .gauge-text {
+    text-align: center;
+  }
+
+  .temp-value {
+    font-size: 3.13vw;
+    font-weight: 700;
+    color: var(--text-subtle);
+    line-height: 1.1;
+  }
+
+  .temp-label {
+    font-size: 1.04vw;
+    font-weight: 400;
+    color: var(--text-subtle);
+  }
+.occupancy-grid {
+  width: 70%;
+  height: 100%;
+  position: relative;
+}
+
+.occupancy-indicator img {
+  width: 100%;
+  height: 50%;
+  object-fit: contain;
+  display: block;
+}
+
+
+.occupancy-zone {
+  position: absolute;
+  background-color: var(--bg-occupancy, rgba(0,0,0,0.1));
+  border-radius: 1.04vw;
+  padding: 0.78vw 0.26vw;
+  text-align: center;
+  height: 7.29vw;
+  width: 7.81vw;
+}
+
+.zone1 { top: 7%; right: 3%; }
+
+.zone2 { top: 7%; left: 3%;} 
+
+.zone3 { bottom: 8%; right: 3%; }
+
+.zone4 { bottom: 8%; left: 3%; }
+
+  .occupancy-count {
+    font-size: 2.60vw;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .occupancy-label {
+    font-size: 1.04vw;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .occupancy-zone-name {
+    font-size: 0.68vw;
+    font-weight: 400;
+    margin-top: 0.52vw;
+  }
+
+
+.light-level-grid {
+  width: 75%;
+  height: 100%;
+  position: relative;
+}
+
+.light-level-item {
+position: absolute;     
+  background-color: var(--card-bg);
+  border-radius: 1.04vw;
+  padding: 0.78vw 0.26vw;
+  text-align: center;
+  display: block;
+  height: 7.34vw;
+  width: 7.03vw; 
+   display: flex;
+   flex-direction: column; 
+  justify-content: center;  
+  align-items: center;      
+  border: 2px solid #856e93;
+  color: #856e93; 
+}    
+.light-zone1 { top: 4%; right: 8%; }
+
+.light-zone2 { top: 4%; left: 8%; }
+
+.light-zone3 { bottom: 5%; right: 8%; }
+.light-zone4 { bottom: 5%; left: 8%; }
+
+  .light-level-value {
+    font-size: 2.60vw;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .light-level-unit {
+    font-family: 'Proxima Nova Alt', sans-serif;
+    font-weight: 250;
+    font-size: 0.99vw;
+  }
+  
+  .light-level-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .light-level-center-icons {
+    /* background-color: red; */
+    position: relative;
+    width: 3vw;
+    height: 3vw;
+  }
+
+  .card--dark {
+    background-color: var(--bg-card-dark);
+    color: var(--text-light);
+    border-radius: 4.5vw;
+    padding: 2.19vw 0.52vw;
+  }
+
+  .wind-details {
+    text-align: center;
+    height: 100%;
+    width: 55%;
+  }
+
+  .wind-speed {
+    font-size: 4.69vw;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .wind-unit {
+    font-size: 1.82vw;
+    font-weight: 700;
+    opacity: 0.79;
+    margin-top: 0.52vw;
+  }
+
+  .wind-direction {
+    font-size: 1.61vw;
+    font-weight: 700;
+    color: #78cbff;
+    margin-top: 1.04vw;
+  }
+
+  .rain-gauge-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .rain-value {
+    font-size: 3.13vw;
+    font-weight: 700;
+    color: var(--text-subtle);
+  }
+
+  .rain-label {
+    font-size: 1.04vw;
+    font-weight: 400;
+    color: var(--text-subtle);
+  }
+
+  .rain-icon {
+    position: absolute;
+    bottom: 1.04vw;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2.50vw;
+    height: 2.60vw;
+  }
+
+
+.light-border-img1 {
+  position: absolute;
+  top: 0.8vw;
+  left: 9.90vw;
+  height: 90%;
+}
+
+.light-border-img2 {
+  position: absolute;
+  top: 0.8vw;
+  left: 9.90vw;
+  height: 90%;
+  transform: rotate(90deg);
+}
+
+.light-center-img1 {
+  position: absolute;
+  top: 5%;
+  left: 9%;
+  width: 82%;
+  height: 82%;
+}
+
+.light-center-img2 {
+  position: absolute;
+  top: 13%;
+  left: 20%;
+  width: 63%;
+  height: 63%;
+}
+/* Tablet and below */
+@media (max-width: 1025px) {
+  .sidebar {
+    width: 8vw;
+    gap: 3vw;
+    height: auto;
+  }
+
+  .sidebar__nav {
+    gap: 2vw;
+  }
+
+  .nav-item {
+    width: 5vw;
+    height: 5vw;
+    border-radius: 2.5vw;
+  }
+
+  .nav-item.active img {
+    width: 1.5vw;
+    height: 1.5vw;
+  }
+
+  .nav-item__icon-wrapper {
+    width: 5vw;
+    height: 5vw;
+  }
+
+  .main-content {
+    padding: 1vw 2vw;
+  }
+
+  .main-header {
+    margin-bottom: 2vw;
+    margin-bottom: 3.5%;
+  }
+
+  .dashboard-title {
+    font-size: 2.5vw;
+    line-height: 3vw;
+  }
+
+  .sensor-grid {
+    grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
+    gap: 3vw 4vw;
+  }
+
+  .card {
+    padding: 2vw 1.5vw;
+    height: 29vh;
+  }
+
+  .card__header {
+    gap: 0.5vw;
+    margin-bottom: 1vw;
+    margin-top: -4vw;
+    padding: 0 1vw;
+  }
+
+  .card__icon {
+    width: 3vw;
+    height: 3vw;
+  }
+
+  .card__title {
+    font-size: 2.5vw;
+    line-height: 3.5vw;
+  }
+
+  .lux-compass {
+    width: 33vw;
+    height: 33vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass background"] {
+    top: 1.5vw;
+    left: 3.9vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass direction lines"] {
+    top: 2.8vw;
+    left: 5.2vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass range"] {
+    top: 2.3vw;
+    left: 4.7vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass border"] {
+    top: 1.5vw;
+    left: 4vw;
+  }
+
+  .lux-compass__base-layers img[alt="WE line"] {
+    top: 6vw;
+    left: 17vw;
+    height: 17vw;
+  }
+
+  .lux-compass__base-layers img[alt="NS line"] {
+    top: 14.5vw;
+    left: 9vw;
+    width: 15vw;
+  }
+
+  .lux-compass__base-layers img[alt="Logo group"] {
+    top: 12.5vw;
+    left: 15vw;
+  }
+
+  .lux-compass__base-layers img[alt="lux indicator"] {
+    top: 13vw;
+    left: 15.5vw;
+  }
+
+  .lux-compass__label {
+    font-size: 2vw;
+  }
+
+  .lux-compass__direction {
+    font-size: 1.2vw;
+  }
+  .label-north{
+     left: 17vw;
+  }
+
+  .direction-north {
+    top: 3.5vw;
+    left: 17vw;
+  }
+  .label-east{
+        top: 14.7vw;
+        right: -0.1vw;
+  }
+  .direction-east {
+    top: 14.5vw;
+    right: 5vw;
+  }
+
+  .label-south{
+     left: 17vw;
+     bottom: 4vw;
+  }
+  .direction-south {
+    left: 17vw;
+    bottom: 7vw;
+  }
+
+  .label-west{
+       top: 14.7vw;
+    left: 1.2vw;
+  }
+  .direction-west {
+    left: 5vw;
+   top: 14.5vw;
+  }
+
+  .gauge-container {
+    width: 28vw;
+    height: 28vw;
+  }
+
+  .gauge-indicator {
+    top: 6.5vw;
+    left: -1vw;
+    width: 4vw;
+    height: 4vw;
+  }
+
+  .temp-value {
+    font-size: 5vw;
+  }
+
+  .temp-label {
+    font-size: 1.8vw;
+  }
+
+  .occupancy-zone {
+    height: 11vw;
+    width: 12vw;
+    padding: 1.2vw 0.5vw;
+  }
+
+   .occupancy-indicator{
+    position: absolute;
+    height:50vh;
+    width: 100%;
+  }
+
+    .zone1 { top: 15%; right: -2%; }
+  .zone2 { top: 15%; left: -2%; }
+  .zone3 { bottom: 18%; right: -2%; }
+  .zone4 { bottom: 18%; left: -2%; }
+
+  .occupancy-count {
+    font-size: 4vw;
+  }
+
+  .occupancy-label {
+    font-size: 1.8vw;
+  }
+
+  .occupancy-zone-name {
+    font-size: 1.2vw;
+    margin-top: 0.8vw;
+  }
+
+  .light-level-item {
+    height: 11vw;
+    width: 10.5vw;
+    padding: 1.2vw 0.5vw;
+  }
+
+  .light-level-value {
+    font-size: 4vw;
+  }
+
+  .light-level-unit {
+    font-size: 1.5vw;
+  }
+
+  .light-level-center-icons {
+    width: 5vw;
+    height: 5vw;
+  }
+
+  .light-border-img1 {
+  top: 5vw;
+  left: 14.5vw;
+  height: 70%;
+}
+
+.light-border-img2 {
+  top: 5vw;
+  left: 14.5vw;
+  height: 70%;
+}
+.light-zone1 { top: 15%; right: 8%; }
+.light-zone2 { top: 15%; left: 8%; }
+.light-zone3 { bottom: 15%; right: 8%; }
+.light-zone4 { bottom: 15%; left: 8%; }
+
+  .card--dark {
+    padding: 3.5vw 1vw;
+    border-radius: 7.5vw;
+  }
+
+  .wind-details {
+    text-align: center;
+    height: 85%;
+    width: 70%;
+  }
+
+  .wind-speed {
+    font-size: 7vw;
+  }
+
+  .wind-unit {
+    font-size: 3vw;
+  }
+
+  .wind-direction {
+    font-size: 2.5vw;
+    margin-top: 1.5vw;
+  }
+
+  .rain-value {
+    font-size: 5vw;
+  }
+
+  .rain-label {
+    font-size: 1.8vw;
+  }
+
+  .rain-icon {
+    bottom: 1.5vw;
+    width: 4vw;
+    height: 4.2vw;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  /*.dashboard-container {*/
+  /*  flex-direction: column;*/
+  /*  padding: 2vh 3vw;*/
+  /*}*/
+
+  /*.sidebar {*/
+  /*  width: 100%;*/
+  /*  flex-direction: row;*/
+  /*  justify-content: space-between;*/
+  /*  padding: 2vh 4vw;*/
+  /*  gap: 0;*/
+  /*}*/
+
+  /*.sidebar__logo img {*/
+  /*  max-width: 15vw;*/
+  /*}*/
+
+  /*.sidebar__nav {*/
+  /*  flex-direction: row;*/
+  /*  gap: 4vw;*/
+  /*}*/
+
+  /*.nav-item {*/
+  /*  width: 12vw;*/
+  /*  height: 12vw;*/
+  /*  border-radius: 6vw;*/
+  /*}*/
+
+  /*.nav-item.active img,*/
+  /*.nav-item img {*/
+  /*  width: 4vw;*/
+  /*  height: 4vw;*/
+  /*}*/
+
+  /*.nav-item__icon-wrapper {*/
+  /*  width: 12vw;*/
+  /*  height: 12vw;*/
+  /*}*/
+
+  .main-content {
+    padding: 2vh 3vw;
+  }
+
+  .main-header {
+    margin-bottom: 3vh;
+  }
+
+  .dashboard-title {
+    font-size: 5vw;
+    line-height: 6vw;
+  }
+
+  .sensor-grid {
+    grid-template-columns: 1fr;
+    gap: 4vh 0;
+  }
+
+  .card {
+    padding: 4vw 3vw;
+    height: auto;
+    /* min-height: 50vh; */
+  }
+
+  .card__header {
+    gap: 1.5vw;
+    margin-bottom: 2vh;
+    margin-top: -8vw;
+    padding: 0 2vw;
+  }
+
+  .card__icon {
+    width: 8vw;
+    height: 8vw;
+  }
+
+  .card__title {
+    font-size: 5vw;
+    line-height: 6vw;
+  }
+
+  .lux-compass {
+    width: 60vw;
+    height: 60vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass background"] {
+    top: 3vw;
+    left: 3vw;
+    height: 54vw;
+    width: 54vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass direction lines"] {
+
+    top: 5vw;
+    left: 5vw;
+    height: 50vw;
+    width: 50vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass range"] {
+
+    top: 4.5vw;
+    left: 4.5vw;
+    height: 51vw;
+    width: 51vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass border"] {
+    top: 3vw;
+    left: 3vw;
+    height: 54vw;
+    width: 54vw;
+  }
+
+  .lux-compass__base-layers img[alt="WE line"] {
+    top: 10vw;
+    left: 30vw;
+    height: 37vw;
+  }
+
+  .lux-compass__base-layers img[alt="NS line"] {
+    top: 30vw;
+    left: 15vw;
+    width: 32vw;
+  }
+
+  .lux-compass__base-layers img[alt="Logo group"] {
+ 
+    top: 26vw;
+    left: 26vw;
+  }
+
+  .lux-compass__base-layers img[alt="lux indicator"] {
+        
+    top: 27vw;
+    left: 27vw;
+  }
+
+  .lux-compass__label {
+    font-size: 4.5vw;
+  }
+
+  .lux-compass__direction {
+    font-size: 2.5vw;
+  }
+
+  .label-north{
+    top: -0.5vw;
+      left: 50%;
+  }
+  
+  .label-south{
+    bottom: 4vw;
+    left: 45%;
+  }
+  .direction-north {
+    top: 7vw;
+    left: 50%;
+  }
+
+  .label-east {
+    right: -3vw;
+    top: 50%;
+  }
+
+  .direction-east {
+    right: 6vw;
+    top: 50%;
+  }
+
+  .label-south {
+    bottom: -0.5vw;
+    left: 50%;
+  }
+
+  .direction-south {
+    bottom: 12vw;
+    left: 50%;
+  }
+
+  .label-west {
+    left: -4vw;
+    top: 50%;
+  }
+
+  .direction-west {
+    left: 6vw;
+    top: 50%;
+  }
+
+  .gauge-container {
+    width: 60vw;
+    height: 60vw;
+  }
+
+  .gauge-indicator {
+    top: 14vw;
+    left: -2vw;
+    width: 9vw;
+    height: 9vw;
+  }
+
+  .temp-value {
+    font-size: 10vw;
+  }
+
+  .temp-label {
+    font-size: 3.5vw;
+  }
+
+  .occupancy-grid {
+    width: 85%;
+    min-height: 45vh;
+    /* border: 2px solid red; */
+  }
+
+  .occupancy-zone {
+    height: 20vw;
+    width: 22vw;
+    padding: 2vw 1vw;
+    border-radius: 3vw;
+  }
+    .occupancy-indicator{
+    position: absolute;
+    height:80vh;
+    width: 100%;
+  }
+
+     .zone1 { top: 5%; right: 13%; }
+  .zone2 { top: 5%; left: 13%; }
+  .zone3 { bottom: 15%; right: 13%; }
+  .zone4 { bottom: 15%; left: 13%; }
+
+
+  .occupancy-count {
+    font-size: 8vw;
+  }
+
+  .occupancy-label {
+    font-size: 3.5vw;
+  }
+
+  .occupancy-zone-name {
+    font-size: 2.5vw;
+    margin-top: 1.5vw;
+  }
+
+  .light-level-grid {
+    width: 85%;
+    min-height: 45vh;
+    /* border: 2px solid red; */
+  }
+
+  .light-level-item {
+    height: 20vw;
+    width: 19vw;
+    padding: 2vw 1vw;
+    border-radius: 3vw;
+  }
+
+  .light-level-value {
+    font-size: 7vw;
+  }
+
+  .light-level-unit {
+    font-size: 3vw;
+  }
+
+  .light-level-center-icons {
+    width: 10vw;
+    height: 10vw;
+  }
+
+  .light-border-img1 {
+    top: 8vw;
+    left: 34.2vw;
+  }
+
+  .light-border-img2 {
+    top: 8vw;
+    left: 34.2vw;
+  }
+
+.light-zone1 { top: 10%; right: 18%; }
+.light-zone2 { top: 10%; left: 18%; }
+.light-zone3 { bottom: 13%; right: 18%; }
+.light-zone4 { bottom: 13%; left: 18%; }
+
+
+  .card--dark {
+    border-radius: 8vw;
+    padding: 6vw 2vw;
+  }
+
+  .wind-details {
+    width: 70%;
+  }
+
+  .wind-speed {
+    font-size: 14vw;
+  }
+
+  .wind-unit {
+    font-size: 6vw;
+    margin-top: 2vw;
+  }
+
+  .wind-direction {
+    font-size: 5vw;
+    margin-top: 3vw;
+  }
+
+  .rain-value {
+    font-size: 10vw;
+  }
+
+  .rain-label {
+    font-size: 3.5vw;
+  }
+
+  .rain-icon {
+    bottom: 3vw;
+    width: 8vw;
+    height: 8.5vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .zone1 { top: 1.5rem; right: 2.5rem; }
+  .zone2 { top: 1.5rem; left: 2.5rem; }
+  .zone3 { bottom: 3rem; right: 2.5rem; }
+  .zone4 { bottom: 3rem; left: 2.5rem; }
+
+  .light-zone1 { top: 2rem; right: 3rem; }
+  .light-zone2 { top: 2rem; left: 3rem; }
+  .light-zone3 { bottom: 2.5rem; right: 3rem; }
+  .light-zone4 { bottom: 2.5rem; left: 3rem; }
+}
+
+
+@media (max-width: 480px) {
+  .dashboard-container {
+    flex-direction: column;
+    padding: 2vh 3vw;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 2vh 4vw;
+    gap: 0;
+  }
+
+  .sidebar__logo img {
+    max-width: 15vw;
+  }
+
+  .sidebar__nav {
+    flex-direction: row;
+    gap: 6vw;
+  }
+
+  .nav-item {
+    width: 12vw;
+    height: 12vw;
+    /*border-radius: 996vw;*/
+  }
+
+  .nav-item.active img,
+  .nav-item img {
+    width: 4vw;
+    height: 4vw;
+  }
+
+  .nav-item__icon-wrapper {
+    width: 12vw;
+    height: 12vw;
+    border-radius: 10vw;
+  }
+  
+  /*.nav-item.active .nav-item-icon-wrapper {*/
+   /*border: 2px solid red; */
+  /* border: 0.31vw solid #041846;*/
+     /*border: 0.31vw solid var(--color-primary); */
+  /*  border-radius: 60vw;*/
+    
+  /*}*/
+
+
+  .main-content {
+    padding: 2vh 3vw;
+  }
+
+  .main-header {
+    margin-bottom: 3vh;
+  }
+
+  .dashboard-title {
+    font-size: 5vw;
+    line-height: 6vw;
+  }
+
+  .sensor-grid {
+    grid-template-columns: 1fr;
+    gap: 4vh 0;
+  }
+
+  .card {
+    padding: 4vw 3vw;
+    height: auto;
+    /* min-height: 50vh; */
+  }
+
+  .card__header {
+    gap: 1.5vw;
+    margin-bottom: 2vh;
+    margin-top: -8vw;
+    padding: 0 2vw;
+  }
+
+  .card__icon {
+    width: 8vw;
+    height: 8vw;
+  }
+
+  .card__title {
+    font-size: 5vw;
+    line-height: 6vw;
+  }
+
+  .lux-compass {
+    width: 60vw;
+    height: 60vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass background"] {
+    top: 3vw;
+    left: 3vw;
+    height: 54vw;
+    width: 54vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass direction lines"] {
+
+    top: 5vw;
+    left: 5vw;
+    height: 50vw;
+    width: 50vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass range"] {
+
+    top: 4.5vw;
+    left: 4.5vw;
+    height: 51vw;
+    width: 51vw;
+  }
+
+  .lux-compass__base-layers img[alt="Compass border"] {
+    top: 3vw;
+    left: 3vw;
+    height: 54vw;
+    width: 54vw;
+  }
+
+  .lux-compass__base-layers img[alt="WE line"] {
+    top: 10vw;
+    left: 30vw;
+    height: 37vw;
+  }
+
+  .lux-compass__base-layers img[alt="NS line"] {
+    top: 30vw;
+    left: 15vw;
+    width: 32vw;
+  }
+
+  .lux-compass__base-layers img[alt="Logo group"] {
+ 
+    top: 26vw;
+    left: 26vw;
+  }
+
+  .lux-compass__base-layers img[alt="lux indicator"] {
+        
+    top: 27vw;
+    left: 27vw;
+  }
+
+  .lux-compass__label {
+    font-size: 4.5vw;
+  }
+
+  .lux-compass__direction {
+    font-size: 2.5vw;
+  }
+
+  .label-north{
+    top: -0.5vw;
+      left: 50%;
+  }
+  
+  .label-south{
+    bottom: 4vw;
+    left: 45%;
+  }
+  .direction-north {
+    top: 7vw;
+    left: 50%;
+  }
+
+  .label-east {
+    right: -3vw;
+    top: 50%;
+  }
+
+  .direction-east {
+    right: 6vw;
+    top: 50%;
+  }
+
+  .label-south {
+    bottom: -0.5vw;
+    left: 50%;
+  }
+
+  .direction-south {
+    bottom: 12vw;
+    left: 50%;
+  }
+
+  .label-west {
+    left: -4vw;
+    top: 50%;
+  }
+
+  .direction-west {
+    left: 6vw;
+    top: 50%;
+  }
+
+  .gauge-container {
+    width: 60vw;
+    height: 60vw;
+  }
+
+  .gauge-indicator {
+    top: 14vw;
+    left: -2vw;
+    width: 9vw;
+    height: 9vw;
+  }
+
+  .temp-value {
+    font-size: 10vw;
+  }
+
+  .temp-label {
+    font-size: 3.5vw;
+  }
+
+  .occupancy-grid {
+    width: 85%;
+    min-height: 29.30vh;
+    /* border: 2px solid red; */
+  }
+
+  .occupancy-zone {
+    height: 20vw;
+    width: 22vw;
+    padding: 2vw 1vw;
+    border-radius: 3vw;
+  }
+    .occupancy-indicator{
+    position: absolute;
+    height:53vh;
+    width: 100%;
+  }
+
+  /*   .zone1 { top: 2%; right: 15%; }*/
+  /*.zone2 { top: 2%; left: 15%; }*/
+  /*.zone3 { bottom: 13%; right: 15%; }*/
+  /*.zone4 { bottom: 13%; left: 15%; }*/
+
+
+  .occupancy-count {
+    font-size: 8vw;
+  }
+
+  .occupancy-label {
+    font-size: 3.5vw;
+  }
+
+  .occupancy-zone-name {
+    font-size: 2.5vw;
+    margin-top: 1.5vw;
+  }
+
+  .light-level-grid {
+    width: 85%;
+    min-height: 29.30vh;
+    /* border: 2px solid red; */
+  }
+
+  .light-level-item {
+    height: 20vw;
+    width: 19vw;
+    padding: 2vw 1vw;
+    border-radius: 3vw;
+  }
+
+  .light-level-value {
+    font-size: 7vw;
+  }
+
+  .light-level-unit {
+    font-size: 3vw;
+  }
+
+  .light-level-center-icons {
+    width: 10vw;
+    height: 10vw;
+  }
+
+  .light-border-img1 {
+    top: 8vw;
+    left: 34.2vw;
+  }
+
+  .light-border-img2 {
+    top: 8vw;
+    left: 34.2vw;
+  }
+
+/*.light-zone1 { top: 10%; right: 18%; }*/
+/*.light-zone2 { top: 10%; left: 18%; }*/
+/*.light-zone3 { bottom: 9%; right: 18%; }*/
+/*.light-zone4 { bottom: 9%; left: 18%; }*/
+
+
+  .card--dark {
+    border-radius: 15vw;
+    padding: 6vw 2vw;
+  }
+
+  .wind-details {
+    width: 70%;
+    height: 28vh;
+  }
+
+  .wind-speed {
+    font-size: 14vw;
+  }
+
+  .wind-unit {
+    font-size: 6vw;
+    margin-top: 2vw;
+  }
+
+  .wind-direction {
+    font-size: 5vw;
+    margin-top: 3vw;
+  }
+
+  .rain-value {
+    font-size: 10vw;
+  }
+
+  .rain-label {
+    font-size: 3.5vw;
+  }
+
+  .rain-icon {
+    bottom: 3vw;
+    width: 8vw;
+    height: 8.5vw;
+  }
+}
+.wind-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 1.5vw;
+}
+
+.wind-direction-card {
+  background: linear-gradient(135deg, #1a2980, #26d0ce);
+  color: white;
+  padding: 1.5vw 2.5vw;
+  border-radius: 1vw;
+  text-align: center;
+  box-shadow: 0 0.42vw 0.83vw rgba(0, 0, 0, 0.2);
+}
+
+.wind-speed-display {
+  font-size: 3.13vw;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wind-unit {
+  font-size: 1.04vw;
+  opacity: 0.9;
+  margin: 0.3vw 0;
+}
+
+.wind-label {
+  font-size: 0.94vw;
+  font-weight: 500;
+  color: #78cbff;
+}
+
+.wind-points-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1vw;
+  width: 80%;
+}
+
+.wind-point {
+  background-color: var(--bg-card-dark);
+  border-radius: 0.8vw;
+  padding: 1vw;
+  text-align: center;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.wind-point-speed {
+  font-size: 1.82vw;
+  font-weight: 700;
+}
+
+.wind-point-direction {
+  font-size: 1.04vw;
+  opacity: 0.8;
+  margin-top: 0.3vw;
+}
+  </style>
+  <script src="global.js" defer></script>
+</head>
+<body>
+  
+<section id="dashboard">
+  <div class="dashboard-container">
+    <!--<aside class="sidebar">-->
+    <!--  <div class="sidebar__logo">-->
+    <!--    <img src="images/267b2eff963bd06a1cd44a79db67a48838608911.png" alt="Somfy Logo">-->
+    <!--  </div>-->
+    <!--  <nav class="sidebar__nav">-->
+    <!--   <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/MainDashboard/index.html" class="nav-item active"  data-id="main">-->
+    <!--      <img src="images/temperature-control (1).png" alt="Checklist Icon">-->
+    <!--    </a>-->
+    <!--    <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/SensorDashboard/index.html" class="nav-item" data-id="sensor">-->
+    <!--      <div class="nav-item-icon-wrapper">-->
+    <!--        <img src="images/blinds1.png" alt="Layers Icon">-->
+    <!--      </div>-->
+    <!--    </a>-->
+    <!--    <a href="https://localhost/ord?file:^rc/FinalFigmaDesigns/LogDashbboard/index.html" class="nav-item" data-id="log">-->
+    <!--      <img src="images/file (1).png" alt="History Icon">-->
+    <!--    </a>-->
+    <!--  </nav>-->
+    <!--</aside>-->
+    
+    <aside class="sidebar">
+  <a href="#" class="sidebarlogo">
+    <img src="images/267b2eff963bd06a1cd44a79db67a48838608911.png" alt="Somfy Logo">
+  </a>
+
+  <nav class="sidebarnav">
+    <a href="https://localhost/ord?file=rc/FinalFigmaDesigns/MainDashboard/index.html"
+       class="nav-item" data-id="main">
+      <img src="images/temperature-control 1.png" alt="Checklist Icon">
+    </a>
+
+    <a href="https://localhost/ord?file=rc/FinalFigmaDesigns/SensorDashboard/index.html"
+       class="nav-item" data-id="sensor">
+      <div class="nav-item-icon-wrapper">
+        <img src="images/blinds1.png" alt="Layers Icon">
+      </div>
+    </a>
+
+    <a href="https://localhost/ord?file=rc/FinalFigmaDesigns/LogDashbboard/index.html"
+       class="nav-item" data-id="log">
+      <img src="images/file 1.png" alt="History Icon">
+    </a>
+  </nav>
+</aside>
+
+
+    <main class="main-content">
+      <header class="main-header">
+        <h1 class="dashboard-title">Sensor Status Dashboard</h1>
+      </header>
+
+      <div class="sensor-grid">
+        <article class="card">
+          <header class="card__header">
+            <img class="card__icon" src="images/37_2330.svg" alt="Sun icon">
+            <h2 class="card__title">Lux Level</h2>
+          </header>
+          <div class="card__content">
+            <div class="lux-compass">
+              <!--merged image-->
+              <div class="lux-compass__base-layers">
+                <img src="images/37_2233.svg" alt="Compass background" class="lux-compass__background">
+                <img src="images/37_2234.svg" alt="Compass direction lines" >
+                <img src="images/37_2241.svg" alt="Compass range">
+                <img src="images/37_2244.svg" alt="Compass border">
+                <img src="images/37_2242.svg" alt="WE line" >
+                <img src="images/37_2243.svg" alt="NS line" >
+                <img src="images/37_2245.svg" alt="Logo group" >
+                <img src="images/37_2267.png" alt="lux indicator">
+              </div>
+              <span class="lux-compass__label label-north" >400</span>
+              <span class="lux-compass__direction direction-north">NORTH</span>
+              <span class="lux-compass__label label-east">300</span>
+              <span class="lux-compass__direction direction-east">EAST</span>
+              <span class="lux-compass__label label-south">350</span>
+              <span class="lux-compass__direction direction-south">SOUTH</span>
+              <span class="lux-compass__label label-west" >450</span>
+              <span class="lux-compass__direction direction-west">WEST</span>
+              <!-- <span class="lux-compass__unit-label">*lux</span> -->
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card__header">
+            <img class="card__icon" src="images/37_2350.svg" alt="Temperature icon">
+            <h2 class="card__title">Temperature</h2>
+          </header>
+          <div class="card__content">
+            <!--<div class="gauge-container">-->
+            <!--  <img class="gauge-bg" src="images/37_2310.svg" alt="Temperature gauge background">-->
+            <!--  <img class="gauge-indicator" src="images/37_2311.svg" alt="Gauge indicator">-->
+            <!--  <div class="gauge-text">-->
+            <!--    <p class="temp-value">22°C</p>-->
+            <!--    <p class="temp-label">optimal temperature</p>-->
+            <!--  </div>-->
+            <!--</div>-->
+            
+            <div class="gauge-container">
+              <svg viewBox="0 0 200 200" class="gauge-bg">
+                <defs>
+                  
+                  <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#DAEE77" />
+                    <stop offset="26%" stop-color="#B3FE00" />
+                    <stop offset="44%" stop-color="#FFE620" />
+                    <stop offset="70%" stop-color="#FF9500" />
+                    <stop offset="100%" stop-color="#FA114F" />
+                  </linearGradient>
+            
+                 
+                  <filter id="gaugeShadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#999" flood-opacity="0.5"/>
+                  </filter>
+                </defs>
+            
+               
+                <path id="gaugeArc"
+                      fill="none"
+                      stroke="url(#gaugeGradient)"
+                      stroke-width="20"
+                      stroke-linecap="round" />
+            
+               
+                <circle id="gaugePointer" r="10" class="temp-gauge-indicator" fill="#22c55e" stroke="black" stroke-width="2" />
+              </svg>
+              <div class="gauge-text">
+                <p class="temp-value" id="tempText">22°C</p>
+                <p class="temp-label">optimal temperature</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card__header">
+            <img class="card__icon" src="images/37_2354.svg" alt="People icon">
+            <h2 class="card__title">Occupancy</h2>
+          </header>
+          <div class="card__content">
+            <div class="occupancy-grid">
+
+              <div class="occupancy-indicator">
+                <img src="images/37_2314.png" alt="occupancy-indicator">
+              </div>
+              <div class="occupancy-zone zone1">
+                <p class="occupancy-count">5</p>
+                <p class="occupancy-label">people</p>
+                <p class="occupancy-zone-name">Zone 1</p>
+              </div>
+              <div class="occupancy-zone zone2">
+                <p class="occupancy-count">8</p>
+                <p class="occupancy-label">people</p>
+                <p class="occupancy-zone-name">Zone 2</p>
+              </div>
+              
+              <div class="occupancy-zone zone3">
+                <p class="occupancy-count">3</p>
+                <p class="occupancy-label">people</p>
+                <p class="occupancy-zone-name">Zone 3</p>
+              </div>
+              <div class="occupancy-zone zone4">
+                <p class="occupancy-count">4</p>
+                <p class="occupancy-label">people</p>
+                <p class="occupancy-zone-name">Zone 4</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+  <header class="card__header">
+    <img class="card__icon" src="images/37_2334.svg" alt="Bulb icon">
+    <h2 class="card__title">Light Level</h2>
+  </header>
+  <div class="card__content">
+    <div class="light-level-grid">
+      <div class="light-border">
+        <img src="images/37_2272.svg" alt="border line" class="light-border-img1">
+        <img src="images/37_2272.svg" alt="border line rotated" class="light-border-img2">
+      </div>
+      <div class="light-level-item light-zone1">
+        <div class="light-level-value">150</div><div class="light-level-unit">lux</div>
+      </div>
+      <div class="light-level-item light-zone2">
+        <div class="light-level-value">100</div><div class="light-level-unit">lux</div>
+      </div>
+      <div class="light-level-item light-zone3">
+        <div class="light-level-value">200</div><div class="light-level-unit">lux</div>
+      </div>
+      <div class="light-level-item light-zone4">
+        <div class="light-level-value">170</div><div class="light-level-unit">lux</div>
+      </div>
+      <div class="light-level-center">
+        <div class="light-level-center-icons">
+          <img src="images/37_2274.svg" alt="Center decoration" class="light-center-img1">
+          <img src="images/37_2276.svg" alt="Center bulb icon" class="light-center-img2">
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+
+        <article class="card">
+  <header class="card__header">
+    <img class="card__icon" src="images/37_2339.svg" alt="Wind icon">
+    <h2 class="card__title">Wind</h2>
+  </header>
+  <div class="card__content">
+    <div class="wind-grid">
+      <div class="wind-direction-card">
+        <div class="wind-speed-display">22</div>
+        <div class="wind-unit">Km/h</div>
+        <div class="wind-label">Overall</div>
+      </div>
+      
+      <div class="wind-points-grid">
+        <div class="wind-point north">
+          <span class="wind-point-speed">15</span>
+          <span class="wind-point-direction">N</span>
+        </div>
+        <div class="wind-point east">
+          <span class="wind-point-speed">22</span>
+          <span class="wind-point-direction">E</span>
+        </div>
+        <div class="wind-point south">
+          <span class="wind-point-speed">18</span>
+          <span class="wind-point-direction">S</span>
+        </div>
+        <div class="wind-point west">
+          <span class="wind-point-speed">10</span>
+          <span class="wind-point-direction">W</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+        <article class="card">
+          <header class="card__header">
+            <img class="card__icon" src="images/37_2345.svg" alt="Rain icon">
+            <h2 class="card__title">Rain Status</h2>
+          </header>
+          <div class="card__content">
+            <div class="gauge-container">
+               <div class="rain-gauge-bg">
+                <svg viewBox="0 0 200 200">
+                  <defs>
+                    <!-- Gradient -->
+                    <linearGradient id="gaugeGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#DAEE77" />
+                      <stop offset="26%" stop-color="#B3FE00" />
+                      <stop offset="44%" stop-color="#FFE620" />
+                      <stop offset="70%" stop-color="#FF9500" />
+                      <stop offset="100%" stop-color="#FA114F" />
+                    </linearGradient>
+            
+                    <!-- Shadow filter -->
+                    <filter id="gaugeShadow1" x="-50%" y="-50%" width="200%" height="200%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#999" flood-opacity="0.5"/>
+                    </filter>
+                  </defs>
+            
+                  <!-- Background arc -->
+                  <path id="gaugeArcBg1" fill="none" stroke="#a0c8f0" stroke-width="20" stroke-linecap="round"/>
+                  
+                  <!-- Gauge arc path -->
+                  <path id="gaugeArc1" d="" fill="none" stroke="url(#gaugeGradient1)" stroke-width="20" stroke-linecap="round"/>
+            
+                  <!-- Pointer Circle -->
+                  <circle id="gaugePointer1" r="10" class="pointer2" fill="#22c55e" stroke="black" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <!--merged image-->
+              <!--<div class="rain-gauge-bg">-->
+              <!--  <img src="images/37_2299.svg" alt="Rain gauge outer ring" style="position: absolute; top: 0; left: 0;">-->
+                <!-- <img src="images/37_2300.svg" alt="Rain gauge inner ring" style="position: absolute; top: 0; left: 0;"> -->
+              <!--</div>-->
+              <!-- <img class="gauge-indicator" src="images/37_2373.svg" alt="Gauge indicator" style="top: 201px; left: 11px;"> -->
+              <div class="gauge-text">
+                <p class="rain-value" id="rainText">3%</p>
+                <p class="rain-label">chance of rain</p>
+              </div>
+              <img class="rain-icon" src="images/37_2302.svg" alt="Umbrella icon">
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+</section>
+
+<script type="text/javascript" 
+        data-main="/module/bajaScript/rc/plugin/baja" 
+        src="file:^rc/requireJs.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log("✅ DOM fully loaded");
+
+    const navItems = document.querySelectorAll('.nav-item');
+    console.log("Found nav items:", navItems.length);
+
+    const savedActive = localStorage.getItem('activeNav');
+    console.log("Saved active from localStorage:", savedActive);
+
+    // Determine which item should be active by default
+    let defaultActiveSelector = savedActive || '.nav-item[data-id="main"]';
+    const defaultActiveItem = document.querySelector(defaultActiveSelector);
+
+    if (defaultActiveItem) {
+        console.log("Restoring default active item:", defaultActiveItem);
+        setActive(defaultActiveItem);
+    } else {
+        console.log("⚠️ No element found for defaultActiveSelector:", defaultActiveSelector);
+    }
+
+    navItems.forEach(item => {
+        console.log("Attaching click handler to:", item);
+
+        item.addEventListener('click', function() {
+            console.log("👉 Clicked nav item:", this, "with data-id:", this.dataset.id);
+
+            // Save clicked item selector
+            const selector = `.nav-item[data-id="${this.dataset.id}"]`;
+            localStorage.setItem('activeNav', selector);
+            console.log("Saved to localStorage:", selector);
+
+            setActive(this);
+        });
+    });
+
+    function setActive(item) {
+        console.log("🔹 Setting active for item:", item);
+
+        navItems.forEach(nav => {
+            console.log("   - Removing active from:", nav);
+            nav.classList.remove('active');
+
+            const wrapper = nav.querySelector('.nav-item-icon-wrapper');
+            if (wrapper) {
+                console.log("   - Found wrapper, removing it from:", nav);
+
+                const img = wrapper.querySelector('img');
+                if (img) {
+                    console.log("   - Moving image back to nav item:", img);
+                    nav.appendChild(img);
+                }
+
+                wrapper.remove();
+                console.log("   - Wrapper removed");
+            }
+        });
+
+        console.log("✅ Adding active class to clicked item");
+        item.classList.add('active');
+
+        const img = item.querySelector('img');
+        if (img && !item.querySelector('.nav-item-icon-wrapper')) {
+            console.log("   - Wrapping image inside .nav-item-icon-wrapper");
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'nav-item-icon-wrapper';
+
+            item.appendChild(wrapper);
+            wrapper.appendChild(img);
+
+            console.log("   - Image wrapped successfully");
+        } else {
+            console.log("   - No image found or wrapper already exists");
+        }
+    }
+});
+
+
+</script>       
+</body>
+</html>

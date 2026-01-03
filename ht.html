@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Alarm Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #f3f4f6; 
+      margin: 0; 
+      padding: 2rem; 
+    }
+    .header { 
+      text-align: center; 
+      font-size: 2rem; 
+      margin-bottom: 1rem; 
+      color: #111827; 
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .alarm-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+    .alarm-table th {
+      background: #3b82f6;
+      color: white;
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+    .alarm-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .alarm-table tr:last-child td {
+      border-bottom: none;
+    }
+    .alarm-table tr:hover {
+      background: #f9fafb;
+    }
+    .critical {
+      color: #dc2626;
+      font-weight: bold;
+    }
+    .warning {
+      color: #f59e0b;
+      font-weight: bold;
+    }
+    .normal {
+      color: #10b981;
+    }
+    .loading { 
+      text-align: center; 
+      padding: 2rem; 
+      font-size: 1rem; 
+      color: #6b7280; 
+    }
+    .refresh-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .refresh-btn:hover {
+      background: #2563eb;
+    }
+    .alarm-count {
+      font-size: 1rem;
+      color: #6b7280;
+      margin-left: 1rem;
+    }
+    .timestamp {
+      white-space: nowrap;
+    }
+  </style>
+  <script type="text/javascript">
+    var require = {
+      paths: {
+        "nmodule": "/module",
+        "baja": "/module/bajaScript/rc/plugin/baja",
+        "bajaScript": "/module/bajaScript/rc",
+        "bajaux": "/module/bajaux/rc",
+        "lex": "/module/js/rc/lex/lexplugin",
+        "log": "/module/js/rc/log/logPlugin",
+        "css": "/module/js/com/tridium/js/ext/require/css",
+        "jquery": "/module/js/rc/jquery/jquery",
+        "Handlebars": "/module/js/rc/handlebars/handlebars",
+        "Promise": "/module/js/rc/bluebird/bluebird",
+        "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+        "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+        "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+        "underscore": "/module/js/rc/underscore/underscore",
+        "baja.comm.Batch": "/module/bajaScript/baja.comm.Batch",
+        "dialogs": '/module/js/rc/dialogs/dialogs.built.min'
+      },
+      hbs: {
+        disableI18n: true
+      }
+    };
+  </script>
+  <script type="text/javascript" 
+    data-main="/module/bajaScript/rc/plugin/baja" 
+    src="file:^rc/requireJs.js"></script>
+</head>
+<body>
+  <div class="header">
+    <h2>Alarm Table View</h2>
+    <div>
+      <button class="refresh-btn" id="refresh-btn">
+        <i class="fas fa-sync-alt"></i> Refresh
+      </button>
+      <span class="alarm-count" id="alarm-count">0 alarms</span>
+    </div>
+  </div>
+  
+  <div id="alarms-container">
+    <div class="loading">Loading alarm data...</div>
+  </div>
+
+  <script>
+    require(['baja!'], function (baja) {
+      function loadAlarms() {
+        const container = document.getElementById('alarms-container');
+        container.innerHTML = '<div class="loading">Loading alarm data...</div>';
+        
+        const sub = new baja.Subscriber();
+        const ord = baja.Ord.make("local:|foxs:1993|alarm:|bql:select * where source like '%${Moco1}%'");
+
+        ord.get(sub).then(function (table) {
+          if (!table || table.getRowCount() === 0) {
+            container.innerHTML = '<div class="loading">No alarms found</div>';
+            document.getElementById('alarm-count').textContent = '0 alarms';
+            return;
+          }
+
+          // Get all column namse
+          const columns = table.getColumnNames();
+          let alarmCount = table.getRowCount();
+          
+          // Create table HTML
+          let html = `<table class="alarm-table">
+                        <thead><tr>`;
+          
+          // Add column headers
+          columns.forEach(col => {
+            html += `<th>${formatColumnName(col)}</th>`;
+          });
+          
+          html += `</tr></thead><tbody>`;
+          
+          // Add rows
+          table.cursor({
+            each: function () {
+              html += '<tr>';
+              columns.forEach(col => {
+                const value = this.get(col);
+                console.log("value" + value);
+                html += `<td class="${getCellClass(col, value)}">${formatValue(col, value)}</td>`;
+              });
+              html += '</tr>';
+            },
+            done: function () {
+              html += `</tbody></table>`;
+              container.innerHTML = html;
+              document.getElementById('alarm-count').textContent = 
+                `${alarmCount} ${alarmCount === 1 ? 'alarm' : 'alarms'}`;
+            },
+            error: function (err) {
+              container.innerHTML = `<div class="loading">Error loading data: ${err.message}</div>`;
+            }
+          });
+        }).catch(function (err) {
+          container.innerHTML = `<div class="loading">Error querying data: ${err.message}</div>`;
+        });
+      }
+      
+      function formatColumnName(col) {
+        // Convert camelCase to Title Case
+        return col.replace(/([A-Z])/g, ' $1')
+                 .replace(/^./, str => str.toUpperCase());
+      }
+      
+      function formatValue(col, value) {
+        if (value === null || value === undefined) return '-';
+        
+        const strVal = value.toString();
+        
+        // Special formatting for timestamp columns
+        if (col.toLowerCase().includes('time') || col.toLowerCase().includes('date')) {
+          try {
+            const date = new Date(strVal);
+            return date.toLocaleString();
+          } catch (e) {
+            return strVal;
+          }
+        }
+        
+        // Special formatting for severity/priority columns
+        if (col.toLowerCase().includes('severity') || col.toLowerCase().includes('priority')) {
+          return strVal.toUpperCase();
+        }
+        
+        return strVal;
+      }
+      
+      function getCellClass(col, value) {
+        if (!value) return '';
+        
+        const strVal = value.toString().toLowerCase();
+        
+        // Apply classes based on severity/priority
+        if (col.toLowerCase().includes('severity') || col.toLowerCase().includes('priority')) {
+          if (strVal.includes('critical') || strVal.includes('high')) return 'critical';
+          if (strVal.includes('warning') || strVal.includes('medium')) return 'warning';
+          if (strVal.includes('normal') || strVal.includes('low')) return 'normal';
+        }
+        
+        // Apply class for timestamp columns
+        if (col.toLowerCase().includes('time') || col.toLowerCase().includes('date')) {
+          return 'timestamp';
+        }
+        
+        return '';
+      }
+      
+      // Initial load
+      document.addEventListener("DOMContentLoaded", function () {
+        loadAlarms();
+        
+        // Add refresh button functionality
+        document.getElementById('refresh-btn').addEventListener('click', function() {
+          loadAlarms();
+        });
+        
+        // Auto-refresh every 30 seconds
+        setInterval(loadAlarms, 30000);
+      });
+    });
+  </script>
+</body>
+</html>

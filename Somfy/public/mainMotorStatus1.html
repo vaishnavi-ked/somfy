@@ -125,19 +125,27 @@
         .pagination .active {
             background-color: #555;
         }
+        /*.container-fluid{*/
+        /*  border: 2px solid red;*/
+        /*  margin:0;*/
+        /*  padding:0;*/
+        /*}*/
+        /*.main{*/
+        /*  border: 2px solid blue;*/
+        /*}*/
     </style>
 </head>
 
-<body class="bg-gray-100 p-6 pt-24 h-screen overflow-y-auto">
+<body class="bg-gray-100 p-6 pt-20 h-screen overflow-y-auto">
     <!-- Alert Message Container -->
     <div id="alert-message" class="alert"></div>
     
     <div class="container-fluid">
         <!-- Navbar -->
-        <nav class="bg-white navbar fixed top-0 left-0 right-0 shadow-sm p-2 mb-0 z-10">
+        <nav class="bg-white navbar fixed top-0 left-0 right-0 shadow-sm p-2 mb-0 z-10 pb-0">
             <div class="flex justify-between items-center">
                 <a class="flex items-center" href="#">
-                    <img src="/public/Images/somfy1.jpeg" alt="Logo" class="h-8">
+                    <img src="https://localhost/file/rc/Somfy/public/Images/somfy1.jpeg" alt="Logo" class="h-8">
                 </a>
                 <h1 class="text-2xl font-bold">Motor Status Dashboard</h1>
                 <!-- Dropdown Button -->
@@ -154,7 +162,7 @@
         </nav>
 
         <!-- Dashboard Content -->
-        <div class="bg-white rounded-lg shadow-lg p-6 h-auto overflow-none ">
+        <div class="bg-white rounded-lg shadow-lg p-3 h-auto overflow-none main ">
             <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
             <div id="pagination" class="flex justify-center space-x-2 mt-6"></div>
         </div>
@@ -197,6 +205,7 @@
         var query = baja.Ord.make(
             `local:|fox:|alarm:|bql:select * where source like '%${mocoName}%'`
         );
+        console.log("query " + query);
 
         query.get().then(function (table) {
             let alarms = [];
@@ -207,6 +216,7 @@
                     const source = String(this.get("source"));
                     const alarmData = String(this.get("alarmData"));
                     const timestamp = new Date(this.get("timestamp"));
+                    console.log("source " + source + "alarmData " + alarmData + "timestamp " + timestamp);
 
                     allSources.add(source);
                     console.log(`Found alarm source: ${source}`);
@@ -300,16 +310,110 @@ async function checkAlarmStatus(mocoPath, mocoName, floorName) {
         });
     }
 
-    function fetchStatusData() {
+//     function fetchStatusData() {
+//     const basePath = 'station:|slot:/Drivers/somfy/maincontroller';
+//     const statusData = [];
+    
+//     const floorNumbers = {};
+//     let nextFloorNumber = 1;
+//     const mocoCounters = {};
+
+//     console.log('Starting data fetch from:', basePath);
+    
+//     return getFolderNames(basePath)
+//         .then(floorNames => {
+//             if (!floorNames || floorNames.length === 0) {
+//                 console.warn('No floors found at path:', basePath);
+//                 return [];
+//             }
+
+//             const floorPromises = floorNames.map(floorName => {
+//                 const floorPath = `${basePath}/${floorName}`;
+                
+//                 if (!floorNumbers[floorName]) {
+//                     floorNumbers[floorName] = nextFloorNumber++;
+//                     mocoCounters[floorName] = 1;
+//                 }
+                
+//                 return getFolderNames(floorPath)
+//                     .then(mocoNames => {
+//                         if (!mocoNames || mocoNames.length === 0) {
+//                             console.warn('No mocos found for floor:', floorName);
+//                             return;
+//                         }
+
+//                         const mocoPromises = mocoNames.map(mocoName => {
+//                             console.log('Processing moco:', mocoName);
+//                             const mocoPath = `${basePath}/${floorName}/${mocoName}`;
+                            
+//                             // return checkAlarmStatus(mocoPath, mocoName, floorName).then(({ 
+//                             //     hasFault, 
+//                             //     alarmMessage, 
+//                             //     alarmDetails, 
+//                             //     alarmTimestamp 
+//                             // }) => {
+//                             //     statusData.push({
+//                             //         floor: floorName,
+//                             //         moco: mocoName,
+//                             //         alarmMessage: alarmMessage,
+//                             //         mocoFault: hasFault ? "fault" : "No fault",
+//                             //         alarmDetails: alarmDetails,
+//                             //         alarmTimestamp: alarmTimestamp,
+//                             //         id1: floorNumbers[floorName],
+//                             //         id2: mocoCounters[floorName]++,
+//                             //         floorPath: floorPath,
+//                             //         mocoPath: mocoPath
+//                             //     });
+//                             // });
+//                             return checkAlarmStatus(mocoPath, mocoName, floorName).then(({ 
+//     hasFault, 
+//     alarmMessage, 
+//     alarmDetails, 
+//     alarmTimestamp 
+// }) => {
+//     const entry = {
+//         floor: floorName,
+//         moco: mocoName,
+//         alarmMessage: alarmMessage,
+//         mocoFault: hasFault ? "fault" : "No fault",
+//         alarmDetails: alarmDetails,
+//         alarmTimestamp: alarmTimestamp,
+//         id1: floorNumbers[floorName],
+//         id2: mocoCounters[floorName]++,
+//         floorPath: floorPath,
+//         mocoPath: mocoPath
+//     };
+
+//     // Push to statusData
+//     statusData.push(entry);
+
+//     // Log to console
+//     console.log(`Pushed to statusData for Floor ${floorName}, ${mocoName}:`, entry);
+// });
+
+//                         });
+
+//                         return Promise.all(mocoPromises);
+//                     });
+//             });
+            
+//             return Promise.all(floorPromises).then(() => statusData);
+//         })
+//         .catch(err => {
+//             console.error('Error in fetchStatusData:', err);
+//             return [];
+//         });
+// }
+
+function fetchStatusData() {
     const basePath = 'station:|slot:/Drivers/somfy/maincontroller';
     const statusData = [];
-    
+
     const floorNumbers = {};
     let nextFloorNumber = 1;
-    const mocoCounters = {};
 
     console.log('Starting data fetch from:', basePath);
-    
+
     return getFolderNames(basePath)
         .then(floorNames => {
             if (!floorNames || floorNames.length === 0) {
@@ -319,12 +423,11 @@ async function checkAlarmStatus(mocoPath, mocoName, floorName) {
 
             const floorPromises = floorNames.map(floorName => {
                 const floorPath = `${basePath}/${floorName}`;
-                
+
                 if (!floorNumbers[floorName]) {
                     floorNumbers[floorName] = nextFloorNumber++;
-                    mocoCounters[floorName] = 1;
                 }
-                
+
                 return getFolderNames(floorPath)
                     .then(mocoNames => {
                         if (!mocoNames || mocoNames.length === 0) {
@@ -332,35 +435,49 @@ async function checkAlarmStatus(mocoPath, mocoName, floorName) {
                             return;
                         }
 
-                        const mocoPromises = mocoNames.map(mocoName => {
-                            console.log('Processing moco:', mocoName);
-                            const mocoPath = `${basePath}/${floorName}/${mocoName}`;
-                            
-                            return checkAlarmStatus(mocoPath, mocoName, floorName).then(({ 
-                                hasFault, 
-                                alarmMessage, 
-                                alarmDetails, 
-                                alarmTimestamp 
-                            }) => {
-                                statusData.push({
-                                    floor: floorName,
-                                    moco: mocoName,
-                                    alarmMessage: alarmMessage,
-                                    mocoFault: hasFault ? "fault" : "No fault",
-                                    alarmDetails: alarmDetails,
-                                    alarmTimestamp: alarmTimestamp,
-                                    id1: floorNumbers[floorName],
-                                    id2: mocoCounters[floorName]++,
-                                    floorPath: floorPath,
-                                    mocoPath: mocoPath
-                                });
-                            });
+                        // ✅ Sort mocoNames numerically by extracting number from "MocoX"
+                        const sortedMocoNames = [...mocoNames].sort((a, b) => {
+                            return parseInt(a.replace('Moco', '')) - parseInt(b.replace('Moco', ''));
                         });
+                        
+                        console.log(`Sorted mocoNames for ${floorName}:`, sortedMocoNames);
+
+                        let mocoCounter = 1;
+
+                      const mocoPromises = sortedMocoNames.map((mocoName, index) => {
+    console.log(`Processing ${floorName} > ${mocoName}`);
+
+    const mocoPath = `${basePath}/${floorName}/${mocoName}`;
+
+    return checkAlarmStatus(mocoPath, mocoName, floorName).then(({ 
+        hasFault, 
+        alarmMessage, 
+        alarmDetails, 
+        alarmTimestamp 
+    }) => {
+        const entry = {
+            floor: floorName,
+            moco: mocoName,
+            alarmMessage: alarmMessage,
+            mocoFault: hasFault ? "fault" : "No fault",
+            alarmDetails: alarmDetails,
+            alarmTimestamp: alarmTimestamp,
+            id1: floorNumbers[floorName],  // Floor number
+            id2: index + 1,                // Moco number from sorted order
+            floorPath: floorPath,
+            mocoPath: mocoPath
+        };
+
+        statusData.push(entry);
+        console.log(`Pushed to statusData for ${floorName}, ${mocoName}:`, entry);
+    });
+});
+
 
                         return Promise.all(mocoPromises);
                     });
             });
-            
+
             return Promise.all(floorPromises).then(() => statusData);
         })
         .catch(err => {
@@ -369,11 +486,19 @@ async function checkAlarmStatus(mocoPath, mocoName, floorName) {
         });
 }
 
-let currentPage = 1;
-        const itemsPerPage = 12;
-       let totalPages;
+function getItemsPerPage() {
+    if (window.innerWidth >= 1920) return 24; // TV / very large screens
+    if (window.innerWidth >= 1600) return 16; // desktops
+    if (window.innerWidth >= 768) return 12;  // tablets
+    return 6; // mobiles
+}
 
-    function displayCards(data) {  
+let currentPage = 1;
+        // const itemsPerPage = 12;
+       let totalPages;
+let allData = []; 
+    function displayCards(data) {
+      const itemsPerPage = getItemsPerPage();  
     totalPages = Math.ceil(data.length / itemsPerPage);
     const cardsContainer = document.getElementById('cards-container');
     if (!cardsContainer) {
@@ -392,128 +517,271 @@ let currentPage = 1;
         return;
     }
 
-    const floors = {};
-    currentPageData.forEach(item => {
-        if (!floors[item.floor]) {
-            floors[item.floor] = [];
-        }
-        floors[item.floor].push(item);
+    // const floors = {};
+    // currentPageData.forEach(item => {
+    //     if (!floors[item.floor]) {
+    //         floors[item.floor] = [];
+    //     }
+    //     floors[item.floor].push(item);
+    //     console.log(`Pushed to floor ${item.floor}:`, item);
+    // });
+    
+const floors = {};
+
+// Step 1: Group motors by floor
+currentPageData.forEach(item => {
+    if (!floors[item.floor]) {
+        floors[item.floor] = [];
+    }
+    floors[item.floor].push(item);
+});
+
+// Step 2: Sort floor names like Floor1, Floor2, Floor3
+const sortedFloorNames = Object.keys(floors).sort((a, b) => {
+    return parseInt(a.replace('Floor', '')) - parseInt(b.replace('Floor', ''));
+});
+
+// Step 3: Clear previous cards (optional if refreshing)
+cardsContainer.innerHTML = '';
+
+// Step 4: Process each sorted floor
+sortedFloorNames.forEach(floorName => {
+    // Sort moco strings like Moco1, Moco2, Moco3 numerically
+    const sortedMotors = [...floors[floorName]].sort((a, b) => {
+        const mocoA = parseInt(a.moco.replace('Moco', ''));
+        const mocoB = parseInt(b.moco.replace('Moco', ''));
+        return mocoA - mocoB;
     });
 
-    for (const floorName in floors) {
+    // Step 5: Generate cards
+    sortedMotors.forEach(item => {
+        console.log(`Displayed Card: Floor ${item.floor}, ${item.moco}`);
 
-        floors[floorName].forEach(item => {
-            const card = document.createElement('div');
-             card.classList.add('bg-white-100', 'p-2', 'rounded-lg','card', 'h-auto', 'flex', 'flex-col', 'w-auto');
+        const card = document.createElement('div');
+        card.classList.add('bg-white-100', 'p-2', 'rounded-lg', 'card', 'h-auto', 'flex', 'flex-col', 'w-auto');
 
-            const isFault = item.mocoFault === 'fault';
-            const statusColor = isFault ? 'text-red-500' : 'text-green-500';
-            const statusIcon = isFault
-                ? `<i class="fas fa-exclamation-circle ${statusColor} text-3xl"></i>` 
-                : `<i class="fas fa-check-circle ${statusColor} text-3xl"></i>`;
+        const isFault = item.mocoFault === 'fault';
+        const statusColor = isFault ? 'text-red-500' : 'text-green-500';
+        const statusIcon = isFault
+            ? `<i class="fas fa-exclamation-circle ${statusColor} text-3xl"></i>`
+            : `<i class="fas fa-check-circle ${statusColor} text-3xl"></i>`;
+
+        const formattedMoco = item.moco.replace(/(\D)(\d)/, '$1 $2');
+        const formattedFloor = item.floor.replace(/(\D)(\d)/, '$1 $2');
+
+        const alarmMessage = isFault
+            ? (item.alarmDetails || 'No additional details available')
+            : 'No Fault';
+
+        const alarmColor = isFault ? 'text-red-500' : 'text-green-500';
+
+        card.innerHTML = `
+            <div class="m-0 p-0 flex">
+                <div class="m-2 text-white p-0 rounded-full">
+                    ${statusIcon}
+                </div>
+                <h3 class="text-center font-bold text-3xl mt-2">${formattedFloor}</h3>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 m-2">
+                <div class="ml-4">
+                    <h5 class="text-gray-600 text-xl">${formattedMoco}</h5>
+                    <p class="${alarmColor} text-xl">Status: ${alarmMessage}</p>
+                </div>
+            </div>
+        `;
+
+        // Handle click to redirect and store info
+        card.onclick = () => {
+    // Set localStorage items
+    localStorage.setItem('selectedMotorId', item.id1);
+    localStorage.setItem('floorMocoId', item.id2);
+    localStorage.setItem('floorPath', item.floorPath);
+    localStorage.setItem('mocoPath', item.mocoPath);
+
+    // Log to console
+    console.log('Navigating to motorStatusControl.html with data:');
+    console.log('selectedMotorId:', item.id1);
+    console.log('floorMocoId:', item.id2);
+    console.log('floorPath:', item.floorPath);
+    console.log('mocoPath:', item.mocoPath);
+
+    // Redirect to the next page
+    window.location.href = './rc/Somfy/public/motorStatusControl.html';
+};
+
+        cardsContainer.appendChild(card);
+    });
+});
+
+
+    // for (const floorName in floors) {
+
+    //     floors[floorName].forEach(item => {
+    //         const card = document.createElement('div');
+    //         card.classList.add('bg-white-100', 'p-2', 'rounded-lg','card', 'h-auto', 'flex', 'flex-col', 'w-auto');
+
+    //         const isFault = item.mocoFault === 'fault';
+    //         const statusColor = isFault ? 'text-red-500' : 'text-green-500';
+    //         const statusIcon = isFault
+    //             ? `<i class="fas fa-exclamation-circle ${statusColor} text-3xl"></i>` 
+    //             : `<i class="fas fa-check-circle ${statusColor} text-3xl"></i>`;
 
             
-            const formattedMoco = item.moco.replace(/(\D)(\d)/, '$1 $2'); 
-            const formattedFloor = item.floor.replace(/(\D)(\d)/, '$1 $2'); 
-
+    //         const formattedMoco = item.moco.replace(/(\D)(\d)/, '$1 $2'); 
+    //         console.log("Formatted Moco " + formattedMoco);
+    //         const formattedFloor = item.floor.replace(/(\D)(\d)/, '$1 $2'); 
+    //         console.log("Formatted Moco " + formattedFloor);
         
 
-            // Determine the alarm message
-            const alarmMessage = isFault 
-                ? (item.alarmDetails || 'No additional details available') 
-                : 'No Fault';
+    //         // Determine the alarm message
+    //         const alarmMessage = isFault 
+    //             ? (item.alarmDetails || 'No additional details available') 
+    //             : 'No Fault';
             
-            // Determine the color
-            const alarmColor = isFault 
-                ? 'text-red-500'   // If there's a fault, color is red
-                : 'text-green-500'; // If no fault, color is green
+    //         // Determine the color
+    //         const alarmColor = isFault 
+    //             ? 'text-red-500'   // If there's a fault, color is red
+    //             : 'text-green-500'; // If no fault, color is green
             
-            card.innerHTML = `
-                <div class="m-0 p-0 flex">
-                    <div class="m-2 text-white p-0 rounded-full">
-                        ${statusIcon}
-                    </div>
-                    <h3 class="text-center font-bold text-3xl mt-2">${formattedFloor}</h3>
-                </div>
+    //         card.innerHTML = `
+    //             <div class="m-0 p-0 flex">
+    //                 <div class="m-2 text-white p-0 rounded-full">
+    //                     ${statusIcon}
+    //                 </div>
+    //                 <h3 class="text-center font-bold text-3xl mt-2">${formattedFloor}</h3>
+    //             </div>
                 
-                <div class="flex items-center justify-between pt-2 m-2">
-                    <div class="ml-4">
-                        <h5 class="text-gray-600 text-xl">${formattedMoco}</h5>
-                        <p class="${alarmColor} text-xl">Status: ${alarmMessage}</p>
-                    </div>
-                </div>
-            `;
+    //             <div class="flex items-center justify-between pt-2 m-2">
+    //                 <div class="ml-4">
+    //                     <h5 class="text-gray-600 text-xl">${formattedMoco}</h5>
+    //                     <p class="${alarmColor} text-xl">Status: ${alarmMessage}</p>
+    //                 </div>
+    //             </div>
+    //         `;
 
 
 
-            card.onclick = () => {
-                localStorage.setItem('selectedMotorId', item.id1);
-                localStorage.setItem('floorMocoId', item.id2);
-                localStorage.setItem('floorPath', item.floorPath);
-                localStorage.setItem('mocoPath', item.mocoPath);
-                window.location.href = 'motorStatusControl.html';
-            };
+    //         card.onclick = () => {
+    //             localStorage.setItem('selectedMotorId', item.id1);
+    //             localStorage.setItem('floorMocoId', item.id2);
+    //             localStorage.setItem('floorPath', item.floorPath);
+    //             localStorage.setItem('mocoPath', item.mocoPath);
+    //             window.location.href = 'motorStatusControl.html';
+    //         };
 
-            cardsContainer.appendChild(card);
-        });
-    }
+    //         cardsContainer.appendChild(card);
+    //     });
+    // }
 
     updatePagination(data.length);
 }
 
+// function updatePagination() {
+//             const paginationContainer = document.getElementById('pagination');
+//             paginationContainer.innerHTML = '';
+
+//             const prevButton = document.createElement('button');
+//             prevButton.innerText = 'Previous';
+//             prevButton.disabled = currentPage === 1;
+//             prevButton.addEventListener('click', () => {
+//                 if (currentPage > 1) {
+//                     currentPage--;
+//                     displayCards();
+//                 }
+//             });
+//             paginationContainer.appendChild(prevButton);
+
+//             for (let i = 1; i <= totalPages; i++) {
+//                 const pageButton = document.createElement('button');
+//                 pageButton.innerText = i;
+//                 pageButton.classList.toggle('bg-gray-500', i === currentPage);
+//                 pageButton.addEventListener('click', () => {
+//                     currentPage = i;
+//                     displayCards();
+//                 });
+//                 paginationContainer.appendChild(pageButton);
+//             }
+
+//             const nextButton = document.createElement('button');
+//             nextButton.innerText = 'Next';
+//             nextButton.disabled = currentPage === totalPages;
+//             nextButton.addEventListener('click', () => {
+//                 if (currentPage < totalPages) {
+//                     currentPage++;
+//                     displayCards();
+//                 }
+//             });
+//             paginationContainer.appendChild(nextButton);
+//         }
+
 function updatePagination() {
-            const paginationContainer = document.getElementById('pagination');
-            paginationContainer.innerHTML = '';
+    const paginationContainer = document.getElementById('pagination');
+    paginationContainer.innerHTML = '';
 
-            const prevButton = document.createElement('button');
-            prevButton.innerText = 'Previous';
-            prevButton.disabled = currentPage === 1;
-            prevButton.addEventListener('click', () => {
-                if (currentPage > 1) {
-                    currentPage--;
-                    displayCards();
-                }
-            });
-            paginationContainer.appendChild(prevButton);
-
-            for (let i = 1; i <= totalPages; i++) {
-                const pageButton = document.createElement('button');
-                pageButton.innerText = i;
-                pageButton.classList.toggle('bg-gray-500', i === currentPage);
-                pageButton.addEventListener('click', () => {
-                    currentPage = i;
-                    displayCards();
-                });
-                paginationContainer.appendChild(pageButton);
-            }
-
-            const nextButton = document.createElement('button');
-            nextButton.innerText = 'Next';
-            nextButton.disabled = currentPage === totalPages;
-            nextButton.addEventListener('click', () => {
-                if (currentPage < totalPages) {
-                    currentPage++;
-                    displayCards();
-                }
-            });
-            paginationContainer.appendChild(nextButton);
+    const prevButton = document.createElement('button');
+    prevButton.innerText = 'Previous';
+    prevButton.disabled = currentPage === 1;
+    prevButton.addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            displayCards(allData); // pass data
         }
+    });
+    paginationContainer.appendChild(prevButton);
 
+    for (let i = 1; i <= totalPages; i++) {
+        const pageButton = document.createElement('button');
+        pageButton.innerText = i;
+        pageButton.classList.toggle('bg-gray-500', i === currentPage);
+        pageButton.addEventListener('click', () => {
+            currentPage = i;
+            displayCards(allData); // pass data
+        });
+        paginationContainer.appendChild(pageButton);
+    }
+
+    const nextButton = document.createElement('button');
+    nextButton.innerText = 'Next';
+    nextButton.disabled = currentPage === totalPages;
+    nextButton.addEventListener('click', () => {
+        if (currentPage < totalPages) {
+            currentPage++;
+            displayCards(allData); // pass data
+        }
+    });
+    paginationContainer.appendChild(nextButton);
+}
 
     // Main execution
     console.log('Initializing application...');
-    fetchStatusData()
-        .then(data => {
-            console.log('Data to display:', data);
-            displayCards(data);
-        })
-        .catch(error => {
-            console.error('Initialization failed:', error);
-            const container = document.getElementById('cards-container');
-            if (container) {
-                container.innerHTML = '<div class="text-center py-8 text-red-500">Failed to load motor data</div>';
-            }
-        });
+    // fetchStatusData()
+    //     .then(data => {
+    //         console.log('Data to display:', data);
+    //         displayCards(data);
+    //     })
+    //     .catch(error => {
+    //         console.error('Initialization failed:', error);
+    //         const container = document.getElementById('cards-container');
+    //         if (container) {
+    //             container.innerHTML = '<div class="text-center py-8 text-red-500">Failed to load motor data</div>';
+    //         }
+    //     });
+    
+    console.log('Initializing application...');
+fetchStatusData()
+    .then(data => {
+        allData = data;  // store globally
+        console.log('Data to display:', allData);
+        displayCards(allData);
+    })
+    .catch(error => {
+        console.error('Initialization failed:', error);
+        const container = document.getElementById('cards-container');
+        if (container) {
+            container.innerHTML = '<div class="text-center py-8 text-red-500">Failed to load motor data</div>';
+        }
+    });
 });
     </script>
 </body>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensor Status Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg-card: #ffffff;
+  --bg-card-dark: #041846;
+  --border-light: #e0e0e0;
+  --text-muted: #666666;
+  --text-subtle: #999999;
+  --text-light: #ffffff;
+  --primary-blue: #041846;
+  --font-main: 'Poppins', sans-serif;
+  --font-alt: 'Poppins', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.dashboard-container {
+  display: flex;
+  gap: 1.5vw;
+  padding: 1.5vh 1.5vw;
+  min-height: 100vh;
+}
+
+.sidebar {
+  flex-shrink: 0;
+  width: clamp(80px, 6vw, 101px);
+  background-color: var(--bg-card);
+  border-radius: 7px;
+  box-shadow: 0px 4px 43.6px 0px rgba(0, 0, 0, 0.06);
+  padding: clamp(8px, 1vh, 10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(40px, 8vh, 100px);
+}
+
+.sidebar__logo img {
+  width: 100%;
+  height: auto;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 3vh, 30px);
+}
+
+.nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: clamp(45px, 3.5vw, 56px);
+  height: clamp(45px, 3.5vw, 56px);
+  border-radius: 50%;
+}
+
+.nav-item.active {
+  background-color: #041846;
+}
+
+.nav-item.active img {
+  filter: brightness(0) invert(1);
+  width: clamp(14px, 1.2vw, 18px);
+  height: clamp(14px, 1.2vw, 18px);
+}
+
+.nav-item img {
+  width: clamp(14px, 1.2vw, 18px);
+  height: clamp(14px, 1.2vw, 18px);
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: clamp(8px, 1vh, 10px) clamp(20px, 2vw, 28px);
+}
+
+.main-header {
+  margin-bottom: clamp(15px, 2vh, 22px);
+}
+
+.dashboard-title {
+  font-family: 'Blair ITC Medium', var(--font-main);
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+  gap: clamp(25px, 3vh, 40px) clamp(30px, 3vw, 53px);
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  box-shadow: 0px 4px 17.3px 0px rgba(0, 0, 0, 0.01);
+  padding: clamp(12px, 1.5vh, 18px) clamp(10px, 1vw, 15px);
+  height: 43vh;   /* takes 75% of screen height */
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: clamp(6px, 1vh, 8px);
+  margin-top: clamp(-35px, -4vh, -50px);
+  background-color: var(--bg-card);
+  width: auto;
+  align-self: flex-start;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+
+.card__header--dark {
+  color: var(--text-light);
+}
+
+.card__icon {
+  width: clamp(24px, 2.5vw, 34px);
+  height: clamp(24px, 2.5vw, 34px);
+}
+
+.card__title {
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.card__content {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Lux Compass - responsive sizing */
+.lux-compass {
+  position: relative;
+  width: min(90%, clamp(250px, 25vw, 359px));
+  aspect-ratio: 1;
+}
+
+.lux-compass__base-layers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lux-compass__base-layers img {
+  position: absolute;
+  max-width: 100%;
+  height: auto;
+}
+
+.lux-compass__base-layers img[alt="Compass background"] {
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.lux-compass__base-layers img[alt="Compass direction lines"] {
+  top: 8.4%;
+  left: 8.4%;
+  width: 83.2%;
+}
+
+.lux-compass__base-layers img[alt="Compass range"] {
+  top: 9%;
+  left: 9%;
+  width: 82%;
+}
+
+.lux-compass__base-layers img[alt="Compass border"] {
+  top: 5%;
+  left: 5%;
+  width: 90%;
+}
+
+.lux-compass__base-layers img[alt="WE line"] {
+  top: 19.2%;
+  left: 49.7%;
+  height: 61.9%;
+  width: auto;
+  transform: rotate(-180deg);
+}
+
+.lux-compass__base-layers img[alt="NS line"] {
+  top: 49.7%;
+  left: 25%;
+  width: 54.3%;
+  height: auto;
+}
+
+.lux-compass__base-layers img[alt="Logo group"] {
+  top: 42.5%;
+  left: 42.5%;
+  width: 15%;
+}
+
+.lux-compass__base-layers img[alt="lux indicator"] {
+  top: 45.4%;
+  left: 45.4%;
+  width: 9.2%;
+}
+
+.lux-compass__label, .lux-compass__direction {
+  position: absolute;
+  font-family: var(--font-alt);
+  font-weight: 700;
+  color: var(--primary-blue);
+  text-align: center;
+  background-color: var(--bg-card);
+}
+
+.lux-compass__label {
+  font-size: clamp(16px, 1.8vw, 26px);
+}
+
+.lux-compass__direction {
+  font-size: clamp(9px, 0.9vw, 13px);
+}
+
+.label-north {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.direction-north {
+  top: 11.9%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.label-east {
+  top: 50%;
+  right: -4.2%;
+  transform: translateY(-50%);
+}
+
+.direction-east {
+  top: 50%;
+  right: 8.4%;
+  transform: translateY(-50%);
+}
+
+.label-south {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.direction-south {
+  bottom: 12.3%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.label-west {
+  top: 50%;
+  left: -5.6%;
+  transform: translateY(-50%);
+}
+
+.direction-west {
+  top: 50%;
+  left: 11.1%;
+  transform: translateY(-50%);
+}
+
+/* Temperature Gauge - responsive */
+.gauge-container {
+  position: relative;
+  width: min(90%, clamp(240px, 24vw, 343px));
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gauge-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gauge-indicator {
+  position: absolute;
+  top: 22.7%;
+  left: -3.5%;
+  width: 14%;
+  height: auto;
+}
+
+.gauge-text {
+  text-align: center;
+}
+
+.temp-value {
+  font-size: clamp(35px, 4vw, 60px);
+  font-weight: 700;
+  color: var(--text-subtle);
+  line-height: 1.1;
+}
+
+.temp-label {
+  font-size: clamp(12px, 1.4vw, 20px);
+  font-weight: 400;
+  color: var(--text-subtle);
+}
+
+/* Occupancy Grid - responsive */
+.occupancy-grid {
+  width: 85%;
+  height: 90%;
+  position: relative;
+}
+
+.occupancy-indicator img {
+  width: 100%;
+  height: 50%;
+  object-fit: contain;
+  display: block;
+}
+
+.occupancy-zone {
+  position: absolute;
+  background-color: rgba(0,0,0,0.05);
+  border-radius: clamp(12px, 1.5vw, 20px);
+  padding: clamp(10px, 1.2vh, 15px) clamp(3px, 0.4vw, 5px);
+  text-align: center;
+  height: clamp(100px, 12vh, 140px);
+  width: clamp(110px, 11vw, 150px);
+}
+
+.zone1 { top: 7%; right: 3%; }
+.zone2 { top: 7%; left: 3%; }
+.zone3 { bottom: 8%; right: 3%; }
+.zone4 { bottom: 8%; left: 3%; }
+
+.occupancy-count {
+  font-size: clamp(30px, 3.5vw, 50px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.occupancy-label {
+  font-size: clamp(14px, 1.4vw, 20px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.occupancy-zone-name {
+  font-size: clamp(10px, 0.9vw, 13px);
+  font-weight: 400;
+  margin-top: clamp(6px, 0.8vh, 10px);
+}
+
+/* Light Level Grid - responsive */
+.light-level-grid {
+  width: 85%;
+  height: 90%;
+  position: relative;
+}
+
+.light-level-item {
+  position: absolute;
+  background-color: var(--card-bg);
+  border-radius: clamp(12px, 1.5vw, 20px);
+  padding: clamp(10px, 1.2vh, 15px) clamp(3px, 0.4vw, 5px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: clamp(100px, 12vh, 141px);
+  width: clamp(100px, 10vw, 135px);
+  border: 2px solid #856e93;
+  color: #856e93;
+}
+
+.light-zone1 { top: 7%; right: 8%; }
+.light-zone2 { top: 7%; left: 8%; }
+.light-zone3 { bottom: 8%; right: 8%; }
+.light-zone4 { bottom: 8%; left: 8%; }
+
+.light-level-value {
+  font-size: clamp(30px, 3.5vw, 50px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.light-level-unit {
+  font-family: 'Proxima Nova Alt', sans-serif;
+  font-weight: 250;
+  font-size: clamp(13px, 1.3vw, 19px);
+}
+
+.light-level-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.light-level-center-icons {
+  position: relative;
+  width: clamp(50px, 5vw, 73px);
+  height: clamp(50px, 5vw, 73px);
+}
+
+.light-border img {
+  position: absolute;
+  width: auto;
+  height: clamp(150px, 15vh, 200px);
+}
+
+.light-border-img1 {
+  top: clamp(18px, 2vh, 25px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.light-border-img2 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.light-center-img1 {
+  position: absolute;
+  top: 8%;
+  left: 7%;
+  width: 82%;
+  height: 82%;
+}
+
+.light-center-img2 {
+  position: absolute;
+  top: 18.5%;
+  left: 18.5%;
+  width: 63%;
+  height: 63%;
+}
+
+/* Wind Card - responsive */
+.card--dark {
+  background-color: var(--bg-card-dark);
+  color: var(--text-light);
+  border-radius: clamp(40px, 4vw, 62px);
+  padding: clamp(30px, 3vh, 42px) clamp(8px, 1vw, 10px);
+}
+
+.wind-details {
+  text-align: center;
+  height: 100%;
+  width: 65%;
+}
+
+.wind-speed {
+  font-size: clamp(50px, 6vw, 90px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wind-unit {
+  font-size: clamp(20px, 2.5vw, 35px);
+  font-weight: 700;
+  opacity: 0.79;
+  margin-top: clamp(8px, 1vh, 10px);
+}
+
+.wind-direction {
+  font-size: clamp(18px, 2.2vw, 31px);
+  font-weight: 700;
+  color: #78cbff;
+  margin-top: clamp(12px, 1.5vh, 20px);
+}
+
+/* Rain Gauge - responsive */
+.rain-gauge-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rain-gauge-bg img {
+  width: 100%;
+  height: 100%;
+}
+
+.rain-value {
+  font-size: clamp(35px, 4vw, 60px);
+  font-weight: 700;
+  color: var(--text-subtle);
+}
+
+.rain-label {
+  font-size: clamp(12px, 1.4vw, 20px);
+  font-weight: 400;
+  color: var(--text-subtle);
+}
+
+.rain-icon {
+  position: absolute;
+  bottom: 5.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14%;
+  height: auto;
+}
+
+.gauge-container .gauge-indicator[style*="top: 201px"] {
+  top: 58.6% !important;
+  left: 3.2% !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .sensor-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1vh 2vw;
+  }
+  
+  .sidebar__nav {
+    flex-direction: row;
+  }
+  
+  .sensor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+</head>
+<body>
+<section id="dashboard">
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <img src="images/267b2eff963bd06a1cd44a79db67a48838608911.png" alt="Somfy Logo">
+      </div>
+      <nav class="sidebar__nav">
+        <a href="#dashboard" class="nav-item">
+          <img src="images/37_2370.svg" alt="Dashboard Icon">
+        </a>
+        <a href="#" class="nav-item active">
+          <div class="nav-item__icon-wrapper">
+            <img src="images/37_2362.svg" alt="Layers Icon">
+          </div>
+        </a>
+        <a href="#" class="nav-item">
+          <div class="nav-item__icon-wrapper">
+            <img src="images/37_2368.svg" alt="History Icon">
+          </div>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="main-header">
+        <h1 class="dashboard-title">Sensor Status Dashboard</h1>
+      </header>
+
+      <div class="sensor-grid">
+        <article class="card">
+          <header class="card__header">
+            <img class="card__icon" src="images/37_2330.svg" alt="Sun icon">
+            <h2 class="card__title">Lux Level</h2>
+          </header>
+          <div class="card__content">
+            <div class="lux-compass">
+              <div class="lux-compass__base-layers">
+                <img src="images/37_2233.svg" alt="Compass background">
+                <img src="images/37_2234.svg" alt="Compass direction lines">
+                <img src="images/37_2241.svg" alt="Compass range">
+                <img src="images/37_2244.svg" alt="Compass border">
+                <img src="images/37_2242.svg" alt="WE line">
+                <img src="images/37_2243.svg" alt="NS line">
+                <img src="images/37_2245.svg" alt="Logo group">
+                <img src="images/37_2267.png" alt="lux indicator">
+              </div>
+              <span class="lux-compass__label label-north">400</span>
+              <span class="lux-compass__direction direction-north">NORTH</span>
+              <span class="lux-compass__label label-east">300</span>
+              <span class="lux-compass__direction direction-east">EAST</span>
+              <span class="lux-compass__label label-south">350</span>
+              <span class="lux-compass__direction direction-south">SOUTH</span>
+              <span class="lux-compass__label label-west">450</span>
+              <span class="lux-compass__direction direction-west">WEST</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card__header">
+            <img class="card__icon" src="images/37_2350.svg" alt="Temperature icon">
+            <h2 class="card__title">Temperature</h2>
+          </header>
+          <div class="card__content">
+            <div class="gauge-container">
+              <img class="gauge-bg" src="images/37_2310.svg" alt="Temperature gauge background">
+              <img class="gauge-indicator" src="images/37_2311.svg" alt="Gauge indicator">
+              <div class="gauge-text">
+                <p class="temp-value">22°C</p>
+                <p class="temp-label">optimal temperature</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card__header">
+            <img class="card__icon" src="images/37_2354.svg" alt="People icon">
+            <h2 class="card__title">Occupancy</h2>
+          </header>
+          <div class="card__content">
+            <div class="occupancy-grid">
+              <div class="occupancy-indicator">
+                <img src="images/37_2314.png" alt="occupancy-indicator">
+              </div>
+              <div class="occupancy-zone zone1">
+                <p class="occupancy-count">5</p>
+                <p class="occupancy-label">people</p>
+                <p class="occupancy-zone-name">Zone 1</p>
+              </div>
+              <div class="occupancy-zone zone2">
+                <p class="occupancy-count">8</p>
+                <p class="occupancy-label">people</p>
+                <p class="occupancy-zone-name">Zone 2</p>
+              </div>
+              <div class="occupancy-zone zone3">
+                <p class="occupancy-count">3</p>
+                <p class="occupancy-label">people</p>
+                <p class="occupancy-zone-name">Zone 3</p>
+              </div>
+              <div class="occupancy-zone zone4">
+                <p class="occupancy-count">4</p>
+                <p class="occupancy-label">people</p>
+                <p class="occupancy-zone-name">Zone 4</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card__header">
+            <img class="card__icon" src="images/37_2334.svg" alt="Bulb icon">
+            <h2 class="card__title">Light Level</h2>
+          </header>
+          <div class="card__content">
+            <div class="light-level-grid">
+              <div class="light-border">
+                <img src="images/37_2272.svg" alt="border line" class="light-border-img1">
+                <img src="images/37_2272.svg" alt="border line rotated" class="light-border-img2">
+              </div>
+              <div class="light-level-item light-zone1">
+                <div class="light-level-value">150</div>
+                <div class="light-level-unit">lux</div>
+              </div>
+              <div class="light-level-item light-zone2">
+                <div class="light-level-value">100</div>
+                <div class="light-level-unit">lux</div>
+              </div>
+              <div class="light-level-item light-zone3">
+                <div class="light-level-value">200</div>
+                <div class="light-level-unit">lux</div>
+              </div>
+              <div class="light-level-item light-zone4">
+                <div class="light-level-value">170</div>
+                <div class="light-level-unit">lux</div>
+              </div>
+              <div class="light-level-center">
+                <div class="light-level-center-icons">
+                  <img src="images/37_2274.svg" alt="Center decoration" class="light-center-img1">
+                  <img src="images/37_2276.svg" alt="Center bulb icon" class="light-center-img2">
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card__header card__header--dark">
+            <img class="card__icon" src="images/37_2289.svg" alt="Wind icon">
+            <h2 class="card__title">Wind</h2>
+          </header>
+          <div class="card__content">
+            <div class="wind-details card--dark">
+              <p class="wind-speed">22</p>
+              <p class="wind-unit">Km/h</p>
+              <p class="wind-direction">North-East</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card__header">
+            <img class="card__icon" src="images/37_2345.svg" alt="Rain icon">
+            <h2 class="card__title">Rain Status</h2>
+          </header>
+          <div class="card__content">
+            <div class="gauge-container">
+              <div class="rain-gauge-bg">
+                <img src="images/37_2299.svg" alt="Rain gauge outer ring">
+                <!-- <img src="images/37_2300.svg" alt="Rain gauge inner ring"> -->
+              </div>
+              <img class="gauge-indicator" src="images/37_2373.svg" alt="Gauge indicator" style="top: 201px; left: 11px;">
+              <div class="gauge-text">
+                <p class="rain-value">3%</p>
+                <p class="rain-label">chance of rain</p>
+              </div>
+              <img class="rain-icon" src="images/37_2302.svg" alt="Umbrella icon">
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+</section>
+</body>
+</html>
